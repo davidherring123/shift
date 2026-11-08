@@ -1,0 +1,35 @@
+{
+  "$schema": "https://chickensoft.games/schemas/addons.schema.json",
+  "addons": {
+    "godotty": {
+      "url": "https://github.com/ingur/godotty/releases/download/v0.9.6/godotty-v0.9.6.zip",
+      "source": "zip",
+      "subfolder": "addons/godotty"
+    },
+    "godot_mcp": {
+      "url": "https://github.com/davidherring123/godot-mcp/releases/download/0.2.0/godot-mcp-addon-0.2.0.zip",
+      "source": "zip",
+      "subfolder": "addons/godot_mcp"
+    },
+    "gdUnit4": {
+      "url": "https://github.com/godot-gdunit-labs/gdUnit4",
+      "checkout": "v6.2.2",
+      "subfolder": "addons/gdUnit4"
+    },
+    "gdstyle": {
+      "url": "https://github.com/atelico/gdstyle/releases/download/v0.5.0/gdstyle-godot-plugin.zip",
+      "source": "zip",
+      "subfolder": "addons/gdstyle"
+    },
+    "godot_skill_library": {
+      "url": "https://github.com/davidherring123/godot-skill-library/releases/download/v0.1.1/godot-skill-library-0.1.1.zip",
+      "source": "zip",
+      "subfolder": "addons/godot_skill_library"
+    },
+    "dialogue_manager": {
+      "url": "https://github.com/nathanhoad/godot_dialogue_manager",
+      "checkout": "v4.2.0",
+      "subfolder": "addons/dialogue_manager"
+    }
+  }
+}

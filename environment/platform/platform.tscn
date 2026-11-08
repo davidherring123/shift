@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://environment/grid.gdshader" id="1_0l4sw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yg8pa"]
+render_priority = 0
+shader = ExtResource("1_0l4sw")
+
+[sub_resource type="BoxMesh" id="BoxMesh_cd6py"]
+material = SubResource("ShaderMaterial_yg8pa")
+size = Vector3(32, 1, 32)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_th1a1"]
+size = Vector3(32, 1, 32)
+
+[node name="Platform" type="StaticBody3D" unique_id=16911717]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=164910800]
+mesh = SubResource("BoxMesh_cd6py")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=476729205]
+shape = SubResource("BoxShape3D_th1a1")

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://cqk50ta5mjs46"]
+
+[ext_resource type="PackedScene" uid="uid://dbuxxb8jb2ik0" path="res://levels/level_rope.tscn" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://bw4r1dnxkg52e" path="res://ui/ball_debug.tscn" id="2_h2yge"]
+[ext_resource type="Shader" uid="uid://b5ms62rb6wusb" path="res://effects/crt.gdshader" id="5_kek77"]
+
+[sub_resource type="ShaderMaterial" id="CRTMaterial"]
+shader = ExtResource("5_kek77")
+shader_parameter/resolution_height = 240.0
+shader_parameter/curvature = 0.035
+shader_parameter/scanline_strength = 0.22
+shader_parameter/mask_strength = 0.12
+shader_parameter/color_separation = 0.5
+shader_parameter/vignette_strength = 0.3
+shader_parameter/brightness = 1.15
+
+[node name="main" type="Node3D" unique_id=847149146]
+
+[node name="LevelRope" parent="." unique_id=120453199 instance=ExtResource("1_h2yge")]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=890154428]
+
+[node name="BallDebug" parent="HUD" unique_id=2075786614 instance=ExtResource("2_h2yge")]
+
+[node name="PostProcessing" type="CanvasLayer" parent="." unique_id=419432033]
+layer = 0
+
+[node name="CRT" type="ColorRect" parent="PostProcessing" unique_id=1198303218]
+material = SubResource("CRTMaterial")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2

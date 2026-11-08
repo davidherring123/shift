@@ -1,0 +1,32 @@
+class_name BallSettings
+extends Resource
+
+@export_group("Movement")
+@export var move_force: float = 22.0
+@export var roll_torque: float = 7.0
+
+@export_group("Camera")
+@export var camera_sensitivity: float = 0.0025
+
+@export_group("Impact Effects")
+## Minimum estimated impulse (mass × measured normal velocity change).
+@export var impact_threshold: float = 5.0
+@export var impact_full_strength: float = 30.0
+## Must have been moving into the surface at least this fast, in m/s.
+@export var impact_min_approach_speed: float = 1.0
+## Prevent multiple effects from the same collision, in seconds.
+@export var impact_cooldown: float = 0.12
+## Brief contact gaps still count as supported for ramp filtering.
+@export var impact_support_grace: float = 0.08
+## Supported turns below this angle can be treated as smooth ramp transitions.
+@export var impact_ramp_max_angle: float = 35.0
+## Ramp filtering only applies when at least this fraction of speed is retained.
+@export_range(0.0, 1.0) var impact_ramp_speed_retention: float = 0.85
+@export var debug_impacts: bool = false
+@export var camera_shake_distance: float = 0.18
+@export var camera_shake_decay: float = 3.5
+@export var camera_shake_min_duration: float = 0.18
+@export var spark_count: int = 28
+
+@export_group("Magnet")
+@export var magnet_enabled_on_start: bool = false

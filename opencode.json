@@ -1,0 +1,15 @@
+{
+  "mcp": {
+    "servers": {
+      "godot": {
+        "command": [
+          "/Users/davidherring/Documents/Godot-Projects/shift/addons/godot_mcp/bin/macos-arm64/godot-mcp-host",
+          "connect",
+          "--project",
+          "/Users/davidherring/Documents/Godot-Projects/shift"
+        ],
+        "type": "local"
+      }
+    }
+  }
+}

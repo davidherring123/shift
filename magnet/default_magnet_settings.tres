@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="MagnetSettings" format=3 uid="uid://bl7i6in5r7c2n"]
+
+[ext_resource type="Script" uid="uid://j8cirtls5fa5" path="res://magnet/magnet_settings.gd" id="1_2xmwl"]
+
+[resource]
+script = ExtResource("1_2xmwl")
+force = 200.0
+attraction_range = 25.0

@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://environment/ramp/ramp.gd" id="1_3dya3"]
+[ext_resource type="Shader" path="res://environment/grid.gdshader" id="2_3dya3"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_351tx"]
+render_priority = 0
+shader = ExtResource("2_3dya3")
+
+[node name="Ramp" type="StaticBody3D" unique_id=522455291]
+script = ExtResource("1_3dya3")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=685847969]
+material_override = SubResource("ShaderMaterial_351tx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=9070032]

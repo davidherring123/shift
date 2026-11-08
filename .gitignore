@@ -1,0 +1,7 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# GodotEnv-managed addons and download cache
+/addons/
+/.addons/

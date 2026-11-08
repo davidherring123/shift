@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://rn637082m20g"]
+
+[ext_resource type="Script" path="res://player/ball_debug.gd" id="1_kjs62"]
+
+[node name="BallDebug" type="CanvasLayer" unique_id=1485758190]
+layer = 100
+script = ExtResource("1_kjs62")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=1199623605]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -390.0
+offset_top = 16.0
+offset_right = -16.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="Panel" unique_id=441901807]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Panel/Content" unique_id=747578449]
+layout_mode = 2
+text = "BALL DEBUG"
+
+[node name="Rows" type="GridContainer" parent="Panel/Content" unique_id=905356391]
+layout_mode = 2
+mouse_filter = 2
+columns = 2
+
+[node name="Note" type="Label" parent="Panel/Content" unique_id=2117542474]
+layout_mode = 2
+text = "Applied force excludes gravity / contacts.
+XYZ: velocity in m/s · position in m"

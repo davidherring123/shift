@@ -1,0 +1,68 @@
+# Magnetic contact and ball states
+
+`player/ball.tscn` contains a `MotionState` node using `BallStateMachine`.
+The ball supplies input-derived movement requests; this node owns movement
+forces and magnetic constraints:
+
+- **NORMAL:** ordinary force-driven rolling, no magnetic contacts.
+- **MAGNETIC:** ordinary rolling plus attraction/adhesion.
+- **RESETTING:** releases contacts and suppresses drive and magnetic forces
+  while the ball restores its spawn transform in `_integrate_forces`.
+
+Exiting MAGNETIC clears its constraints. Future powers/effects should implement
+their movement policy and cleanup at this state-machine boundary rather than
+apply competing forces or velocity writes independently. Camera and impact
+effects remain on the ball; actual applied forces still feed the debug HUD.
+
+Each magnet contact has a subordinate state machine owned by the ball:
+
+```text
+ATTRACTING -- actual collision --> ADHERING
+ADHERING -- excessive tension/gap --> BREAKAWAY
+BREAKAWAY -- cooldown expires --> ATTRACTING
+```
+
+While adhering, full inward attraction is replaced by a **force-limited soft
+radial constraint**. It only resists separation, leaving angular motion and
+travel around the sphere free. Unloaded stationary contact applies no force;
+a hanging ball receives enough force to support its weight. Dynamic magnets
+receive an equal/opposite reaction. Normal collision response handles compression.
+
+The constraint estimates demand from relative radial velocity, separation, and
+the centripetal acceleration of tangential motion. It does not read a native
+joint's reaction force or create a fixed attachment. This introduces a small
+amount of compliance (roughly centimeters under typical load), rather than
+teleporting bodies or forcing their velocities to match.
+
+## Tuning
+
+In the magnet's **Settings → Rolling Adhesion**:
+
+| Setting | Default | Meaning |
+|---|---:|---|
+| Adhesion Enabled | true | Enable contact behavior; false uses ordinary attraction |
+| Adhesion Response | 25 rad/s | Radial correction response; capped for timestep stability |
+| Adhesion Break Delay | 0.05 s | How long excessive force demand can persist |
+| Adhesion Max Gap | 0.12 m | Immediate release if surfaces separate this far |
+| Adhesion Reattach Delay | 0.2 s | Pause this pair's attraction after breakaway |
+
+The existing **Force**, **Attraction Range**, and **Falloff Power** determine both
+distant attraction and contact strength. There is no extra unlimited holding
+force. Make the settings resource unique when tuning just one magnet.
+
+Rolling adhesion currently supports the supplied centered spherical ball and
+magnet colliders (`CollisionShape3D`). Offset, non-spherical, or non-uniformly
+scaled shapes retain ordinary attraction. Multiple magnet contacts have separate
+states, force budgets, and cooldowns.
+
+## Checks
+
+```sh
+Godot --headless --path . --script magnet/test_magnetic_contact.gd --fixed-fps 120
+Godot --headless --path . --script rope/test_rope.gd --fixed-fps 60
+```
+
+The first command exercises magnetic behavior at both 60 and 120 physics Hz,
+including a real rope-mounted magnet breaking free from an overloaded ball.
+Both suites construct their own fixtures so level editing does not invalidate
+their tests. Gameplay logging remains off by default.

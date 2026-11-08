@@ -1,0 +1,214 @@
+[gd_scene format=3 uid="uid://bw4r1dnxkg52e"]
+
+[ext_resource type="Theme" path="res://ui/debug_theme.tres" id="1_5eahm"]
+[ext_resource type="Script" uid="uid://emj8103rg1t0" path="res://ui/ball_debug.gd" id="1_blpxg"]
+
+[node name="BallDebug" type="Control" unique_id=2075786614]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme = ExtResource("1_5eahm")
+script = ExtResource("1_blpxg")
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=1274586553]
+layout_mode = 0
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -390.0
+offset_top = 16.0
+offset_right = -16.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="Panel" unique_id=1257067462]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Panel/Content" unique_id=1030099075]
+layout_mode = 2
+text = "BALL DEBUG · TAB"
+
+[node name="Rows" type="GridContainer" parent="Panel/Content" unique_id=1947751416]
+layout_mode = 2
+mouse_filter = 2
+columns = 2
+
+[node name="Caption0" type="Label" parent="Panel/Content/Rows" unique_id=1216065386]
+layout_mode = 2
+text = "Ball"
+
+[node name="Value0" type="Label" parent="Panel/Content/Rows" unique_id=1860211007]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="Caption1" type="Label" parent="Panel/Content/Rows" unique_id=24846640]
+layout_mode = 2
+text = "Type"
+
+[node name="Value1" type="Label" parent="Panel/Content/Rows" unique_id=1503000371]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="Caption2" type="Label" parent="Panel/Content/Rows" unique_id=1582103393]
+layout_mode = 2
+text = "Mode"
+
+[node name="Value2" type="Label" parent="Panel/Content/Rows" unique_id=1206799732]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="Caption3" type="Label" parent="Panel/Content/Rows" unique_id=1079942694]
+layout_mode = 2
+text = "Mass"
+
+[node name="Value3" type="Label" parent="Panel/Content/Rows" unique_id=561299846]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="Caption4" type="Label" parent="Panel/Content/Rows" unique_id=511414466]
+layout_mode = 2
+text = "Speed"
+
+[node name="Value4" type="Label" parent="Panel/Content/Rows" unique_id=971207938]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="Caption5" type="Label" parent="Panel/Content/Rows" unique_id=1220625072]
+layout_mode = 2
+text = "Velocity (XYZ)"
+
+[node name="Value5" type="Label" parent="Panel/Content/Rows" unique_id=1122234762]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="Caption6" type="Label" parent="Panel/Content/Rows" unique_id=1817379006]
+layout_mode = 2
+text = "Position (XYZ)"
+
+[node name="Value6" type="Label" parent="Panel/Content/Rows" unique_id=1766199045]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="Caption7" type="Label" parent="Panel/Content/Rows" unique_id=463388212]
+layout_mode = 2
+text = "Angular speed"
+
+[node name="Value7" type="Label" parent="Panel/Content/Rows" unique_id=1689423916]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="Caption8" type="Label" parent="Panel/Content/Rows" unique_id=1410425242]
+layout_mode = 2
+text = "Applied force"
+
+[node name="Value8" type="Label" parent="Panel/Content/Rows" unique_id=1364041565]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="Caption9" type="Label" parent="Panel/Content/Rows" unique_id=551933982]
+layout_mode = 2
+text = "Drive force"
+
+[node name="Value9" type="Label" parent="Panel/Content/Rows" unique_id=489234182]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="Caption10" type="Label" parent="Panel/Content/Rows" unique_id=1081590147]
+layout_mode = 2
+text = "Magnet force"
+
+[node name="Value10" type="Label" parent="Panel/Content/Rows" unique_id=375994642]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="Caption11" type="Label" parent="Panel/Content/Rows" unique_id=1407247099]
+layout_mode = 2
+text = "Gravity force"
+
+[node name="Value11" type="Label" parent="Panel/Content/Rows" unique_id=1809294694]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="Caption12" type="Label" parent="Panel/Content/Rows" unique_id=683237525]
+layout_mode = 2
+text = "Applied torque"
+
+[node name="Value12" type="Label" parent="Panel/Content/Rows" unique_id=1478680156]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="Caption13" type="Label" parent="Panel/Content/Rows" unique_id=18894457]
+layout_mode = 2
+text = "Grounded"
+
+[node name="Value13" type="Label" parent="Panel/Content/Rows" unique_id=1156016863]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="Caption14" type="Label" parent="Panel/Content/Rows" unique_id=1016989683]
+layout_mode = 2
+text = "Contacts"
+
+[node name="Value14" type="Label" parent="Panel/Content/Rows" unique_id=903481520]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="Caption15" type="Label" parent="Panel/Content/Rows" unique_id=161850392]
+layout_mode = 2
+text = "Sleeping"
+
+[node name="Value15" type="Label" parent="Panel/Content/Rows" unique_id=1354009477]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="Caption16" type="Label" parent="Panel/Content/Rows" unique_id=1743161217]
+layout_mode = 2
+text = "Last impact"
+
+[node name="Value16" type="Label" parent="Panel/Content/Rows" unique_id=1533081239]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "—"
+horizontal_alignment = 2
+
+[node name="Note" type="Label" parent="Panel/Content" unique_id=1506246713]
+layout_mode = 2
+text = "Applied force excludes gravity / contacts.
+XYZ: velocity in m/s · position in m"
