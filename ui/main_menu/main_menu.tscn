@@ -1,0 +1,127 @@
+[gd_scene format=3 uid="uid://6hujiykilkub"]
+
+[ext_resource type="Theme" uid="uid://cn8wtju33nwd2" path="res://ui/shift_theme.tres" id="1_0dkrt"]
+[ext_resource type="Script" uid="uid://b18428vq8v27v" path="res://ui/main_menu/main_menu.gd" id="2_wk0pr"]
+[ext_resource type="PackedScene" uid="uid://bhwy2oqj05mrr" path="res://ui/main_menu/menu_panel.tscn" id="3_i5wg5"]
+[ext_resource type="StyleBox" uid="uid://dlymsjbyhhf0f" path="res://ui/main_menu/menu_panel_style.tres" id="4_3c04x"]
+
+[node name="MainMenu" type="Control" unique_id=1738387567]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_0dkrt")
+script = ExtResource("2_wk0pr")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=481075747]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"ScreenMargin"
+
+[node name="LayoutLower" type="VBoxContainer" parent="Margin" unique_id=889638403]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Spacer" type="Control" parent="Margin/LayoutLower" unique_id=1716382399]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="BottomRow" type="HBoxContainer" parent="Margin/LayoutLower" unique_id=1803261410]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PanelSlot" type="MarginContainer" parent="Margin/LayoutLower/BottomRow" unique_id=217545444]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MenuPanel" parent="Margin/LayoutLower/BottomRow/PanelSlot" unique_id=292870939 instance=ExtResource("3_i5wg5")]
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+theme_override_styles/panel = ExtResource("4_3c04x")
+title = "SHIFT"
+subtitle = "Momentum, magnets, and one very determined ball."
+panel_width = 480
+
+[node name="Title" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Header" parent_id_path=PackedInt32Array(292870939, 1130774102) index="0" unique_id=2133686250]
+text = "SHIFT"
+
+[node name="Subtitle" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Header" parent_id_path=PackedInt32Array(292870939, 1130774102) index="1" unique_id=40557236]
+text = "Momentum, magnets, and one very determined ball."
+
+[node name="MainPage" type="VBoxContainer" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body" parent_id_path=PackedInt32Array(292870939, 262398431) index="0" unique_id=1262904134]
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/MainPage" unique_id=1349016742]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PrimaryButton"
+text = "Play"
+
+[node name="QuitButton" type="Button" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/MainPage" unique_id=812208018]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"QuietButton"
+text = "Quit"
+
+[node name="MainFooter" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/MainPage" unique_id=498380877]
+layout_mode = 2
+theme_type_variation = &"FooterLabel"
+text = "Enter / A to select"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="LevelPage" type="VBoxContainer" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body" parent_id_path=PackedInt32Array(292870939, 262398431) index="1" unique_id=619288731]
+visible = false
+layout_mode = 2
+
+[node name="Section" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/LevelPage" unique_id=1706220267]
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+text = "SELECT LEVEL"
+
+[node name="LevelScroll" type="ScrollContainer" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/LevelPage" unique_id=1815370899]
+custom_minimum_size = Vector2(0, 280)
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+
+[node name="LevelList" type="VBoxContainer" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/LevelPage/LevelScroll" unique_id=1058337394]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="EmptyState" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/LevelPage/LevelScroll/LevelList" unique_id=1297103634]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "No levels are available yet."
+autowrap_mode = 3
+
+[node name="BackButton" type="Button" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/LevelPage" unique_id=489420494]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"QuietButton"
+text = "Back"
+
+[node name="LevelFooter" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/LevelPage" unique_id=555587230]
+layout_mode = 2
+theme_type_variation = &"FooterLabel"
+text = "Esc / B to go back"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="SideSpacer" type="Control" parent="Margin/LayoutLower/BottomRow" unique_id=211168192]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[editable path="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel"]

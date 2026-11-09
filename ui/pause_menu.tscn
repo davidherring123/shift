@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://dj42a65c2lch8"]
+
+[ext_resource type="Theme" uid="uid://cn8wtju33nwd2" path="res://ui/shift_theme.tres" id="1_ejwgg"]
+[ext_resource type="Script" uid="uid://b1lo78k525efs" path="res://ui/pause_menu.gd" id="2_fob5h"]
+[ext_resource type="PackedScene" uid="uid://bhwy2oqj05mrr" path="res://ui/main_menu/menu_panel.tscn" id="3_fob5h"]
+
+[node name="PauseMenu" type="Control" unique_id=979073813]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_ejwgg")
+script = ExtResource("2_fob5h")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=2093644898]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.012, 0.02, 0.028, 0.78)
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=172519072]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"ScreenMargin"
+
+[node name="Center" type="CenterContainer" parent="Margin" unique_id=1469848293]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="MenuPanel" parent="Margin/Center" unique_id=292870939 instance=ExtResource("3_fob5h")]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+title = "PAUSED"
+subtitle = "The ball can wait."
+panel_width = 420
+
+[node name="Title" parent="Margin/Center/MenuPanel/Margin/Content/Header" parent_id_path=PackedInt32Array(292870939, 1130774102) index="0" unique_id=2133686250]
+text = "PAUSED"
+
+[node name="Subtitle" parent="Margin/Center/MenuPanel/Margin/Content/Header" parent_id_path=PackedInt32Array(292870939, 1130774102) index="1" unique_id=40557236]
+text = "The ball can wait."
+
+[node name="ResumeButton" type="Button" parent="Margin/Center/MenuPanel/Margin/Content/Body" parent_id_path=PackedInt32Array(292870939, 262398431) index="0" unique_id=734711955]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"PrimaryButton"
+text = "Resume"
+
+[node name="RestartButton" type="Button" parent="Margin/Center/MenuPanel/Margin/Content/Body" parent_id_path=PackedInt32Array(292870939, 262398431) index="1" unique_id=825483209]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"QuietButton"
+text = "Restart Level"
+
+[node name="MainMenuButton" type="Button" parent="Margin/Center/MenuPanel/Margin/Content/Body" parent_id_path=PackedInt32Array(292870939, 262398431) index="2" unique_id=420719347]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"QuietButton"
+text = "Main Menu"
+
+[node name="Footer" type="Label" parent="Margin/Center/MenuPanel/Margin/Content/Body" parent_id_path=PackedInt32Array(292870939, 262398431) index="3" unique_id=1251958650]
+layout_mode = 2
+theme_type_variation = &"FooterLabel"
+text = "Esc / B to resume"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[editable path="Margin/Center/MenuPanel"]

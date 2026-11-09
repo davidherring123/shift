@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://d11fxlguo4isr"]
+
+[ext_resource type="Theme" uid="uid://cn8wtju33nwd2" path="res://ui/shift_theme.tres" id="1_6du0f"]
+[ext_resource type="Script" uid="uid://c6kgf6hgcrfcs" path="res://ui/level_list_item.gd" id="2_xsph8"]
+
+[node name="LevelListItem" type="Button" unique_id=1382536470]
+custom_minimum_size = Vector2(0, 68)
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+theme = ExtResource("1_6du0f")
+theme_type_variation = &"LevelItemButton"
+script = ExtResource("2_xsph8")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=513134252]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_type_variation = &"ItemPadding"
+
+[node name="Row" type="HBoxContainer" parent="Margin" unique_id=263924927]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 14
+
+[node name="Index" type="Label" parent="Margin/Row" unique_id=1441190272]
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+theme_type_variation = &"IndexLabel"
+text = "00"
+vertical_alignment = 1
+
+[node name="Text" type="VBoxContainer" parent="Margin/Row" unique_id=730624336]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Title" type="Label" parent="Margin/Row/Text" unique_id=1816911939]
+layout_mode = 2
+theme_type_variation = &"ItemTitleLabel"
+text = "Level title"
+
+[node name="Description" type="Label" parent="Margin/Row/Text" unique_id=1034228584]
+layout_mode = 2
+theme_type_variation = &"ItemDescriptionLabel"
+text = "Short level description."
+autowrap_mode = 3
+
+[node name="Chevron" type="Label" parent="Margin/Row" unique_id=1875342320]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "›"
+horizontal_alignment = 2
+vertical_alignment = 1
