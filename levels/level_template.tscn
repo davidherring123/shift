@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://7lh3bro3x4ec"]
+
+[ext_resource type="Script" uid="uid://d05wl1jxmo44w" path="res://levels/level_root.gd" id="1_gup2b"]
+[ext_resource type="PackedScene" path="res://environment/platform/platform.tscn" id="2_13k7l"]
+[ext_resource type="PackedScene" uid="uid://c5ufd3cn6mcq6" path="res://player/ball.tscn" id="3_8xmsw"]
+[ext_resource type="Environment" uid="uid://d3v46ysvch8ni" path="res://levels/default_level_environment.tres" id="4_yglgk"]
+
+[node name="LevelTemplate" type="Node3D" unique_id=1545943872]
+script = ExtResource("1_gup2b")
+player_path = NodePath("Ball")
+spawn_point_path = NodePath("SpawnPoint")
+objects_path = NodePath("Objects")
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=353271056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 8)
+
+[node name="Objects" type="Node3D" parent="." unique_id=883476686]
+
+[node name="Platform" parent="Objects" unique_id=16911717 instance=ExtResource("2_13k7l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="Ball" parent="." unique_id=348468945 instance=ExtResource("3_8xmsw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 8)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1188952950]
+environment = ExtResource("4_yglgk")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=255938662]
+transform = Transform3D(0.8678192, 0.37977985, -0.3204015, 0, 0.64482653, 0.76432896, 0.4968801, -0.6632993, 0.55959284, 0, 0, 0)
+light_energy = 1.5
+shadow_enabled = true
