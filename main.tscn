@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://cqk50ta5mjs46"]
 
-[ext_resource type="PackedScene" uid="uid://dbuxxb8jb2ik0" path="res://levels/level_rope.tscn" id="1_h2yge"]
+[ext_resource type="Script" uid="uid://dh6ettyb137wi" path="res://main.gd" id="1_7mycd"]
 [ext_resource type="PackedScene" uid="uid://bw4r1dnxkg52e" path="res://ui/debug/ball_debug.tscn" id="2_h2yge"]
+[ext_resource type="Theme" uid="uid://cl0j5a6u8ghdy" path="res://ui/debug/debug_theme.tres" id="3_272bh"]
+[ext_resource type="PackedScene" uid="uid://6hujiykilkub" path="res://ui/main_menu/main_menu.tscn" id="5_5vw27"]
 [ext_resource type="Shader" uid="uid://b5ms62rb6wusb" path="res://effects/crt.gdshader" id="5_kek77"]
+[ext_resource type="PackedScene" uid="uid://dj42a65c2lch8" path="res://ui/pause_menu.tscn" id="6_kek77"]
 
 [sub_resource type="ShaderMaterial" id="CRTMaterial"]
 shader = ExtResource("5_kek77")
@@ -15,15 +18,32 @@ shader_parameter/vignette_strength = 0.3
 shader_parameter/brightness = 1.15
 
 [node name="main" type="Node3D" unique_id=847149146]
+process_mode = 3
+script = ExtResource("1_7mycd")
 
-[node name="LevelRope" parent="." unique_id=120453199 instance=ExtResource("1_h2yge")]
+[node name="MenuBackdropHost" type="Node3D" parent="." unique_id=1436500335]
+process_mode = 3
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=890154428]
+[node name="LevelHost" type="Node3D" parent="." unique_id=794335711]
+process_mode = 1
 
-[node name="BallDebug" parent="HUD" unique_id=2075786614 instance=ExtResource("2_h2yge")]
+[node name="Hud" type="CanvasLayer" parent="." unique_id=890154428]
+process_mode = 1
+visible = false
+
+[node name="BallDebug" parent="Hud" unique_id=2075786614 instance=ExtResource("2_h2yge")]
+
+[node name="MagnetStatus" type="Label" parent="Hud" unique_id=1635748391]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 420.0
+offset_bottom = 44.0
+theme = ExtResource("3_272bh")
+text = "MAGNET: OFF  •  F to toggle"
 
 [node name="PostProcessing" type="CanvasLayer" parent="." unique_id=419432033]
 layer = 0
+visible = false
 
 [node name="CRT" type="ColorRect" parent="PostProcessing" unique_id=1198303218]
 material = SubResource("CRTMaterial")
@@ -33,3 +53,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="Menus" type="CanvasLayer" parent="." unique_id=1675168979]
+process_mode = 3
+layer = 20
+
+[node name="MainMenu" parent="Menus" unique_id=1738387567 instance=ExtResource("5_5vw27")]
+
+[node name="PauseMenu" parent="Menus" unique_id=979073813 instance=ExtResource("6_kek77")]

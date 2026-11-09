@@ -1,13 +1,13 @@
+# Exported tuning fields belong together in this settings resource.
+# gdstyle:ignore-file=quality/max-class-variables
 class_name BallSettings
 extends Resource
 
 @export_group("Movement")
 @export var move_force: float = 22.0
 @export var roll_torque: float = 7.0
-
 @export_group("Camera")
 @export var camera_sensitivity: float = 0.0025
-
 @export_group("Impact Effects")
 ## Minimum estimated impulse (mass × measured normal velocity change).
 @export var impact_threshold: float = 5.0
@@ -27,6 +27,5 @@ extends Resource
 @export var camera_shake_decay: float = 3.5
 @export var camera_shake_min_duration: float = 0.18
 @export var spark_count: int = 28
-
 @export_group("Magnet")
 @export var magnet_enabled_on_start: bool = false

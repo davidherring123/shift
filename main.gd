@@ -1,0 +1,180 @@
+extends Node3D
+## Gameplay shell: owns the main menu, level lifetime, pause/resume, HUD binding,
+## post-processing visibility, mouse capture, and scene transitions.
+##
+## Levels are loaded as authored [LevelRoot] scenes. Their authored ball is kept
+## so per-level tuning survives; a replacement ball is only instanced when a level
+## exposes a spawn point without a player. The shell always processes input while
+## the tree is paused, while the level host stays pausable so physics stops.
+
+const PLAYER_SCENE := preload("res://player/ball.tscn")
+const MAIN_MENU_BACKDROP_SCENE := preload("res://ui/main_menu/main_menu_backdrop.tscn")
+
+var _current_definition: LevelDefinition
+var _current_level: LevelRoot
+var _current_player: Node3D
+var _menu_backdrop: Node3D
+var _playing := false
+
+@onready var _backdrop_host: Node3D = $MenuBackdropHost
+@onready var _level_host: Node3D = $LevelHost
+@onready var _hud: CanvasLayer = $Hud
+@onready var _magnet_status: Label = $Hud/MagnetStatus
+@onready var _ball_debug: Control = $Hud/BallDebug
+@onready var _post_processing: CanvasLayer = $PostProcessing
+@onready var _main_menu: MainMenu = $Menus/MainMenu
+@onready var _pause_menu: PauseMenu = $Menus/PauseMenu
+
+
+func _ready() -> void:
+	# Keep the shell responsive to Escape while the level host is paused.
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_magnet_status.add_to_group(&"magnet_status")
+	_main_menu.quit_application = false
+	_main_menu.level_selected.connect(_on_level_selected)
+	_main_menu.quit_requested.connect(_on_quit_requested)
+	_pause_menu.resume_requested.connect(_resume)
+	_pause_menu.restart_level_requested.connect(_restart_level)
+	_pause_menu.main_menu_requested.connect(_return_to_main_menu)
+	_show_main_menu()
+
+
+func _input(event: InputEvent) -> void:
+	# Escape is owned by the shell during play, before the ball's release-mouse
+	# action can see it. The main menu keeps its own Escape handling.
+	if not _playing or not event.is_action_pressed("ui_cancel"):
+		return
+	if _pause_menu.visible:
+		_resume()
+	else:
+		_pause()
+	get_viewport().set_input_as_handled()
+
+
+func _on_level_selected(definition: LevelDefinition) -> void:
+	if definition == null or definition.scene == null:
+		push_warning("Cannot load an empty level definition.")
+		return
+	get_tree().paused = false
+	_main_menu.close_menu()
+	_load_level(definition)
+
+
+func _on_quit_requested() -> void:
+	get_tree().quit()
+
+
+func _pause() -> void:
+	if not _playing or _pause_menu.visible:
+		return
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_pause_menu.open_menu()
+	get_tree().paused = true
+
+
+func _resume() -> void:
+	if not _playing:
+		return
+	get_tree().paused = false
+	_pause_menu.close_menu()
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+func _restart_level() -> void:
+	if _current_definition == null:
+		return
+	get_tree().paused = false
+	_pause_menu.close_menu()
+	_load_level(_current_definition)
+
+
+func _return_to_main_menu() -> void:
+	get_tree().paused = false
+	_pause_menu.close_menu()
+	_unload_level()
+	_current_definition = null
+	_show_main_menu()
+
+
+func _show_main_menu() -> void:
+	_playing = false
+	_hud.visible = false
+	_post_processing.visible = false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_ensure_menu_backdrop()
+	_main_menu.open_menu()
+
+
+func _load_level(definition: LevelDefinition) -> void:
+	_unload_level()
+	_clear_menu_backdrop()
+	var scene := definition.scene.instantiate()
+	var level := scene as LevelRoot
+	if level == null:
+		push_error("Level root must use LevelRoot: %s" % definition.scene.resource_path)
+		scene.queue_free()
+		_current_definition = null
+		_show_main_menu()
+		return
+	_current_definition = definition
+	_level_host.add_child(level)
+	_current_level = level
+	_current_player = _ensure_player(level)
+	if _current_player == null:
+		push_error("Level has no player or spawn point: %s" % definition.scene.resource_path)
+		_unload_level()
+		_current_definition = null
+		_show_main_menu()
+		return
+	_playing = true
+	_hud.visible = true
+	_post_processing.visible = true
+	_ball_debug.call("bind_ball", _current_player)
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+## Keeps an authored ball (and its settings), otherwise spawns the shared scene.
+## The spawn point stays authoritative so reset and shell spawning agree.
+func _ensure_player(level: LevelRoot) -> Node3D:
+	var player := level.get_player()
+	var spawn := level.get_spawn_transform()
+	if player == null:
+		player = PLAYER_SCENE.instantiate() as Node3D
+		level.add_child(player)
+		level.set_player(player)
+	if player.has_method("place_at_spawn"):
+		player.call("place_at_spawn", spawn)
+	return player
+
+
+## The menu backdrop is a normal 3D scene with its own camera and environment.
+## It is only mounted while the menu is up, so it cannot override a level camera
+## or sky after gameplay starts.
+func _ensure_menu_backdrop() -> void:
+	if is_instance_valid(_menu_backdrop):
+		return
+	_menu_backdrop = MAIN_MENU_BACKDROP_SCENE.instantiate() as Node3D
+	_backdrop_host.add_child(_menu_backdrop)
+
+
+func _clear_menu_backdrop() -> void:
+	var backdrop := _menu_backdrop
+	_menu_backdrop = null
+	if not is_instance_valid(backdrop):
+		return
+	if backdrop.get_parent():
+		backdrop.get_parent().remove_child(backdrop)
+	backdrop.queue_free()
+
+
+func _unload_level() -> void:
+	_ball_debug.call("bind_ball", null)
+	if is_instance_valid(_current_level):
+		if _current_level.get_parent():
+			_current_level.get_parent().remove_child(_current_level)
+		_current_level.queue_free()
+	_current_level = null
+	_current_player = null
+	_playing = false
+	_hud.visible = false
+	_post_processing.visible = false
