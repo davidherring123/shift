@@ -4,22 +4,25 @@ Shift is a 3D physics playground built in Godot, centered on a rolling ball with
 
 ## Getting started
 
-Open `project.godot` in Godot 4.7 and run the project (F6 runs an individual scene; F5 runs `main.tscn`). The project uses the Forward+ renderer and Jolt Physics. Editor addons are managed by GodotEnv through `addons.jsonc`; restore them with `godotenv addons install`.
+Open `project.godot` in Godot 4.7 and run the project (F6 runs an individual level or scene; F5 runs `main.tscn`, the gameplay shell with the main menu). The project uses the Forward+ renderer and Jolt Physics. Editor addons are managed by GodotEnv through `addons.jsonc`; restore them with `godotenv addons install`.
 
-**Controls:** WASD to roll, mouse to look, F to toggle magnetism, R to reset the ball, Tab to toggle the debug HUD, and Escape to release the mouse. Click to capture it again.
+**Controls:** WASD to roll, mouse to look, F to toggle magnetism, R to reset the ball, Tab to toggle the debug HUD, and Escape to pause/resume in the gameplay shell. While paused, Resume restores play, Restart Level reloads the whole level, and Main Menu unloads it. In a standalone F6 level Escape releases the mouse; click to capture it again.
 
 ## Domains
 
-- `levels/` — playable scene composition, lighting, camera HUD, and object instances.
+- `main.tscn` / `main.gd` — gameplay shell: main menu and menu backdrop lifetime, catalog level loading, authored-player handoff, pause/resume, HUD binding, post-processing, mouse capture, and scene transitions.
+- `levels/` — playable scene composition, spawn metadata, lighting, and object instances. Levels do not own menus, HUD, or post-processing.
 - `player/` — ball controller, settings resource, and reflective magnet-mode shader.
-- `magnet/` — reusable spherical magnet scene, attraction logic, and settings resource.
+- `environment/magnet/` — reusable spherical magnet scene, attraction logic, and settings resource.
 - `environment/platform/` — reusable platform scene with mesh and collision.
 - `environment/ramp/` — reusable solid wedge ramp; its tool script builds matching visual and collision geometry in the editor and at runtime.
 - `environment/grid.gdshader` — shared terrain surface shader.
 - `effects/` — CRT/downsampling shader.
-- `rope/` — configurable physics ropes, joints, and payload attachments.
-- `ui/` — reusable debug HUD.
+- `environment/rope/` — configurable physics ropes, joints, and payload attachments.
+- `ui/` — shared menu theme, main/pause menus, menu panel and level rows, the menu-only 3D backdrop, and the debug HUD.
 
-Place instances of the platform, ramp, and magnet scenes into levels. Magnet force, range, and falloff are editable through its Settings resource. Use Make Unique on that resource for per-instance tuning.
+Place instances of the platform, ramp, and magnet scenes into levels. Magnet force, range, and falloff are editable through its Settings resource. Use Make Unique on that resource for per-instance tuning. Levels are authored with normal Godot instancing and snapping; a custom editor palette is deferred.
 
-See [physics.md](physics.md) for physics design notes and [rope/README.md](rope/README.md) for rope authoring and checks. This is an evolving gameplay prototype.
+See [physics.md](physics.md) for physics design notes, [levels/README.md](levels/README.md) for level authoring and the gameplay-shell contract, [ui/README.md](ui/README.md) for menu composition, and [environment/rope/README.md](environment/rope/README.md) for rope authoring and checks. This is an evolving gameplay prototype.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for gdStyle setup, checks, and Conventional Commit guidelines.
