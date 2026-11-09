@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cqk50ta5mjs46"]
 
 [ext_resource type="PackedScene" uid="uid://dbuxxb8jb2ik0" path="res://levels/level_rope.tscn" id="1_h2yge"]
-[ext_resource type="PackedScene" uid="uid://bw4r1dnxkg52e" path="res://ui/ball_debug.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://bw4r1dnxkg52e" path="res://ui/debug/ball_debug.tscn" id="2_h2yge"]
 [ext_resource type="Shader" uid="uid://b5ms62rb6wusb" path="res://effects/crt.gdshader" id="5_kek77"]
 
 [sub_resource type="ShaderMaterial" id="CRTMaterial"]

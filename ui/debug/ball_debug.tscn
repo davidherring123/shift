@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bw4r1dnxkg52e"]
 
-[ext_resource type="Theme" path="res://ui/debug_theme.tres" id="1_5eahm"]
-[ext_resource type="Script" uid="uid://emj8103rg1t0" path="res://ui/ball_debug.gd" id="1_blpxg"]
+[ext_resource type="Theme" uid="uid://cl0j5a6u8ghdy" path="res://ui/debug/debug_theme.tres" id="1_5eahm"]
+[ext_resource type="Script" uid="uid://emj8103rg1t0" path="res://ui/debug/ball_debug.gd" id="1_blpxg"]
 
 [node name="BallDebug" type="Control" unique_id=2075786614]
 visible = false

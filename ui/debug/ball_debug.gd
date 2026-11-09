@@ -2,21 +2,21 @@ extends Control
 
 ## Read-only telemetry. Script forces exclude gravity, damping, and contact impulses.
 @export var ball_path: NodePath
-@onready var ball: RigidBody3D = get_node_or_null(ball_path) as RigidBody3D
-@onready var panel: PanelContainer = $Panel
-@onready var rows: GridContainer = $Panel/Content/Rows
 
 var values: Dictionary = {}
 var refresh_left: float = 0.0
 var last_impact: float = 0.0
+var ball: RigidBody3D
+
+@onready var panel: PanelContainer = $Panel
+@onready var rows: GridContainer = $Panel/Content/Rows
 
 
 func _ready() -> void:
 	for index in range(0, rows.get_child_count(), 2):
 		var label := rows.get_child(index) as Label
 		values[label.text] = rows.get_child(index + 1) as Label
-	if ball:
-		ball.connect("landed", _on_landed)
+	bind_ball(get_node_or_null(ball_path) as RigidBody3D)
 	_refresh.call_deferred()
 
 
@@ -40,6 +40,17 @@ func _process(delta: float) -> void:
 
 func _on_landed(_point: Vector3, _normal: Vector3, impulse: float) -> void:
 	last_impact = impulse
+
+
+## Rebinds telemetry when the gameplay shell loads or unloads a level.
+func bind_ball(value: RigidBody3D) -> void:
+	if is_instance_valid(ball) and ball.is_connected("landed", _on_landed):
+		ball.disconnect("landed", _on_landed)
+	ball = value
+	last_impact = 0.0
+	if is_instance_valid(ball) and not ball.is_connected("landed", _on_landed):
+		ball.connect("landed", _on_landed)
+	_refresh.call_deferred()
 
 
 func _refresh() -> void:
@@ -68,8 +79,8 @@ func _refresh() -> void:
 	_set_value("Last impact", "%.2f N·s" % last_impact)
 
 
-func _set_value(caption: String, text: String) -> void:
-	(values[caption] as Label).text = text
+func _set_value(caption: String, value: String) -> void:
+	(values[caption] as Label).text = value
 
 
 func _vector(value: Vector3) -> String:
