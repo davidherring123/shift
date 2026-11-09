@@ -1,0 +1,41 @@
+#!/usr/bin/env bash
+# Blocks commits whose staged GDScript has gdStyle formatting or lint problems.
+# Checks the staged versions of the files, not whatever is in the working tree.
+
+set -euo pipefail
+
+# Git GUIs can run hooks without the shell's PATH.
+export PATH="$HOME/.local/bin:$PATH"
+
+repo_root="$(git rev-parse --show-toplevel)"
+cd "$repo_root"
+
+if [ -z "$(git diff --cached --name-only --diff-filter=ACMR -- '*.gd')" ]; then
+	exit 0
+fi
+
+if [ ! -f "$repo_root/gdstyle.toml" ]; then
+	echo "pre-commit: gdstyle.toml is missing. Its contents are documented in CONTRIBUTING.md." >&2
+	exit 1
+fi
+
+if ! command -v gdstyle >/dev/null 2>&1; then
+	echo "pre-commit: gdstyle not found. Install it from https://github.com/atelico/gdstyle/releases/tag/v0.5.0" >&2
+	exit 1
+fi
+
+staged_dir="$(mktemp -d)"
+trap 'rm -rf "$staged_dir"' EXIT
+
+git diff --cached --name-only --diff-filter=ACMR -z -- '*.gd' |
+	git checkout-index --stdin -z --prefix="$staged_dir/"
+
+status=0
+gdstyle fmt --check --config "$repo_root/gdstyle.toml" "$staged_dir" || status=1
+gdstyle check --max-warnings 0 --config "$repo_root/gdstyle.toml" "$staged_dir" || status=1
+
+if [ "$status" -ne 0 ]; then
+	echo "pre-commit: fix the gdStyle problems above, stage the fixes, and commit again." >&2
+fi
+
+exit "$status"
