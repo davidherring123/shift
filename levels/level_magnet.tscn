@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://byyhpo4yemfcl"]
 
 [ext_resource type="PackedScene" uid="uid://c5ufd3cn6mcq6" path="res://player/ball.tscn" id="1_oi2kp"]
+[ext_resource type="Script" uid="uid://d05wl1jxmo44w" path="res://levels/level_root.gd" id="1_q0l8r"]
 [ext_resource type="PackedScene" path="res://environment/ramp/ramp.tscn" id="2_q0l8r"]
 [ext_resource type="PackedScene" path="res://environment/platform/platform.tscn" id="3_6nilq"]
 [ext_resource type="PackedScene" uid="uid://cwft5r5msprll" path="res://environment/magnet/magnet.tscn" id="4_nfufi"]
@@ -23,6 +24,10 @@ ambient_light_energy = 0.65
 tonemap_mode = 2
 
 [node name="LevelMagnet" type="Node3D" unique_id=600596586]
+script = ExtResource("1_q0l8r")
+player_path = NodePath("Ball")
+spawn_point_path = NodePath("SpawnPoint")
+objects_path = NodePath("Objects")
 
 [node name="Ball" parent="." unique_id=348468945 instance=ExtResource("1_oi2kp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
@@ -45,3 +50,8 @@ environment = SubResource("Environment_q0l8r")
 transform = Transform3D(0.8678192, 0.37977985, -0.3204015, 0, 0.64482653, 0.76432896, 0.4968801, -0.6632993, 0.55959284, 0, 0, 0)
 light_energy = 1.5
 shadow_enabled = true
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1309126414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+
+[node name="Objects" type="Node3D" parent="." unique_id=977411476]

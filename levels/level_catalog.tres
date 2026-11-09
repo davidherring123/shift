@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="LevelCatalog" format=3 uid="uid://ban88f4qm8lk6"]
+
+[ext_resource type="Script" uid="uid://n5jcgiluegnv" path="res://levels/level_definition.gd" id="1_wbvic"]
+[ext_resource type="Resource" uid="uid://b2452g454q4n4" path="res://levels/definitions/level_0.tres" id="2_1lcab"]
+[ext_resource type="Resource" uid="uid://s5c04rb4eakt" path="res://levels/definitions/level_magnet.tres" id="3_kt221"]
+[ext_resource type="Resource" uid="uid://cgp7x86wrua2h" path="res://levels/definitions/level_rope.tres" id="4_vd1n6"]
+[ext_resource type="Script" uid="uid://b67eape2j54ff" path="res://levels/level_catalog.gd" id="5_532im"]
+
+[resource]
+script = ExtResource("5_532im")
+definitions = Array[ExtResource("1_wbvic")]([ExtResource("2_1lcab"), ExtResource("3_kt221"), ExtResource("4_vd1n6")])
