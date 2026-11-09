@@ -6,14 +6,16 @@ Use the usual ball controls; F toggles magnet mode. Move the mouse to look up.
 
 ## Authoring in Godot
 
-1. Instance `res://rope/rope.tscn` in a level. Its origin is the start; the rope
-   extends along local **-Y**. Rotate it to change direction. Keep scale at 1,
-   including parent scale.
+1. Instance `res://environment/rope/rope.tscn` in a level. Its origin is the start;
+   the rope extends along local **-Y**. Rotate it to change direction. Keep scale
+   at 1, including parent scale.
 2. Expand **Settings** in the Inspector. Use **Make Unique** before changing one
    instance's length, segment count, mass, thickness, damping, or color.
-3. Instance `res://rope/rope_attachment.tscn` as a **direct child** of the rope.
+3. Instance `res://environment/rope/rope_attachment.tscn` as a **direct child** of
+   the rope.
 4. Add a payload scene beneath the attachment, such as
-   `res://magnet/hanging_magnet.tscn` or `res://rope/weight.tscn`.
+   `res://environment/magnet/hanging_magnet.tscn` or
+   `res://environment/rope/weight.tscn`.
 5. Set **Along** from 0 to 1. Positions snap to the nearest segment endpoint;
    the editor preview moves the marker and payload automatically.
 6. Set **Socket** in the payload body's local coordinates. For the supplied
@@ -52,7 +54,7 @@ resources. The script extends `PhysicsBody3D` so either native body type can use
 it. Dynamic magnets receive the opposite of the force applied to the ball;
 static magnets remain fixed. Touching spherical magnets use rolling adhesion
 instead of continuous full attraction, and excessive rope tension can break the
-contact. See `magnet/README.md`. No attraction code is duplicated.
+contact. See `environment/magnet/README.md`. No attraction code is duplicated.
 
 ## Tuning and verification
 
@@ -67,7 +69,7 @@ configurable; keep the rope layer out of its mask for self-collision exclusion.
 Run focused checks with your Godot binary:
 
 ```sh
-Godot --headless --path . --script rope/test_rope.gd --fixed-fps 60
+Godot --headless --path . --script environment/rope/test_rope.gd --fixed-fps 60
 ```
 
 Checks cover multiple payloads, impulse response, both pinned endpoints, rigid

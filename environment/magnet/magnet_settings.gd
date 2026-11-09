@@ -5,7 +5,6 @@ extends Resource
 @export_range(0.0, 200.0, 1.0) var force: float = 45.0
 @export_range(0.0, 40.0, 0.5) var attraction_range: float = 16.0
 @export_range(0.1, 4.0, 0.1) var falloff_power: float = 1.0
-
 @export_group("Rolling Adhesion")
 @export var adhesion_enabled: bool = true
 ## Response frequency of the soft radial constraint, in radians/second.

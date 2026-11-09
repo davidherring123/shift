@@ -16,6 +16,7 @@ var visuals: Array[MeshInstance3D] = []
 var step: float
 var preview_key: Array = []
 
+
 func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
@@ -34,7 +35,10 @@ func _ready() -> void:
 		body.collision_mask = settings.collision_mask if settings.collide_with_world else 0
 		add_child(body)
 		body.top_level = true
-		body.global_transform = global_transform * Transform3D(Basis.IDENTITY, Vector3.DOWN * step * (i + 0.5))
+		body.global_transform = global_transform * Transform3D(
+			Basis.IDENTITY,
+			Vector3.DOWN * step * (i + 0.5),
+		)
 		var collision := CollisionShape3D.new()
 		var shape := CapsuleShape3D.new()
 		shape.radius = minf(settings.radius, step * 0.45)
@@ -52,11 +56,55 @@ func _ready() -> void:
 			attach(child)
 	_process(0.0)
 
+
+# Preview geometry and attachment updates share this per-frame traversal.
+# gdstyle:ignore=quality/max-local-variables
+func _process(_delta: float) -> void:
+	if Engine.is_editor_hint():
+		if settings == null or settings.segments < 2 or settings.length <= 0.0:
+			return
+		var key := [settings.length, settings.segments, settings.radius, settings.color]
+		if key != preview_key:
+			for visual in visuals:
+				visual.free()
+			visuals.clear()
+			step = settings.length / settings.segments
+			for i in settings.segments:
+				add_visual()
+			preview_key = key
+		for child in get_children():
+			if child is RopeAttachment:
+				var child_index := roundi(clampf(child.along, 0.0, 1.0) * settings.segments)
+				child.position = Vector3.DOWN * child_index * step
+	for i in visuals.size():
+		var a := point(i)
+		var b := point(i + 1)
+		var direction := b - a
+		var y := direction.normalized()
+		var reference := Vector3.RIGHT if absf(y.dot(Vector3.UP)) > 0.99 else Vector3.UP
+		var x := reference.cross(y).normalized()
+		var basis := Basis(x, y * maxf(direction.length(), 0.001), x.cross(y))
+		visuals[i].global_transform = Transform3D(basis, (a + b) * 0.5)
+	for attachment in decorations:
+		var object := attachment.payload()
+		var attachment_index := roundi(clampf(attachment.along, 0.0, 1.0) * settings.segments)
+		object.global_position += point(attachment_index) - object.to_global(attachment.socket)
+
+
+func _get_configuration_warnings() -> PackedStringArray:
+	if not global_basis.get_scale().is_equal_approx(Vector3.ONE):
+		# Keep the editor warning as one readable message.
+		# gdstyle:ignore=format/max-line-length
+		return ["Keep the rope and its parents at unit scale. Adjust RopeSettings.length and radius instead."]
+	return []
+
+
 func point(index: int) -> Vector3:
 	if Engine.is_editor_hint():
 		return to_global(Vector3.DOWN * step * index)
 	var body := bodies[mini(index, bodies.size() - 1)]
 	return body.to_global(Vector3.UP * step * (0.5 if index < bodies.size() else -0.5))
+
 
 func anchor(index: int, pinned: bool, path: NodePath) -> void:
 	var target := get_node_or_null(path) as PhysicsBody3D if not path.is_empty() else null
@@ -70,6 +118,7 @@ func anchor(index: int, pinned: bool, path: NodePath) -> void:
 		add_child(target)
 		target.global_position = point(index)
 	connect_bodies(target, bodies[mini(index, bodies.size() - 1)], point(index), false)
+
 
 func attach(attachment: RopeAttachment) -> void:
 	var object := attachment.payload()
@@ -90,9 +139,15 @@ func attach(attachment: RopeAttachment) -> void:
 	elif object is RigidBody3D:
 		for body in bodies:
 			body.add_collision_exception_with(object)
-		connect_bodies(bodies[mini(index, bodies.size() - 1)], object, point(index), attachment.mode == RopeAttachment.Mode.RIGID)
+		connect_bodies(
+			bodies[mini(index, bodies.size() - 1)],
+			object,
+			point(index),
+			attachment.mode == RopeAttachment.Mode.RIGID,
+		)
 	else:
 		push_error("Physical rope payload must be a RigidBody3D: " + str(object.get_path()))
+
 
 func connect_bodies(a: PhysicsBody3D, b: PhysicsBody3D, at: Vector3, rigid: bool) -> Joint3D:
 	var joint: Joint3D
@@ -114,33 +169,6 @@ func connect_bodies(a: PhysicsBody3D, b: PhysicsBody3D, at: Vector3, rigid: bool
 	joint.exclude_nodes_from_collision = true
 	return joint
 
-func _process(_delta: float) -> void:
-	if Engine.is_editor_hint():
-		if settings == null or settings.segments < 2 or settings.length <= 0.0:
-			return
-		var key := [settings.length, settings.segments, settings.radius, settings.color]
-		if key != preview_key:
-			for visual in visuals:
-				visual.free()
-			visuals.clear()
-			step = settings.length / settings.segments
-			for i in settings.segments:
-				add_visual()
-			preview_key = key
-		for child in get_children():
-			if child is RopeAttachment:
-				child.position = Vector3.DOWN * roundi(clampf(child.along, 0.0, 1.0) * settings.segments) * step
-	for i in visuals.size():
-		var a := point(i)
-		var b := point(i + 1)
-		var direction := b - a
-		var y := direction.normalized()
-		var reference := Vector3.RIGHT if absf(y.dot(Vector3.UP)) > 0.99 else Vector3.UP
-		var x := reference.cross(y).normalized()
-		visuals[i].global_transform = Transform3D(Basis(x, y * maxf(direction.length(), 0.001), x.cross(y)), (a + b) * 0.5)
-	for attachment in decorations:
-		var object := attachment.payload()
-		object.global_position += point(roundi(clampf(attachment.along, 0.0, 1.0) * settings.segments)) - object.to_global(attachment.socket)
 
 func add_visual() -> void:
 	var mesh := MeshInstance3D.new()
@@ -156,8 +184,3 @@ func add_visual() -> void:
 	add_child(mesh)
 	mesh.top_level = true
 	visuals.append(mesh)
-
-func _get_configuration_warnings() -> PackedStringArray:
-	if not global_basis.get_scale().is_equal_approx(Vector3.ONE):
-		return ["Keep the rope and its parents at unit scale. Adjust RopeSettings.length and radius instead."]
-	return []

@@ -2,9 +2,9 @@
 
 [ext_resource type="PackedScene" path="res://environment/platform/platform.tscn" id="1_5ytgb"]
 [ext_resource type="PackedScene" uid="uid://c5ufd3cn6mcq6" path="res://player/ball.tscn" id="2_tdutd"]
-[ext_resource type="PackedScene" uid="uid://b2qyyf4jl5b42" path="res://rope/rope.tscn" id="3_ak365"]
-[ext_resource type="PackedScene" uid="uid://wd5k2dvigpd6" path="res://rope/rope_attachment.tscn" id="4_ttrtd"]
-[ext_resource type="PackedScene" uid="uid://wup801eamg5n" path="res://magnet/hanging_magnet.tscn" id="5_de7jp"]
+[ext_resource type="PackedScene" uid="uid://b2qyyf4jl5b42" path="res://environment/rope/rope.tscn" id="3_ak365"]
+[ext_resource type="PackedScene" uid="uid://wd5k2dvigpd6" path="res://environment/rope/rope_attachment.tscn" id="4_ttrtd"]
+[ext_resource type="PackedScene" uid="uid://wup801eamg5n" path="res://environment/magnet/hanging_magnet.tscn" id="5_de7jp"]
 
 [sub_resource type="ProceduralSkyMaterial" id="SkyMaterial"]
 sky_top_color = Color(0.08, 0.15, 0.25, 1)
