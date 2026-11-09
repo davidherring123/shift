@@ -1,18 +1,31 @@
 class_name BallStateMachine
 extends Node
+
+signal state_changed(previous: State, current: State)
+
 ## Owns movement forces and temporary constraints. Input requests arrive from the
 ## ball; states decide which forces may run. Future powers belong at this boundary,
 ## rather than independently modifying the body's velocity or adding constraints.
 
-enum State { NORMAL, MAGNETIC, RESETTING }
-signal state_changed(previous: State, current: State)
+enum State {
+	NORMAL,
+	MAGNETIC,
+	RESETTING,
+}
 
 var state: State = State.NORMAL
 var contacts: Dictionary[int, MagneticContact] = {}
+
 @onready var ball := get_parent() as RigidBody3D
 
 
-func step(delta: float, magnet_enabled: bool, resetting: bool, drive_force: Vector3, drive_torque: Vector3) -> void:
+func step(
+	delta: float,
+	magnet_enabled: bool,
+	resetting: bool,
+	drive_force: Vector3,
+	drive_torque: Vector3,
+) -> void:
 	ball.debug_drive_force = Vector3.ZERO
 	ball.debug_torque = Vector3.ZERO
 	ball.debug_magnet_force = Vector3.ZERO
