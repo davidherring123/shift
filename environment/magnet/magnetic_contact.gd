@@ -4,7 +4,11 @@ extends RefCounted
 ## Collision handles compression. This handles tension, without locking rotation
 ## or tangential travel. It never writes transforms or velocities.
 
-enum State { ATTRACTING, ADHERING, BREAKAWAY }
+enum State {
+	ATTRACTING,
+	ADHERING,
+	BREAKAWAY,
+}
 
 var state: State = State.ATTRACTING
 var cooldown_left: float = 0.0
@@ -12,6 +16,8 @@ var overload_time: float = 0.0
 var required_force: float = 0.0
 
 
+# Keep the pair's constraint calculation and state transitions in one solver step.
+# gdstyle:ignore=quality/max-function-length,quality/max-branches,quality/max-local-variables
 func resolve(ball: RigidBody3D, magnet: MagnetBody, attraction: Vector3, delta: float) -> Vector3:
 	var tuning := magnet.settings
 	required_force = 0.0
@@ -61,7 +67,8 @@ func resolve(ball: RigidBody3D, magnet: MagnetBody, attraction: Vector3, delta: 
 		overload_time += delta
 	else:
 		overload_time = 0.0
-	if gap > tuning.adhesion_max_gap or (required_force > strength and overload_time >= tuning.adhesion_break_delay):
+	if (gap > tuning.adhesion_max_gap
+			or (required_force > strength and overload_time >= tuning.adhesion_break_delay)):
 		transition_to(State.BREAKAWAY)
 		cooldown_left = tuning.adhesion_reattach_delay
 		overload_time = 0.0

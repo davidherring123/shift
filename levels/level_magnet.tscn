@@ -3,7 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c5ufd3cn6mcq6" path="res://player/ball.tscn" id="1_oi2kp"]
 [ext_resource type="PackedScene" path="res://environment/ramp/ramp.tscn" id="2_q0l8r"]
 [ext_resource type="PackedScene" path="res://environment/platform/platform.tscn" id="3_6nilq"]
-[ext_resource type="PackedScene" uid="uid://cwft5r5msprll" path="res://magnet/magnet.tscn" id="4_nfufi"]
+[ext_resource type="PackedScene" uid="uid://cwft5r5msprll" path="res://environment/magnet/magnet.tscn" id="4_nfufi"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_oi2kp"]
 sky_top_color = Color(0.08, 0.15, 0.25, 1)

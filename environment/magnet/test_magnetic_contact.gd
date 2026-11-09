@@ -1,5 +1,8 @@
+# Tests advance physics frames in loops and instantiate fresh fixtures per scenario.
+# gdstyle:ignore-file=quality/await-in-loop
+# gdstyle:ignore-file=quality/duplicated-load
 extends SceneTree
-## Godot --headless --path . --script magnet/test_magnetic_contact.gd --fixed-fps 120
+## Godot --headless --path . --script environment/magnet/test_magnetic_contact.gd --fixed-fps 120
 
 var failures: Array[String] = []
 var world: Node3D
@@ -31,7 +34,10 @@ func setup(dynamic: bool, offset: Vector3) -> void:
 	root.add_child(world)
 	current_scene = world
 	ball = load("res://player/ball.tscn").instantiate() as RigidBody3D
-	magnet = load("res://magnet/hanging_magnet.tscn" if dynamic else "res://magnet/magnet.tscn").instantiate() as PhysicsBody3D
+	if dynamic:
+		magnet = load("res://environment/magnet/hanging_magnet.tscn").instantiate() as PhysicsBody3D
+	else:
+		magnet = load("res://environment/magnet/magnet.tscn").instantiate() as PhysicsBody3D
 	magnet.position = Vector3(0, 20, 0)
 	ball.position = magnet.position + offset
 	# Test tuning is local, independent of scene/resource overrides made while authoring.
@@ -62,44 +68,93 @@ func run() -> void:
 		await check_supported_load_and_release()
 		await check_rope_breakaway()
 		await check_normal_movement()
+		# Report completion of each tested physics rate to the headless runner.
+		# gdstyle:ignore=quality/no-debug-print
 		print("Magnetic contact scenarios completed at %d Hz" % rate)
+	# Emit the aggregate regression result for the command-line runner.
+	# gdstyle:ignore=quality/no-debug-print
 	print("Magnetic contact checks: %d failures" % failures.size())
 	quit(0 if failures.is_empty() else 1)
 
 
+# Keep this sequential physics scenario and its assertions together.
+# gdstyle:ignore=quality/max-function-length
 func check_rest_and_rolling() -> void:
 	setup(true, Vector3.LEFT * 1.74)
 	await advance(2.0)
-	check(contact() != null and contact().state == MagneticContact.State.ADHERING, "Touching spheres should enter adhesion")
-	check(ball.debug_magnet_force.length() < 1.0, "Unloaded contact should not continuously squeeze")
-	var momentum_before: Vector3 = ball.linear_velocity * ball.mass + magnet.linear_velocity * magnet.mass
+	check(
+		contact() != null and contact().state == MagneticContact.State.ADHERING,
+		"Touching spheres should enter adhesion",
+	)
+	check(
+		ball.debug_magnet_force.length() < 1.0,
+		"Unloaded contact should not continuously squeeze",
+	)
+	var momentum_before: Vector3 = (
+		ball.linear_velocity * ball.mass + magnet.linear_velocity * magnet.mass
+	)
 	ball.apply_torque_impulse(Vector3.RIGHT)
 	await advance(0.2)
-	check((ball.angular_velocity - magnet.angular_velocity).length() > 0.5, "Adhesion must not lock rotation")
+	check(
+		(ball.angular_velocity - magnet.angular_velocity).length() > 0.5,
+		"Adhesion must not lock rotation",
+	)
 	var before := (ball.global_position - magnet.global_position).normalized()
 	ball.apply_central_impulse(Vector3(0, 0, 2))
 	await advance(1.0)
 	var after := (ball.global_position - magnet.global_position).normalized()
-	check(before.angle_to(after) > 0.15, "Ball must be able to travel tangentially around the magnet")
-	check(contact().state == MagneticContact.State.ADHERING, "Gentle tangential travel should remain attached")
-	check(absf(ball.global_position.distance_to(magnet.global_position) - 1.75) < 0.06, "Rolling contact exceeded allowed numerical softness")
-	var momentum_after: Vector3 = ball.linear_velocity * ball.mass + magnet.linear_velocity * magnet.mass
-	check((momentum_after - momentum_before - Vector3(0, 0, 2)).length() < 0.05, "Dynamic adhesion should conserve pair momentum")
+	check(
+		before.angle_to(after) > 0.15,
+		"Ball must be able to travel tangentially around the magnet",
+	)
+	check(
+		contact().state == MagneticContact.State.ADHERING,
+		"Gentle tangential travel should remain attached",
+	)
+	check(
+		absf(ball.global_position.distance_to(magnet.global_position) - 1.75) < 0.06,
+		"Rolling contact exceeded allowed numerical softness",
+	)
+	var momentum_after: Vector3 = (
+		ball.linear_velocity * ball.mass + magnet.linear_velocity * magnet.mass
+	)
+	check(
+		(momentum_after - momentum_before - Vector3(0, 0, 2)).length() < 0.05,
+		"Dynamic adhesion should conserve pair momentum",
+	)
 	# Disabling the power exits its state and releases every owned contact.
 	ball.magnet_enabled = false
 	await advance(0.05)
-	check(ball.motion_state.state == BallStateMachine.State.NORMAL and ball.motion_state.contacts.is_empty(), "Normal state must own no magnetic constraints")
-	check(ball.debug_magnet_force.is_zero_approx(), "Disabling magnet mode must stop magnetic force")
+	var in_normal_state: bool = (
+		ball.motion_state.state == BallStateMachine.State.NORMAL
+		and ball.motion_state.contacts.is_empty()
+	)
+	check(in_normal_state, "Normal state must own no magnetic constraints")
+	check(
+		ball.debug_magnet_force.is_zero_approx(),
+		"Disabling magnet mode must stop magnetic force",
+	)
 	await teardown()
 
 
+# Keep this sequential physics scenario and its assertions together.
+# gdstyle:ignore=quality/max-function-length
 func check_supported_load_and_release() -> void:
 	setup(false, Vector3.DOWN * 1.74)
 	ball.gravity_scale = 1.0
 	await advance(3.0)
-	check(contact().state == MagneticContact.State.ADHERING, "Sub-limit hanging weight should stay attached")
-	check(ball.global_position.distance_to(magnet.global_position) < 1.80, "Adhesion should support the ball's weight")
-	check(absf(ball.debug_magnet_force.length() - 19.6) < 2.0, "Contact should apply supporting force, not full 186N attraction")
+	check(
+		contact().state == MagneticContact.State.ADHERING,
+		"Sub-limit hanging weight should stay attached",
+	)
+	check(
+		ball.global_position.distance_to(magnet.global_position) < 1.80,
+		"Adhesion should support the ball's weight",
+	)
+	check(
+		absf(ball.debug_magnet_force.length() - 19.6) < 2.0,
+		"Contact should apply supporting force, not full 186N attraction",
+	)
 	ball.constant_force = Vector3.DOWN * 400.0
 	var broke := false
 	for frame in ceili(0.5 * Engine.physics_ticks_per_second):
@@ -110,16 +165,30 @@ func check_supported_load_and_release() -> void:
 	check(broke, "An overload must enter breakaway")
 	check(ball.debug_magnet_force.is_zero_approx(), "Breakaway must stop this pair's inward force")
 	await advance(0.1)
-	check(contact().state == MagneticContact.State.BREAKAWAY, "Cooldown should prevent immediate reattachment")
+	check(
+		contact().state == MagneticContact.State.BREAKAWAY,
+		"Cooldown should prevent immediate reattachment",
+	)
 	ball.constant_force = Vector3.ZERO
 	await advance(0.15)
-	check(contact().state == MagneticContact.State.ATTRACTING and ball.debug_magnet_force.length() > 0.0, "Normal attraction should resume after breakaway cooldown")
+	var attracting_again: bool = (
+		contact().state == MagneticContact.State.ATTRACTING
+		and ball.debug_magnet_force.length() > 0.0
+	)
+	check(attracting_again, "Normal attraction should resume after breakaway cooldown")
 	var yaw: float = ball.camera_yaw
 	var pitch: float = ball.camera_pitch
 	ball._restart()
-	check(ball.motion_state.state == BallStateMachine.State.RESETTING and ball.motion_state.contacts.is_empty(), "Reset must release all magnetic contacts immediately")
+	var resetting_state: bool = (
+		ball.motion_state.state == BallStateMachine.State.RESETTING
+		and ball.motion_state.contacts.is_empty()
+	)
+	check(resetting_state, "Reset must release all magnetic contacts immediately")
 	await advance(0.1)
-	check(is_equal_approx(ball.camera_yaw, yaw) and is_equal_approx(ball.camera_pitch, pitch), "Reset must preserve camera angles")
+	check(
+		is_equal_approx(ball.camera_yaw, yaw) and is_equal_approx(ball.camera_pitch, pitch),
+		"Reset must preserve camera angles",
+	)
 	magnet.queue_free()
 	await advance(0.1)
 	check(ball.motion_state.contacts.is_empty(), "Deleted magnets must leave no stale constraints")
@@ -138,10 +207,25 @@ func check_normal_movement() -> void:
 	Input.action_press("move_forward")
 	await advance(1.0)
 	Input.action_release("move_forward")
-	check(ball.motion_state.state == BallStateMachine.State.NORMAL, "Ordinary movement should use normal state")
-	check(ball.global_position.z < -1.0 and ball.angular_velocity.length() > 0.5, "Normal state must preserve driven rolling")
-	ball.motion_state.step(1.0 / Engine.physics_ticks_per_second, true, true, Vector3.ONE * 20.0, Vector3.ONE * 5.0)
-	check(ball.debug_drive_force.is_zero_approx() and ball.debug_torque.is_zero_approx(), "Reset state must reject movement requests")
+	check(
+		ball.motion_state.state == BallStateMachine.State.NORMAL,
+		"Ordinary movement should use normal state",
+	)
+	check(
+		ball.global_position.z < -1.0 and ball.angular_velocity.length() > 0.5,
+		"Normal state must preserve driven rolling",
+	)
+	ball.motion_state.step(
+		1.0 / Engine.physics_ticks_per_second,
+		true,
+		true,
+		Vector3.ONE * 20.0,
+		Vector3.ONE * 5.0,
+	)
+	check(
+		ball.debug_drive_force.is_zero_approx() and ball.debug_torque.is_zero_approx(),
+		"Reset state must reject movement requests",
+	)
 	await teardown()
 
 
@@ -149,7 +233,7 @@ func check_rope_breakaway() -> void:
 	setup(true, Vector3.DOWN * 1.74)
 	# Replace the free magnet with a real rope payload, preserving its starting point.
 	world.remove_child(magnet)
-	var rope := load("res://rope/rope.tscn").instantiate() as PhysicsRope
+	var rope := load("res://environment/rope/rope.tscn").instantiate() as PhysicsRope
 	rope.settings = RopeSettings.new()
 	rope.settings.length = 2.0
 	rope.settings.segments = 4
@@ -160,7 +244,10 @@ func check_rope_breakaway() -> void:
 	rope.add_child(socket)
 	world.add_child(rope)
 	await advance(2.0)
-	check(contact().state == MagneticContact.State.ADHERING, "Rope-mounted magnet should hold the ball")
+	check(
+		contact().state == MagneticContact.State.ADHERING,
+		"Rope-mounted magnet should hold the ball",
+	)
 	# Ball loading is resisted by the rope's actual joints, not a frozen magnet.
 	ball.constant_force = Vector3.DOWN * 500.0
 	var broke := false
@@ -171,5 +258,8 @@ func check_rope_breakaway() -> void:
 			break
 	check(broke, "Rope tension must be able to pull the magnetic pair apart")
 	await advance(0.1)
-	check(ball.global_position.distance_to(magnet.global_position) > 1.85, "Rope-held magnet and overloaded ball should physically separate")
+	check(
+		ball.global_position.distance_to(magnet.global_position) > 1.85,
+		"Rope-held magnet and overloaded ball should physically separate",
+	)
 	await teardown()

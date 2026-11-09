@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://c5ufd3cn6mcq6" path="res://player/ball.tscn" id="1_yi3jx"]
 [ext_resource type="PackedScene" path="res://environment/platform/platform.tscn" id="2_foxie"]
-[ext_resource type="PackedScene" uid="uid://cwft5r5msprll" path="res://magnet/magnet.tscn" id="3_7d3si"]
+[ext_resource type="PackedScene" uid="uid://cwft5r5msprll" path="res://environment/magnet/magnet.tscn" id="3_7d3si"]
 [ext_resource type="PackedScene" path="res://environment/ramp/ramp.tscn" id="4_jum3j"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_yi3jx"]
