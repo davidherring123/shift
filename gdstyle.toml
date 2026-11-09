@@ -1,0 +1,14 @@
+# gdstyle linter and formatter settings.
+# See https://github.com/atelico/gdstyle for all options.
+
+max_line_length = 100
+use_tabs = true
+
+# Third-party and generated code is not ours to lint.
+exclude = [".godot", ".addons", "addons", "reports"]
+
+# Per-rule severity overrides: "off", "warn", or "error".
+[rules]
+"quality/type-hint" = "warn"
+"quality/no-debug-print" = "warn"
+"quality/allocation-in-loop" = "off"
