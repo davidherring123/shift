@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://bc3w2anqqma1l"]
+
+[ext_resource type="Script" uid="uid://d05wl1jxmo44w" path="res://levels/level_root.gd" id="1_7ldit"]
+[ext_resource type="PackedScene" path="res://environment/platform/platform.tscn" id="2_qclok"]
+[ext_resource type="Environment" uid="uid://d3v46ysvch8ni" path="res://levels/default_level_environment.tres" id="3_kxnm2"]
+[ext_resource type="Script" uid="uid://bpw3aw57p5uw8" path="res://ui/main_menu/backdrop_camera.gd" id="4_74yvl"]
+
+[sub_resource type="Curve3D" id="Curve3D_4mdcn"]
+_data = {
+"points": PackedVector3Array(-5.523, 0, 0, 5.523, 0, 0, 0, 5, 10, 0, 0, 5.523, 0, 0, -5.523, 10, 5, 0, 5.523, 0, 0, -5.523, 0, 0, 0, 5, -10, 0, 0, -5.523, 0, 0, 5.523, -10, 5, 0, -5.523, 0, 0, 5.523, 0, 0, 0, 5, 10),
+"tilts": PackedFloat32Array(0, 0, 0, 0, 0)
+}
+point_count = 5
+
+[node name="MainMenuBackdrop" type="Node3D" unique_id=432058955]
+process_mode = 3
+
+[node name="CameraFocusPoint" type="Marker3D" parent="." unique_id=2059747982]
+transform = Transform3D(0.7071068, 0, -0.7071067, 0, 1, 0, 0.7071067, 0, 0.7071068, 0, 1.5, 0)
+
+[node name="BackdropLevel" type="Node3D" parent="." unique_id=1545943872]
+script = ExtResource("1_7ldit")
+objects_path = NodePath("Objects")
+
+[node name="Objects" type="Node3D" parent="BackdropLevel" unique_id=883476686]
+
+[node name="Platform" parent="BackdropLevel/Objects" unique_id=16911717 instance=ExtResource("2_qclok")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="BackdropLevel" unique_id=1188952950]
+environment = ExtResource("3_kxnm2")
+
+[node name="Sun" type="DirectionalLight3D" parent="BackdropLevel" unique_id=255938662]
+transform = Transform3D(0.8678192, 0.37977985, -0.3204015, 0, 0.64482653, 0.76432896, 0.4968801, -0.6632993, 0.55959284, 0, 0, 0)
+light_energy = 1.5
+shadow_enabled = true
+
+[node name="CameraPath" type="Path3D" parent="." unique_id=940485903]
+curve = SubResource("Curve3D_4mdcn")
+
+[node name="CameraPathFollow" type="PathFollow3D" parent="CameraPath" unique_id=992915713]
+transform = Transform3D(0.70710677, 0, -0.70710665, 0, 0.9999997, 0, 0.70710665, 0, 0.70710677, 0, 5, 10)
+
+[node name="BackdropCamera" type="Camera3D" parent="CameraPath/CameraPathFollow" unique_id=1142484486]
+current = true
+fov = 60.0
+script = ExtResource("4_74yvl")

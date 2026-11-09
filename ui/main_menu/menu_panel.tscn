@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://bhwy2oqj05mrr"]
+
+[ext_resource type="Theme" uid="uid://cn8wtju33nwd2" path="res://ui/shift_theme.tres" id="1_h0klq"]
+[ext_resource type="Script" uid="uid://cbhx3eyub6p8g" path="res://ui/main_menu/menu_panel.gd" id="2_h6emm"]
+
+[node name="MenuPanel" type="PanelContainer" unique_id=292870939]
+custom_minimum_size = Vector2(460, 0)
+theme = ExtResource("1_h0klq")
+script = ExtResource("2_h6emm")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=536871376]
+layout_mode = 2
+theme_type_variation = &"PanelPadding"
+
+[node name="Content" type="VBoxContainer" parent="Margin" unique_id=1120133890]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="Header" type="VBoxContainer" parent="Margin/Content" unique_id=1130774102]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Title" type="Label" parent="Margin/Content/Header" unique_id=2133686250]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "MENU"
+
+[node name="Subtitle" type="Label" parent="Margin/Content/Header" unique_id=40557236]
+layout_mode = 2
+theme_type_variation = &"SubtitleLabel"
+autowrap_mode = 3
+
+[node name="Divider" type="ColorRect" parent="Margin/Content" unique_id=1746844692]
+custom_minimum_size = Vector2(0, 1)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.392, 0.89, 0.757, 0.35)
+
+[node name="Body" type="VBoxContainer" parent="Margin/Content" unique_id=262398431]
+layout_mode = 2
+theme_override_constants/separation = 10
