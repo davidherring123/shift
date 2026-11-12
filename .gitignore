@@ -2,6 +2,12 @@
 .godot/
 /android/
 
+# Local export output
+/build/
+
 # GodotEnv-managed addons and download cache
 /addons/
 /.addons/
+
+# Machine-local OpenCode integrations
+/opencode.json
