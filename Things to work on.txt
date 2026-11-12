@@ -1,0 +1,9 @@
+Things to work on:
+- Game Feel + Level Design
+	- Making game feel like you are controlling the trap
+	- Juice
+	- Designing fun levels (Last 1-2 weeks)
+- REALLY GOOD TITLE SCREEN
+- ITCH PAGE NEEDS TO BE GOOD
+- GITHUB WRITE UP NEEDS TO BE GOOD
+- Fun Loading Screen (maybe put a small minigame)
