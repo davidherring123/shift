@@ -26,3 +26,9 @@ Place instances of the platform, ramp, and magnet scenes into levels. Magnet for
 See [physics.md](physics.md) for physics design notes, [levels/README.md](levels/README.md) for level authoring and the gameplay-shell contract, [ui/README.md](ui/README.md) for menu composition, and [environment/rope/README.md](environment/rope/README.md) for rope authoring and checks. This is an evolving gameplay prototype.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for gdStyle setup, checks, and Conventional Commit guidelines.
+
+## Future work
+
+- **Web first-use stutter:** in the web build, the first magnet toggle and the first time player assets appear cause heavy hitches. Planned fix: frontload resources during level load (or a loading screen) and warm up shaders/particles there, since WebGL compiles each material on its first draw. Suspected first-draw cases: the ball's runtime `ShaderMaterial` (`reflective.gdshader`), magnet-mode visuals, impact sparks, and the victim. Profile the web build first to confirm load vs. shader compilation per hitch. Not started.
+- **Texture path case mismatch:** some FBX imports under `assets/` request `assets/textures/…` while the folder is `assets/Textures/`. Case-sensitive exports (web) will load those characters untextured. The victim GLB in `assets/Animated/` is unaffected.
+- **Stale scene:** `player/ball_debug.tscn` references a missing `player/ball_debug.gd` (the debug HUD now lives in `ui/debug/`); likely safe to delete.
