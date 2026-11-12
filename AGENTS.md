@@ -2,6 +2,7 @@
 
 - Read `physics.md` before changing ball movement, reset, camera, impacts, or effects; keep it updated when those choices change.
 - Keep reusable objects in their own scenes and tuning in settings resources.
+- Put tests under the top-level `tests/` directory, mirroring the source path of what they cover (for example `environment/rope/` → `tests/environment/rope/test_rope.gd`). Don't put test files next to game code.
 - Use Godot tools for supported scene/resource edits; edit GDScript directly.
 - For impact changes, check smooth rolling/ramp entry as well as hard landings and wall hits. Keep debug rejection reasons useful and preserve reset camera angles.
 

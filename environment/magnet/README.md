@@ -58,8 +58,8 @@ states, force budgets, and cooldowns.
 ## Checks
 
 ```sh
-Godot --headless --path . --script environment/magnet/test_magnetic_contact.gd --fixed-fps 120
-Godot --headless --path . --script environment/rope/test_rope.gd --fixed-fps 60
+Godot --headless --path . --script tests/environment/magnet/test_magnetic_contact.gd --fixed-fps 120
+Godot --headless --path . --script tests/environment/rope/test_rope.gd --fixed-fps 60
 ```
 
 The first command exercises magnetic behavior at both 60 and 120 physics Hz,
