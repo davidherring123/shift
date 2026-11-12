@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" path="res://environment/platform/platform.tscn" id="2_foxie"]
 [ext_resource type="PackedScene" uid="uid://cwft5r5msprll" path="res://environment/magnet/magnet.tscn" id="3_7d3si"]
 [ext_resource type="PackedScene" path="res://environment/ramp/ramp.tscn" id="4_jum3j"]
+[ext_resource type="PackedScene" uid="uid://b6aj6eaagpt02" path="res://characters/victim/victim.tscn" id="6_7d3si"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_yi3jx"]
 sky_top_color = Color(0.08, 0.15, 0.25, 1)
@@ -52,3 +53,6 @@ shadow_enabled = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 7)
 
 [node name="Objects" type="Node3D" parent="." unique_id=730043524]
+
+[node name="Victim" parent="Objects" unique_id=2133358418 instance=ExtResource("6_7d3si")]
+transform = Transform3D(0.5545286, 0, -0.8321647, 0, 1, 0, 0.8321647, 0, 0.5545286, 6, 0, 3)

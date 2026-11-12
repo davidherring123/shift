@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="VictimSettings" format=3 uid="uid://dl8sg1qckbva3"]
+
+[ext_resource type="Script" uid="uid://cs57n6taypw60" path="res://characters/victim/victim_settings.gd" id="1_tjeit"]
+
+[resource]
+script = ExtResource("1_tjeit")
+ragdoll_mass = 1.0
+ragdoll_knockback = 0.1
+ragdoll_lift = 5.5

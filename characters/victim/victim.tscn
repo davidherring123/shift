@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b6aj6eaagpt02"]
+
+[ext_resource type="Script" uid="uid://cf1apgirkkp4" path="res://characters/victim/victim.gd" id="1_dnhnq"]
+[ext_resource type="Resource" uid="uid://dl8sg1qckbva3" path="res://characters/victim/default_victim_settings.tres" id="2_ab2ah"]
+[ext_resource type="PackedScene" uid="uid://dt26ah1dk7qpt" path="res://assets/Animated/Character_Male_38.glb" id="3_tfc0a"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_53ifm"]
+radius = 0.4
+height = 1.85
+
+[node name="Victim" type="Node3D" unique_id=2133358418]
+script = ExtResource("1_dnhnq")
+settings = ExtResource("2_ab2ah")
+
+[node name="Model" parent="." unique_id=1448432644 instance=ExtResource("3_tfc0a")]
+
+[node name="Hitbox" type="Area3D" parent="." unique_id=1863238419]
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox" unique_id=2065258358]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_53ifm")

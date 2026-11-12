@@ -36,6 +36,7 @@ var debug_grounded: bool = false
 
 func _ready() -> void:
 	spawn_transform = global_transform
+	add_to_group(&"ball")
 	contact_monitor = true
 	max_contacts_reported = 8
 	landed.connect(_on_landed)
