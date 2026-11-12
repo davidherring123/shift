@@ -69,7 +69,7 @@ configurable; keep the rope layer out of its mask for self-collision exclusion.
 Run focused checks with your Godot binary:
 
 ```sh
-Godot --headless --path . --script environment/rope/test_rope.gd --fixed-fps 60
+Godot --headless --path . --script tests/environment/rope/test_rope.gd --fixed-fps 60
 ```
 
 Checks cover multiple payloads, impulse response, both pinned endpoints, rigid
