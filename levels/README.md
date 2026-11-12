@@ -12,7 +12,7 @@ in the editor. There is no custom level format or loader to update.
 | `levels/level_root.gd` | `LevelRoot` contract shared by authored levels and the gameplay shell. |
 | `levels/level_definition.gd` | `LevelDefinition` resource: stable `id`, `title`, `description`, `scene`. |
 | `levels/level_catalog.gd` | `LevelCatalog` resource: ordered `definitions` plus lookup and validation helpers. |
-| `levels/level_catalog.tres` | The shipped catalog, currently ordered `level_0`, `level_magnet`, `level_rope`. |
+| `levels/level_catalog.tres` | The shipped catalog, currently ordered `level_0`, `level_magnet`, `level_rope`, `level_cave`. |
 | `levels/definitions/*.tres` | One `LevelDefinition` per authored level. |
 | `levels/level_template.tscn` | Standalone-playable starting point with a `SpawnPoint`, `Objects` container, ball, platform, and lighting. |
 | `levels/default_level_environment.tres` | Reusable sky/ambient environment used by the template. |

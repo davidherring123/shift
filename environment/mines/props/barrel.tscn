@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://b5q8mwhxwmtnf"]
+
+[ext_resource type="ArrayMesh" path="res://assets/environment/mines/meshes/barrel.res" id="1_qofx1"]
+[ext_resource type="Shape3D" path="res://assets/environment/mines/meshes/barrel_collision.res" id="2_ju5es"]
+
+[node name="Barrel" type="RigidBody3D" unique_id=1087007791]
+mass = 1.5
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=390643122]
+mesh = ExtResource("1_qofx1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2104158912]
+shape = ExtResource("2_ju5es")

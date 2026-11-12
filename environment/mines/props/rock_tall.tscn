@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://vubdnudyripd"]
+
+[ext_resource type="ArrayMesh" path="res://assets/environment/mines/meshes/rock_tall.res" id="1_v18rc"]
+[ext_resource type="Shape3D" path="res://assets/environment/mines/meshes/rock_tall_collision.res" id="2_0eefu"]
+
+[node name="RockTall" type="StaticBody3D" unique_id=20056710]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1015823754]
+mesh = ExtResource("1_v18rc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=612461406]
+shape = ExtResource("2_0eefu")

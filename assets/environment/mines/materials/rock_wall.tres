@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://crdwx7tsoa874"]
+
+[ext_resource type="Texture2D" uid="uid://dipnruevml1sv" path="res://assets/environment/mines/textures/Rocks_W.jpg" id="1_7y4mk"]
+
+[resource]
+albedo_texture = ExtResource("1_7y4mk")
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+uv1_triplanar = true

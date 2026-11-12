@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cenfguxah5ogi"]
+
+[ext_resource type="ArrayMesh" path="res://assets/environment/mines/meshes/tnt.res" id="1_4gb6g"]
+[ext_resource type="Shape3D" path="res://assets/environment/mines/meshes/tnt_collision.res" id="2_lmvh1"]
+
+[node name="Tnt" type="RigidBody3D" unique_id=1319011461]
+mass = 0.3
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=840903938]
+mesh = ExtResource("1_4gb6g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1460030167]
+shape = ExtResource("2_lmvh1")

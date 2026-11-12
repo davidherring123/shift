@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cf1apgirkkp4" path="res://characters/victim/victim.gd" id="1_dnhnq"]
 [ext_resource type="Resource" uid="uid://dl8sg1qckbva3" path="res://characters/victim/default_victim_settings.tres" id="2_ab2ah"]
-[ext_resource type="PackedScene" uid="uid://dt26ah1dk7qpt" path="res://assets/Animated/Character_Male_38.glb" id="3_tfc0a"]
+[ext_resource type="PackedScene" uid="uid://dt26ah1dk7qpt" path="res://assets/characters/animated/Character_Male_38.glb" id="3_tfc0a"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_53ifm"]
 radius = 0.4
