@@ -18,7 +18,9 @@ Open `project.godot` in Godot 4.7 and run the project (F6 runs an individual lev
 - `environment/ramp/` — reusable solid wedge ramp; its tool script builds matching visual and collision geometry in the editor and at runtime.
 - `environment/grid.gdshader` — shared terrain surface shader.
 - `effects/` — CRT/downsampling shader.
+- `environment/mines/` — `mine_cave.tscn`, an enclosed cavern built from the mines kit (trimesh shell and support collision, lantern lights, boarded `tunnel_plug` ends), and `props/` (barrels, crates, and TNT are light rigid bodies the ball can knock over; the wagon and rocks are static). Their meshes in `assets/environment/mines/meshes/` were baked out of the kit's FBX files at meter scale with identity transforms, because the importer's 100× rotated node transforms are unreliable for physics.
 - `environment/rope/` — configurable physics ropes, joints, and payload attachments.
+- `assets/` — imported third-party art, grouped by context: `characters/` (the animated victim GLB and the `extras/` PSX character pack: static, rigged, combined FBX, shared `textures/`), `environment/mines/` (mine props and modular tunnel kit), and `props/` (the boulder). Keep each pack's `models/` beside its lowercase `textures/` folder: the FBX files store the author's absolute paths, so Godot finds their textures by that relative fallback.
 - `ui/` — shared menu theme, main/pause menus, menu panel and level rows, the menu-only 3D backdrop, and the debug HUD.
 
 Place instances of the platform, ramp, and magnet scenes into levels. Magnet force, range, and falloff are editable through its Settings resource. Use Make Unique on that resource for per-instance tuning. Levels are authored with normal Godot instancing and snapping; a custom editor palette is deferred.
@@ -30,5 +32,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for gdStyle setup, checks, and Convention
 ## Future work
 
 - **Web first-use stutter:** in the web build, the first magnet toggle and the first time player assets appear cause heavy hitches. Planned fix: frontload resources during level load (or a loading screen) and warm up shaders/particles there, since WebGL compiles each material on its first draw. Suspected first-draw cases: the ball's runtime `ShaderMaterial` (`reflective.gdshader`), magnet-mode visuals, impact sparks, and the victim. Profile the web build first to confirm load vs. shader compilation per hitch. Not started.
-- **Texture path case mismatch:** some FBX imports under `assets/` request `assets/textures/…` while the folder is `assets/Textures/`. Case-sensitive exports (web) will load those characters untextured. The victim GLB in `assets/Animated/` is unaffected.
 - **Stale scene:** `player/ball_debug.tscn` references a missing `player/ball_debug.gd` (the debug HUD now lives in `ui/debug/`); likely safe to delete.

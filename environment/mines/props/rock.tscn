@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://c81cwcu5og4ip"]
+
+[ext_resource type="ArrayMesh" path="res://assets/environment/mines/meshes/rock.res" id="1_qscdw"]
+[ext_resource type="Shape3D" path="res://assets/environment/mines/meshes/rock_collision.res" id="2_ydnn5"]
+
+[node name="Rock" type="StaticBody3D" unique_id=412355885]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=2096282871]
+mesh = ExtResource("1_qscdw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=859767156]
+shape = ExtResource("2_ydnn5")

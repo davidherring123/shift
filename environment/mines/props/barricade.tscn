@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://tmx03757ntxb"]
+
+[ext_resource type="ArrayMesh" path="res://assets/environment/mines/meshes/barricade.res" id="1_osnjo"]
+[ext_resource type="Shape3D" path="res://assets/environment/mines/meshes/barricade_collision.res" id="2_bipmx"]
+
+[node name="Barricade" type="StaticBody3D" unique_id=1982911490]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1967973185]
+mesh = ExtResource("1_osnjo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1976679102]
+shape = ExtResource("2_bipmx")

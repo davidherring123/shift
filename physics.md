@@ -1,6 +1,6 @@
 # Physics design
 
-- **Reusable ball:** `player/ball.tscn` owns physics, mesh, collision, camera, and `BallSettings`. Levels instance it and set spawn placement.
+- **Reusable ball:** `player/ball.tscn` owns physics, mesh, collision, camera, and `BallSettings`. Levels instance it and set spawn placement. Visuals are swapped, not physics: the textured `BoulderModel` (`player/boulder_model.tscn`, scaled to the 0.75 m collider) shows when the magnet is off, and the reflective sphere `Mesh` shows when it is on.
 - **Movement:** grounded input requests force and rolling torque; `Ball/MotionState` owns their application through the physics solver. Its NORMAL, MAGNETIC, and RESETTING states control movement and temporary constraints; RESETTING suppresses all movement/magnetic forces. Airborne movement preserves momentum. Avoid assigning velocity for normal movement.
 - **Reset:** restore the initial transform and clear linear/angular velocity in `_integrate_forces`; preserve camera yaw/pitch. Reset impact history and shake rather than reload the level.
 - **Camera:** a top-level pivot follows position without inheriting ball spin; a spring arm handles camera obstruction.

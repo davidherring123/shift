@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://6ot3q5xiabd3"]
+
+[ext_resource type="ArrayMesh" path="res://assets/environment/mines/meshes/crate.res" id="1_846ep"]
+[ext_resource type="Shape3D" path="res://assets/environment/mines/meshes/crate_collision.res" id="2_snsk3"]
+
+[node name="Crate" type="RigidBody3D" unique_id=1978274148]
+mass = 2.0
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=945964355]
+mesh = ExtResource("1_846ep")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=334742168]
+shape = ExtResource("2_snsk3")

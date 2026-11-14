@@ -98,7 +98,11 @@ func _process(delta: float) -> void:
 
 
 func _update_magnet_visuals() -> void:
-	$Mesh.material_override = ball_material if magnet_enabled else null
+	# The default (non-magnetic) state shows the boulder; magnet mode shows the
+	# reflective sphere.
+	$Mesh.material_override = ball_material
+	$Mesh.visible = magnet_enabled
+	$BoulderModel.visible = not magnet_enabled
 	# The shell registers its HUD label in this group; standalone F6 has none.
 	var status := get_tree().get_first_node_in_group(&"magnet_status") as Label
 	if status:

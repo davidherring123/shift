@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://xxup551r7hf7"]
+
+[ext_resource type="ArrayMesh" path="res://assets/environment/mines/meshes/wagon.res" id="1_i8lcm"]
+[ext_resource type="Shape3D" path="res://assets/environment/mines/meshes/wagon_collision.res" id="2_65mb0"]
+
+[node name="Wagon" type="StaticBody3D" unique_id=2106542761]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1299062807]
+mesh = ExtResource("1_i8lcm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=920689804]
+shape = ExtResource("2_65mb0")
