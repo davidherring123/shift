@@ -115,6 +115,7 @@ func _load_level(definition: LevelDefinition) -> void:
 	_clear_menu_backdrop()
 	_loading_screen.open()
 	var packed := await _load_scene_threaded(definition.scene_path)
+	await _loading_screen.wait_for_min_display_time()
 	_loading = false
 	if packed == null:
 		_fail_level_load("Could not load level scene: %s" % definition.scene_path)

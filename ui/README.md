@@ -125,7 +125,10 @@ root starts hidden; to preview it, enable **Visible** and reset it before saving
 bar:
 
 - `open()` shows it with an empty bar; `close()` hides it.
-- `set_progress(ratio)` sets the bar from a 0–1 load ratio.
+- `set_progress(ratio)` sets the 0–1 load ratio the bar fills toward.
+- `@export var min_display_time = 1.5` keeps the screen up at least that many
+  seconds so fast loads do not flash; the bar fills no faster than this.
+  `wait_for_min_display_time()` awaits the remainder.
 
 ## Gameplay shell wiring
 
@@ -145,7 +148,9 @@ never pause, load, or capture the mouse themselves.
 `LoadingScreen` is the last child of `Menus`, so it draws over everything. When a
 level is selected or restarted, the shell opens it, requests the definition's
 `scene_path` with `ResourceLoader.load_threaded_request`, and feeds
-`load_threaded_get_status` progress to the bar each frame. It closes the screen
+`load_threaded_get_status` progress to the bar each frame. After loading it waits
+out the minimum display time before mounting the level, so physics does not run
+behind the screen. It closes the screen
 once the level and player are mounted, or returns to the main menu on failure.
 
 ## Composition
