@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://6hujiykilkub" path="res://ui/main_menu/main_menu.tscn" id="5_5vw27"]
 [ext_resource type="Shader" uid="uid://b5ms62rb6wusb" path="res://effects/crt.gdshader" id="5_kek77"]
 [ext_resource type="PackedScene" uid="uid://dj42a65c2lch8" path="res://ui/pause_menu.tscn" id="6_kek77"]
+[ext_resource type="PackedScene" uid="uid://c7qjj2m2tt2jr" path="res://ui/loading_screen.tscn" id="7_272bh"]
 
 [sub_resource type="ShaderMaterial" id="CRTMaterial"]
 shader = ExtResource("5_kek77")
@@ -61,3 +62,5 @@ layer = 20
 [node name="MainMenu" parent="Menus" unique_id=1738387567 instance=ExtResource("5_5vw27")]
 
 [node name="PauseMenu" parent="Menus" unique_id=979073813 instance=ExtResource("6_kek77")]
+
+[node name="LoadingScreen" parent="Menus" unique_id=934069091 instance=ExtResource("7_272bh")]

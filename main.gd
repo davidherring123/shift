@@ -15,6 +15,7 @@ var _current_level: LevelRoot
 var _current_player: Node3D
 var _menu_backdrop: Node3D
 var _playing := false
+var _loading := false
 
 @onready var _backdrop_host: Node3D = $MenuBackdropHost
 @onready var _level_host: Node3D = $LevelHost
@@ -24,6 +25,7 @@ var _playing := false
 @onready var _post_processing: CanvasLayer = $PostProcessing
 @onready var _main_menu: MainMenu = $Menus/MainMenu
 @onready var _pause_menu: PauseMenu = $Menus/PauseMenu
+@onready var _loading_screen: LoadingScreen = $Menus/LoadingScreen
 
 
 func _ready() -> void:
@@ -106,32 +108,63 @@ func _show_main_menu() -> void:
 
 
 func _load_level(definition: LevelDefinition) -> void:
+	if _loading:
+		return
+	_loading = true
 	_unload_level()
 	_clear_menu_backdrop()
-	var packed := load(definition.scene_path) as PackedScene
+	_loading_screen.open()
+	var packed := await _load_scene_threaded(definition.scene_path)
+	_loading = false
+	if packed == null:
+		_fail_level_load("Could not load level scene: %s" % definition.scene_path)
+		return
 	var scene := packed.instantiate()
 	var level := scene as LevelRoot
 	if level == null:
-		push_error("Level root must use LevelRoot: %s" % definition.scene_path)
 		scene.queue_free()
-		_current_definition = null
-		_show_main_menu()
+		_fail_level_load("Level root must use LevelRoot: %s" % definition.scene_path)
 		return
 	_current_definition = definition
 	_level_host.add_child(level)
 	_current_level = level
 	_current_player = _ensure_player(level)
 	if _current_player == null:
-		push_error("Level has no player or spawn point: %s" % definition.scene_path)
 		_unload_level()
-		_current_definition = null
-		_show_main_menu()
+		_fail_level_load("Level has no player or spawn point: %s" % definition.scene_path)
 		return
+	_loading_screen.close()
 	_playing = true
 	_hud.visible = true
 	_post_processing.visible = true
 	_ball_debug.call("bind_ball", _current_player)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
+## Loads a scene on a background thread, feeding progress to the loading screen
+## once per frame. Returns null if the request fails.
+func _load_scene_threaded(path: String) -> PackedScene:
+	if ResourceLoader.load_threaded_request(path, "PackedScene", true) != OK:
+		return null
+	var progress := []
+	var status := ResourceLoader.load_threaded_get_status(path, progress)
+	while status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		_loading_screen.set_progress(progress[0])
+		# Polling must yield a frame between checks so the bar can redraw.
+		# gdstyle:ignore=quality/await-in-loop
+		await get_tree().process_frame
+		status = ResourceLoader.load_threaded_get_status(path, progress)
+	if status != ResourceLoader.THREAD_LOAD_LOADED:
+		return null
+	_loading_screen.set_progress(1.0)
+	return ResourceLoader.load_threaded_get(path) as PackedScene
+
+
+func _fail_level_load(message: String) -> void:
+	push_error(message)
+	_loading_screen.close()
+	_current_definition = null
+	_show_main_menu()
 
 
 ## Keeps an authored ball (and its settings), otherwise spawns the shared scene.
