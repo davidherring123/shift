@@ -12,6 +12,7 @@ loading, tree pausing, mouse capture, and when each overlay is shown.
 | `ui/main_menu/main_menu.tscn` | Full-rect Control with scene-authored panel pages and catalog-driven level rows, pinned lower-left. |
 | `ui/main_menu/main_menu_backdrop.tscn` | Menu-only 3D platform, sky, lighting, and orbiting camera. |
 | `ui/pause_menu.tscn` | Hidden-by-default pause overlay with Resume/Restart/Main Menu. |
+| `ui/loading_screen.tscn` | Hidden-by-default opaque overlay with "Loading..." and a progress bar. |
 
 ## Main menu API
 
@@ -115,6 +116,17 @@ exports, and manages focus and visibility. Keep the scene-authored `Title` and
 panel uses the opaque shared theme; the main menu alone overrides the translucent
 panel style.
 
+## Loading screen API
+
+`ui/loading_screen.tscn` authors an opaque background and a centered column with a
+`TitleLabel` and a `ProgressBar` styled by the theme's `ProgressBar` entries. The
+root starts hidden; to preview it, enable **Visible** and reset it before saving.
+`ui/loading_screen.gd` (`class_name LoadingScreen`) only manages visibility and the
+bar:
+
+- `open()` shows it with an empty bar; `close()` hides it.
+- `set_progress(ratio)` sets the bar from a 0–1 load ratio.
+
 ## Gameplay shell wiring
 
 `main.tscn` instances both screens under a top `Menus` `CanvasLayer`, above the
@@ -129,6 +141,12 @@ the mouse before `ball.gd` can see the event. `PauseMenu` signals perform resume
 whole-level reload, or unload-to-main-menu. The main menu's own Escape handling
 still returns from the level list because no level is playing then. The menus
 never pause, load, or capture the mouse themselves.
+
+`LoadingScreen` is the last child of `Menus`, so it draws over everything. When a
+level is selected or restarted, the shell opens it, requests the definition's
+`scene_path` with `ResourceLoader.load_threaded_request`, and feeds
+`load_threaded_get_status` progress to the bar each frame. It closes the screen
+once the level and player are mounted, or returns to the main menu on failure.
 
 ## Composition
 
