@@ -10,7 +10,7 @@ in the editor. There is no custom level format or loader to update.
 | Path | Purpose |
 | --- | --- |
 | `levels/level_root.gd` | `LevelRoot` contract shared by authored levels and the gameplay shell. |
-| `levels/level_definition.gd` | `LevelDefinition` resource: stable `id`, `title`, `description`, `scene`. |
+| `levels/level_definition.gd` | `LevelDefinition` resource: stable `id`, `title`, `description`, `scene_path`. |
 | `levels/level_catalog.gd` | `LevelCatalog` resource: ordered `definitions` plus lookup and validation helpers. |
 | `levels/level_catalog.tres` | The shipped catalog, currently ordered `level_0`, `level_magnet`, `level_rope`, `level_cave`. |
 | `levels/definitions/*.tres` | One `LevelDefinition` per authored level. |
@@ -44,11 +44,13 @@ is available for new authoring.
    Resource → LevelDefinition**).
 2. Set `id` to a stable snake_case identifier. Do not rename it after save data
    or menu references exist; changing it is a save-format change.
-3. Set `title`, `description`, and `scene` (the level `PackedScene`).
+3. Set `title`, `description`, and `scene_path` (the level `.tscn`). Definitions
+   store a path so levels load on demand instead of with the catalog.
 4. Open `levels/level_catalog.tres` and add the definition to `definitions` in
    menu order.
 5. Call `LevelCatalog.validate()` in a tool or test if you want a duplicate-id or
-   missing-scene check.
+   missing-scene check;
+   `tests/levels/test_level_catalog.gd` runs it for the shipped catalog.
 
 ## Gameplay shell
 
@@ -82,10 +84,11 @@ add_child(level)
 `LevelCatalog`:
 
 - `definitions: Array[LevelDefinition]` — authored menu order.
-- `get_definition(id)`, `has_definition(id)`, `get_scene(id)`
+- `get_definition(id)`, `has_definition(id)`, `get_scene(id)` (loads the scene
+  synchronously from its `scene_path`)
 - `get_ids()`, `get_size()`
 - `validate() -> PackedStringArray` — empty when ids are unique/non-empty and
-  every definition has a scene.
+  every definition's `scene_path` exists.
 
 `LevelRoot` uses exported `NodePath`s that are editor-friendly and safe to
 resolve after the scene enters the tree:

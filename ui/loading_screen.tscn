@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://c7qjj2m2tt2jr"]
+
+[ext_resource type="Theme" uid="uid://cn8wtju33nwd2" path="res://ui/shift_theme.tres" id="1_1kfex"]
+[ext_resource type="Script" uid="uid://dfxfsapjk1pw6" path="res://ui/loading_screen.gd" id="2_e66os"]
+
+[node name="LoadingScreen" type="Control" unique_id=934069091]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_1kfex")
+script = ExtResource("2_e66os")
+
+[node name="Background" type="ColorRect" parent="." unique_id=276619267]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.035, 0.055, 0.075, 1)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1475652187]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Content" type="VBoxContainer" parent="Center" unique_id=1070123563]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="LoadingLabel" type="Label" parent="Center/Content" unique_id=570351598]
+layout_mode = 2
+theme_type_variation = &"TitleLabel"
+text = "Loading..."
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="Center/Content" unique_id=1954029938]
+custom_minimum_size = Vector2(360, 12)
+layout_mode = 2
+value = 40.0
+show_percentage = false

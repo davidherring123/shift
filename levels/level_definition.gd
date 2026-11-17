@@ -10,9 +10,10 @@ extends Resource
 @export var title: String = ""
 ## Player-facing summary shown in menus or loading screens.
 @export_multiline var description: String = ""
-## Authored level PackedScene. Use a LevelRoot at the scene root when possible.
-@export var scene: PackedScene
+## Path to the authored level scene. Use a LevelRoot at the scene root when
+## possible. Stored as a path so the scene loads on demand, not with the catalog.
+@export_file("*.tscn") var scene_path: String = ""
 
 
 func is_valid() -> bool:
-	return not id.is_empty() and scene != null
+	return not id.is_empty() and ResourceLoader.exists(scene_path)

@@ -12,6 +12,7 @@ loading, tree pausing, mouse capture, and when each overlay is shown.
 | `ui/main_menu/main_menu.tscn` | Full-rect Control with scene-authored panel pages and catalog-driven level rows, pinned lower-left. |
 | `ui/main_menu/main_menu_backdrop.tscn` | Menu-only 3D platform, sky, lighting, and orbiting camera. |
 | `ui/pause_menu.tscn` | Hidden-by-default pause overlay with Resume/Restart/Main Menu. |
+| `ui/loading_screen.tscn` | Hidden-by-default opaque overlay with "Loading..." and a progress bar. |
 
 ## Main menu API
 
@@ -28,7 +29,7 @@ and removes that scene with the menu.
 - `refresh_levels()` rebuilds rows from `catalog.definitions`, skipping null or
   invalid definitions. Call it after mutating the catalog at runtime.
 - `signal level_selected(definition: LevelDefinition)` is emitted when a level row
-  is activated. The shell loads `definition.scene`.
+  is activated. The shell loads `definition.scene_path`.
 - `signal quit_requested` is emitted by Quit. `@export var quit_application = true`
   also calls `get_tree().quit()`; set it false when the shell owns shutdown.
 - `open_menu()` returns to the Play page, shows the menu, and focuses Play.
@@ -115,6 +116,20 @@ exports, and manages focus and visibility. Keep the scene-authored `Title` and
 panel uses the opaque shared theme; the main menu alone overrides the translucent
 panel style.
 
+## Loading screen API
+
+`ui/loading_screen.tscn` authors an opaque background and a centered column with a
+`TitleLabel` and a `ProgressBar` styled by the theme's `ProgressBar` entries. The
+root starts hidden; to preview it, enable **Visible** and reset it before saving.
+`ui/loading_screen.gd` (`class_name LoadingScreen`) only manages visibility and the
+bar:
+
+- `open()` shows it with an empty bar; `close()` hides it.
+- `set_progress(ratio)` sets the 0–1 load ratio the bar fills toward.
+- `@export var min_display_time = 1.5` keeps the screen up at least that many
+  seconds so fast loads do not flash; the bar fills no faster than this.
+  `wait_for_min_display_time()` awaits the remainder.
+
 ## Gameplay shell wiring
 
 `main.tscn` instances both screens under a top `Menus` `CanvasLayer`, above the
@@ -129,6 +144,14 @@ the mouse before `ball.gd` can see the event. `PauseMenu` signals perform resume
 whole-level reload, or unload-to-main-menu. The main menu's own Escape handling
 still returns from the level list because no level is playing then. The menus
 never pause, load, or capture the mouse themselves.
+
+`LoadingScreen` is the last child of `Menus`, so it draws over everything. When a
+level is selected or restarted, the shell opens it, requests the definition's
+`scene_path` with `ResourceLoader.load_threaded_request`, and feeds
+`load_threaded_get_status` progress to the bar each frame. After loading it waits
+out the minimum display time before mounting the level, so physics does not run
+behind the screen. It closes the screen
+once the level and player are mounted, or returns to the main menu on failure.
 
 ## Composition
 

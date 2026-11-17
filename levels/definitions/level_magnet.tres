@@ -1,6 +1,5 @@
 [gd_resource type="Resource" script_class="LevelDefinition" format=3 uid="uid://s5c04rb4eakt"]
 
-[ext_resource type="PackedScene" uid="uid://byyhpo4yemfcl" path="res://levels/level_magnet.tscn" id="1_vxpxy"]
 [ext_resource type="Script" uid="uid://n5jcgiluegnv" path="res://levels/level_definition.gd" id="2_05v64"]
 
 [resource]
@@ -8,4 +7,4 @@ script = ExtResource("2_05v64")
 id = "level_magnet"
 title = "Magnet Gap"
 description = "Build speed down the ramp and use a magnet to cross the gap."
-scene = ExtResource("1_vxpxy")
+scene_path = "res://levels/level_magnet.tscn"

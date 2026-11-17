@@ -1,6 +1,5 @@
 [gd_resource type="Resource" script_class="LevelDefinition" format=3 uid="uid://bdf2mokiyk35p"]
 
-[ext_resource type="PackedScene" uid="uid://b3mc3wwewnf1s" path="res://levels/level_cave.tscn" id="1_432lo"]
 [ext_resource type="Script" uid="uid://n5jcgiluegnv" path="res://levels/level_definition.gd" id="2_7o2yw"]
 
 [resource]
@@ -8,4 +7,4 @@ script = ExtResource("2_7o2yw")
 id = "level_cave"
 title = "Mine Cave"
 description = "Roll around an enclosed, lantern-lit mine cavern and knock over barrels and crates."
-scene = ExtResource("1_432lo")
+scene_path = "res://levels/level_cave.tscn"
