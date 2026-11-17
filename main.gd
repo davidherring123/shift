@@ -52,7 +52,7 @@ func _input(event: InputEvent) -> void:
 
 
 func _on_level_selected(definition: LevelDefinition) -> void:
-	if definition == null or definition.scene == null:
+	if definition == null or not definition.is_valid():
 		push_warning("Cannot load an empty level definition.")
 		return
 	get_tree().paused = false
@@ -108,10 +108,11 @@ func _show_main_menu() -> void:
 func _load_level(definition: LevelDefinition) -> void:
 	_unload_level()
 	_clear_menu_backdrop()
-	var scene := definition.scene.instantiate()
+	var packed := load(definition.scene_path) as PackedScene
+	var scene := packed.instantiate()
 	var level := scene as LevelRoot
 	if level == null:
-		push_error("Level root must use LevelRoot: %s" % definition.scene.resource_path)
+		push_error("Level root must use LevelRoot: %s" % definition.scene_path)
 		scene.queue_free()
 		_current_definition = null
 		_show_main_menu()
@@ -121,7 +122,7 @@ func _load_level(definition: LevelDefinition) -> void:
 	_current_level = level
 	_current_player = _ensure_player(level)
 	if _current_player == null:
-		push_error("Level has no player or spawn point: %s" % definition.scene.resource_path)
+		push_error("Level has no player or spawn point: %s" % definition.scene_path)
 		_unload_level()
 		_current_definition = null
 		_show_main_menu()

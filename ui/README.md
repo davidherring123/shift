@@ -28,7 +28,7 @@ and removes that scene with the menu.
 - `refresh_levels()` rebuilds rows from `catalog.definitions`, skipping null or
   invalid definitions. Call it after mutating the catalog at runtime.
 - `signal level_selected(definition: LevelDefinition)` is emitted when a level row
-  is activated. The shell loads `definition.scene`.
+  is activated. The shell loads `definition.scene_path`.
 - `signal quit_requested` is emitted by Quit. `@export var quit_application = true`
   also calls `get_tree().quit()`; set it false when the shell owns shutdown.
 - `open_menu()` returns to the Play page, shows the menu, and focuses Play.
