@@ -116,6 +116,29 @@ func _update_magnet_visuals() -> void:
 			status.modulate = Color.WHITE
 
 
+## Draws both ball visuals and one spark in front of the camera for a couple of
+## rendered frames, then restores the magnet visuals. The web renderer compiles
+## each shader on first draw, so the shell runs this behind the loading screen
+## to move those hitches out of play (first magnet toggle, first impact).
+func warm_up_visuals() -> void:
+	$Mesh.visible = true
+	$BoulderModel.visible = true
+	var camera := $CameraPivot/SpringArm3D/Camera3D as Camera3D
+	var forward := -camera.global_basis.z
+	var sparks := IMPACT_SPARKS_SCENE.instantiate() as ImpactSparks
+	get_tree().current_scene.add_child(sparks)
+	sparks.burst(camera.global_position + forward * 2.0, -forward, 1.0, 1)
+	# Particles appear on the next process step and each frame draws after
+	# processing, so three frames draw everything at least once. Counting process
+	# frames (not frame_post_draw) also works without a renderer, as in tests.
+	for _frame in 3:
+		# gdstyle:ignore=quality/await-in-loop
+		await get_tree().process_frame
+	if is_instance_valid(sparks):
+		sparks.queue_free()
+	_update_magnet_visuals()
+
+
 ## Places the ball at an authored spawn and makes reset return there. The shell
 ## uses this after instancing a player or validating an authored ball's spawn.
 func place_at_spawn(value: Transform3D) -> void:

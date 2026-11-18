@@ -134,6 +134,11 @@ func _load_level(definition: LevelDefinition) -> void:
 		_unload_level()
 		_fail_level_load("Level has no player or spawn point: %s" % definition.scene_path)
 		return
+	# Compile first-use shaders while the opaque loading screen hides the level.
+	if _current_player.has_method("warm_up_visuals"):
+		await _current_player.call("warm_up_visuals")
+		if not is_instance_valid(_current_player):
+			return
 	_loading_screen.close()
 	_playing = true
 	_hud.visible = true
