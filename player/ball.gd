@@ -5,6 +5,8 @@ extends RigidBody3D
 ## World-space contact and estimated impulse, including ground and wall impacts.
 signal landed(point: Vector3, normal: Vector3, impulse: float)
 
+const IMPACT_SPARKS_SCENE := preload("res://effects/impact_sparks.tscn")
+
 ## Movement uses the physics solver, never velocity assignments.
 @export var settings: BallSettings = BallSettings.new()
 
@@ -280,33 +282,6 @@ func _on_landed(point: Vector3, normal: Vector3, impulse: float) -> void:
 
 
 func _spawn_sparks(point: Vector3, normal: Vector3, strength: float) -> void:
-	var sparks := CPUParticles3D.new()
-	sparks.one_shot = true
-	sparks.emitting = false
-	sparks.amount = maxi(1, roundi(settings.spark_count * strength))
-	sparks.lifetime = lerpf(0.2, 0.55, strength)
-	sparks.explosiveness = 1.0
-	sparks.direction = normal
-	sparks.spread = 65.0
-	sparks.gravity = Vector3(0.0, -9.8, 0.0)
-	sparks.initial_velocity_min = lerpf(1.0, 3.0, strength)
-	sparks.initial_velocity_max = lerpf(2.0, 7.0, strength)
-	sparks.scale_amount_min = 0.5
-	sparks.scale_amount_max = 1.0
-	var mesh := SphereMesh.new()
-	mesh.radius = 0.075
-	mesh.height = 0.15
-	mesh.radial_segments = 6
-	mesh.rings = 3
-	var material := StandardMaterial3D.new()
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.albedo_color = Color(1.0, 0.65, 0.15)
-	material.emission_enabled = true
-	material.emission = Color(1.0, 0.35, 0.04)
-	material.emission_energy_multiplier = 3.0
-	mesh.material = material
-	sparks.mesh = mesh
+	var sparks := IMPACT_SPARKS_SCENE.instantiate() as ImpactSparks
 	get_tree().current_scene.add_child(sparks)
-	sparks.global_position = point + normal * 0.04
-	sparks.finished.connect(sparks.queue_free)
-	sparks.emitting = true
+	sparks.burst(point, normal, strength, settings.spark_count)
