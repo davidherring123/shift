@@ -1,6 +1,5 @@
 [gd_resource type="Resource" script_class="LevelDefinition" format=3 uid="uid://bjtqthb4fokyj"]
 
-[ext_resource type="PackedScene" uid="uid://o1m8xyhdjdht" path="res://levels/level_test_cavern/level_test_cavern.tscn" id="1_tklje"]
 [ext_resource type="Script" uid="uid://n5jcgiluegnv" path="res://levels/level_definition.gd" id="1_v463d"]
 
 [resource]
@@ -8,5 +7,5 @@ script = ExtResource("1_v463d")
 id = "level_test_cavern"
 title = "Test Cavern"
 description = "Me building the Cavern scene we will be in blud."
-scene = ExtResource("1_tklje")
+scene_path = "res://levels/level_test_cavern/level_test_cavern.tscn"
 metadata/_custom_type_script = "uid://n5jcgiluegnv"

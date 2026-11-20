@@ -9,7 +9,9 @@
 /addons/
 /.addons/
 
-# Machine-local OpenCode integrations
+# Machine-local agent integrations
 /opencode.json
+/.mcp.json
+/.claude/
 # Provided by the Godot MCP server rather than the repo
 /.agents/skills/godot-mcp/

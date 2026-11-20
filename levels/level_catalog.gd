@@ -19,8 +19,8 @@ func has_definition(id: String) -> bool:
 
 func get_scene(id: String) -> PackedScene:
 	var definition := get_definition(id)
-	if definition:
-		return definition.scene
+	if definition and ResourceLoader.exists(definition.scene_path):
+		return load(definition.scene_path) as PackedScene
 	return null
 
 
@@ -37,7 +37,7 @@ func get_size() -> int:
 
 
 ## Returns human-readable problems without mutating the catalog. An empty array
-## means every entry has a unique, non-empty id and a scene.
+## means every entry has a unique, non-empty id and an existing scene path.
 func validate() -> PackedStringArray:
 	var errors := PackedStringArray()
 	var seen: Dictionary = {}
@@ -52,6 +52,10 @@ func validate() -> PackedStringArray:
 			errors.append("Duplicate level id: %s" % definition.id)
 		else:
 			seen[definition.id] = true
-		if definition.scene == null:
-			errors.append("Level %s has no scene." % definition.id)
+		if definition.scene_path.is_empty():
+			errors.append("Level %s has no scene path." % definition.id)
+		elif not ResourceLoader.exists(definition.scene_path):
+			errors.append(
+				"Level %s scene not found: %s" % [definition.id, definition.scene_path]
+			)
 	return errors
