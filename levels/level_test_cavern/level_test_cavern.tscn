@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://o1m8xyhdjdht"]
+
+[ext_resource type="Script" uid="uid://d05wl1jxmo44w" path="res://levels/level_root.gd" id="1_ic2na"]
+[ext_resource type="Texture2D" uid="uid://dv3wqjfisubd7" path="res://assets/ground-materials/Stone/Stone_05.png" id="2_0mmwi"]
+[ext_resource type="Shader" uid="uid://bbhw3u6hiirp1" path="res://environment/grid.gdshader" id="3_o7640"]
+[ext_resource type="PackedScene" uid="uid://dtna3g2c7w8j6" path="res://environment/cavern/cavern_world_environment.tscn" id="4_ic2na"]
+[ext_resource type="PackedScene" uid="uid://6m5g34362py0" path="res://environment/brazier/brazier.tscn" id="5_lymmv"]
+[ext_resource type="PackedScene" uid="uid://c5ufd3cn6mcq6" path="res://boulder/ball.tscn" id="6_4o8uy"]
+[ext_resource type="PackedScene" uid="uid://dppmntcss2v15" path="res://environment/cavern/cavern.tscn" id="7_0mmwi"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yhu45"]
+albedo_texture = ExtResource("2_0mmwi")
+uv1_scale = Vector3(64, 64, 64)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yg8pa"]
+render_priority = 0
+shader = ExtResource("3_o7640")
+
+[sub_resource type="BoxMesh" id="BoxMesh_cd6py"]
+material = SubResource("ShaderMaterial_yg8pa")
+size = Vector3(32, 1, 32)
+
+[sub_resource type="Skin" id="Skin_f0kdf"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_th1a1"]
+size = Vector3(32, 1, 32)
+
+[node name="LevelTestCavern" type="Node3D" unique_id=620730469]
+script = ExtResource("1_ic2na")
+player_path = NodePath("Ball")
+spawn_point_path = NodePath("SpawnPoint")
+
+[node name="Platform" type="StaticBody3D" parent="." unique_id=16911717]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8637738, 58.443314, 0.7988749)
+
+[node name="Mesh" type="MeshInstance3D" parent="Platform" unique_id=164910800]
+layers = 3
+material_override = SubResource("StandardMaterial3D_yhu45")
+mesh = SubResource("BoxMesh_cd6py")
+skin = SubResource("Skin_f0kdf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Platform" unique_id=476729205]
+shape = SubResource("BoxShape3D_th1a1")
+
+[node name="WorldEnvironment" parent="." unique_id=1734932184 instance=ExtResource("4_ic2na")]
+
+[node name="Brazier" parent="." unique_id=40059626 instance=ExtResource("5_lymmv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 58.955, -2)
+
+[node name="DistantBrazier" parent="." unique_id=2085851431 instance=ExtResource("5_lymmv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 58.955, -10)
+
+[node name="Ball" parent="." unique_id=348468945 instance=ExtResource("6_4o8uy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 60, 2)
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=732633078]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 60, 2)
+
+[node name="Cavern" parent="." unique_id=1586637102 instance=ExtResource("7_0mmwi")]

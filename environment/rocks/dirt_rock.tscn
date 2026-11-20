@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://x2b67wpu3l8m"]
+
+[ext_resource type="Material" uid="uid://cqe6jfejshuml" path="res://environment/cavern/river_dirt.tres" id="1_uwpgd"]
+[ext_resource type="ArrayMesh" path="res://assets/environment/mines/meshes/rock.res" id="2_fk8fr"]
+
+[node name="DirtRock" type="MeshInstance3D" unique_id=275866212]
+material_override = ExtResource("1_uwpgd")
+mesh = ExtResource("2_fk8fr")

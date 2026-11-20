@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="LevelDefinition" format=3 uid="uid://b2452g454q4n4"]
+
+[ext_resource type="PackedScene" uid="uid://do4o1dpfarpt" path="res://levels/level_0/level_0.tscn" id="1_ka3h1"]
+[ext_resource type="Script" uid="uid://n5jcgiluegnv" path="res://levels/level_definition.gd" id="2_23p5a"]
+
+[resource]
+script = ExtResource("2_23p5a")
+id = "level_0"
+title = "First Steps"
+description = "Roll across the platform, try the ramp, and use the centre magnet."
+scene = ExtResource("1_ka3h1")

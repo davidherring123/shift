@@ -97,7 +97,7 @@ func run() -> void:
 	var magnetic_test := Node3D.new()
 	root.add_child(magnetic_test)
 	current_scene = magnetic_test
-	var ball := load("res://player/ball.tscn").instantiate() as RigidBody3D
+	var ball := load("res://boulder/ball.tscn").instantiate() as RigidBody3D
 	var moving_magnet := load(
 		"res://environment/magnet/hanging_magnet.tscn",
 	).instantiate() as RigidBody3D

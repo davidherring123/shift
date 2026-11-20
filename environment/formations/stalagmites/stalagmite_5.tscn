@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://fqliy2yp2yqb"]
+
+[ext_resource type="Material" uid="uid://dmyvyyve82gla" path="res://environment/formations/stalagmite.tres" id="1_8a410"]
+[ext_resource type="ArrayMesh" path="res://environment/formations/meshes/stalagmite_5.res" id="2_dsqp3"]
+
+[node name="stalagmite_5" type="MeshInstance3D" unique_id=164267894]
+material_override = ExtResource("1_8a410")
+mesh = ExtResource("2_dsqp3")

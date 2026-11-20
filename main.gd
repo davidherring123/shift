@@ -7,7 +7,7 @@ extends Node3D
 ## exposes a spawn point without a player. The shell always processes input while
 ## the tree is paused, while the level host stays pausable so physics stops.
 
-const PLAYER_SCENE := preload("res://player/ball.tscn")
+const PLAYER_SCENE := preload("res://boulder/ball.tscn")
 const MAIN_MENU_BACKDROP_SCENE := preload("res://ui/main_menu/main_menu_backdrop.tscn")
 
 var _current_definition: LevelDefinition

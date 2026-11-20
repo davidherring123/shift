@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://w0vlm2hhq5c1"]
+
+[ext_resource type="Texture2D" uid="uid://dv3wqjfisubd7" path="res://assets/ground-materials/Stone/Stone_05.png" id="1_olare"]
+
+[resource]
+albedo_texture = ExtResource("1_olare")
+uv1_scale = Vector3(64, 64, 64)

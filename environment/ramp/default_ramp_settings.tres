@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="RampSettings" format=3 uid="uid://bsnp6rno34q0k"]
+
+[ext_resource type="Script" uid="uid://0nmi3xq52cr0" path="res://environment/ramp/ramp_settings.gd" id="1_7m81n"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_7m81n")

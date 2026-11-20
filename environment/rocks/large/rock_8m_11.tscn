@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/props/rocks/large/rock_8m_11.fbx" id="1_2ltsq"]
+[ext_resource type="Material" path="res://environment/rocks/stone.tres" id="2_d6oyc"]
+
+[node name="rock_8m_11" type="Node3D" unique_id=1612545139]
+
+[node name="Visual" parent="." unique_id=1293574283 instance=ExtResource("1_2ltsq")]
+
+[node name="SM_RP2_Rock_8m_5" parent="Visual" index="0" unique_id=1400142737]
+surface_material_override/0 = ExtResource("2_d6oyc")
+
+[editable path="Visual"]

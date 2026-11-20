@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cmkn0ndvodylf"]
+
+[ext_resource type="Material" uid="uid://ckshfikmnv67b" path="res://environment/formations/column.tres" id="1_8gt7i"]
+[ext_resource type="ArrayMesh" path="res://environment/formations/meshes/column_3.res" id="2_lub1i"]
+
+[node name="column_3" type="MeshInstance3D" unique_id=889852191]
+material_override = ExtResource("1_8gt7i")
+mesh = ExtResource("2_lub1i")

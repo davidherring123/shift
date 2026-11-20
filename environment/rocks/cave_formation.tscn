@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://c0nnwnhsm2elb"]
+
+[ext_resource type="Material" uid="uid://w0vlm2hhq5c1" path="res://environment/rocks/stone.tres" id="1_kfdlb"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_78vbs"]
+top_radius = 0.08
+bottom_radius = 3.0
+height = 12.0
+radial_segments = 9
+rings = 3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hdx1l"]
+top_radius = 0.08
+bottom_radius = 1.9
+height = 7.0
+radial_segments = 9
+rings = 3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gbnng"]
+top_radius = 0.08
+bottom_radius = 1.5
+height = 5.0
+radial_segments = 9
+rings = 3
+
+[node name="CaveFormation" type="Node3D" unique_id=2073482661]
+
+[node name="Main" type="MeshInstance3D" parent="." unique_id=2116905262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 0)
+material_override = ExtResource("1_kfdlb")
+mesh = SubResource("CylinderMesh_78vbs")
+
+[node name="SideA" type="MeshInstance3D" parent="." unique_id=831610583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 3.5, 1)
+material_override = ExtResource("1_kfdlb")
+mesh = SubResource("CylinderMesh_hdx1l")
+
+[node name="SideB" type="MeshInstance3D" parent="." unique_id=1580512601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.5, -1.7)
+material_override = ExtResource("1_kfdlb")
+mesh = SubResource("CylinderMesh_gbnng")

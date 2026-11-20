@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://ckshfikmnv67b"]
+
+[ext_resource type="Texture2D" uid="uid://ccfqqlt3k0lk8" path="res://assets/stalagmites-collums-and-stalacites/textures/textrue file collums_collums_BaseColor.png" id="1_pifgi"]
+[ext_resource type="Texture2D" uid="uid://be15n4gffemx2" path="res://assets/stalagmites-collums-and-stalacites/textures/textrue file collums_collums_Normal.png" id="2_cvjpg"]
+
+[resource]
+albedo_texture = ExtResource("1_pifgi")
+roughness = 0.88
+normal_enabled = true
+normal_scale = 0.7
+normal_texture = ExtResource("2_cvjpg")

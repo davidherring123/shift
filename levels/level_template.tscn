@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d05wl1jxmo44w" path="res://levels/level_root.gd" id="1_gup2b"]
 [ext_resource type="PackedScene" path="res://environment/platform/platform.tscn" id="2_13k7l"]
-[ext_resource type="PackedScene" uid="uid://c5ufd3cn6mcq6" path="res://player/ball.tscn" id="3_8xmsw"]
+[ext_resource type="PackedScene" uid="uid://c5ufd3cn6mcq6" path="res://boulder/ball.tscn" id="3_8xmsw"]
 [ext_resource type="Environment" uid="uid://d3v46ysvch8ni" path="res://levels/default_level_environment.tres" id="4_yglgk"]
 
 [node name="LevelTemplate" type="Node3D" unique_id=1545943872]

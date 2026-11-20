@@ -13,13 +13,15 @@ in the editor. There is no custom level format or loader to update.
 | `levels/level_definition.gd` | `LevelDefinition` resource: stable `id`, `title`, `description`, `scene`. |
 | `levels/level_catalog.gd` | `LevelCatalog` resource: ordered `definitions` plus lookup and validation helpers. |
 | `levels/level_catalog.tres` | The shipped catalog, currently ordered `level_0`, `level_magnet`, `level_rope`, `level_cave`. |
-| `levels/definitions/*.tres` | One `LevelDefinition` per authored level. |
+| `levels/<name>/<name>.tscn` | Each authored level's scene in its own folder. |
+| `levels/<name>/<name>.tres` | The level's `LevelDefinition`, alongside its scene. |
 | `levels/level_template.tscn` | Standalone-playable starting point with a `SpawnPoint`, `Objects` container, ball, platform, and lighting. |
 | `levels/default_level_environment.tres` | Reusable sky/ambient environment used by the template. |
 
 ## Create a level
 
-1. Duplicate `res://levels/level_template.tscn` to `res://levels/<name>.tscn`.
+1. Create `res://levels/<name>/` and duplicate `res://levels/level_template.tscn`
+   to `res://levels/<name>/<name>.tscn`.
 2. Keep the root named as you like; it must keep the `LevelRoot` script.
 3. Instance opponent/terrain/pickup scenes under `Objects`. The template already
    places its starting platform there. Use the normal Godot move, rotate, and
@@ -40,8 +42,8 @@ is available for new authoring.
 
 ## Register a level
 
-1. Create a `LevelDefinition` resource in `levels/definitions/` (Inspector: **New
-   Resource → LevelDefinition**).
+1. Create a `LevelDefinition` resource at `levels/<name>/<name>.tres`, alongside
+   the level scene (Inspector: **New Resource → LevelDefinition**).
 2. Set `id` to a stable snake_case identifier. Do not rename it after save data
    or menu references exist; changing it is a save-format change.
 3. Set `title`, `description`, and `scene` (the level `PackedScene`).
@@ -49,6 +51,30 @@ is available for new authoring.
    menu order.
 5. Call `LevelCatalog.validate()` in a tool or test if you want a duplicate-id or
    missing-scene check.
+
+## Folder layout
+
+Keep level-specific resources in the same folder as their scene and definition.
+Shared scripts, the catalog, the template, and the shared environment stay at
+the `levels/` root.
+
+```text
+levels/
+  level_0/
+    level_0.tscn
+    level_0.tres
+  level_cave/
+    level_cave.tscn
+    level_cave.tres
+    cave_environment.tres
+  level_magnet/
+    level_magnet.tscn
+    level_magnet.tres
+  level_rope/
+    level_rope.tscn
+    level_rope.tres
+  level_catalog.tres
+```
 
 ## Gameplay shell
 
@@ -114,7 +140,7 @@ if not level.has_player():
 
 `set_player()` only registers a replacement; it does not delete an authored
 ball. The shipped shell keeps the authored ball when one exists, so per-level
-tuning is preserved. It only instances `player/ball.tscn` when a level has no
+tuning is preserved. It only instances `boulder/ball.tscn` when a level has no
 player, then calls `place_at_spawn()` with the `SpawnPoint` (or the root fallback).
 
 The shell owns the HUD, post-processing, pause/menu state, mouse capture, camera

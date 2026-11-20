@@ -1,0 +1,11 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dmyvyyve82gla"]
+
+[ext_resource type="Texture2D" uid="uid://ydrwk7dtfn5r" path="res://assets/stalagmites-collums-and-stalacites/textures/stalagmites texture file_stalagmite_BaseColor.png" id="1_dlq1b"]
+[ext_resource type="Texture2D" uid="uid://xsk8crvs0qng" path="res://assets/stalagmites-collums-and-stalacites/textures/stalagmites texture file_stalagmite_Normal.png" id="2_5lbqf"]
+
+[resource]
+albedo_texture = ExtResource("1_dlq1b")
+roughness = 0.88
+normal_enabled = true
+normal_scale = 0.7
+normal_texture = ExtResource("2_5lbqf")

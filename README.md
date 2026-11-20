@@ -12,7 +12,7 @@ Open `project.godot` in Godot 4.7 and run the project (F6 runs an individual lev
 
 - `main.tscn` / `main.gd` — gameplay shell: main menu and menu backdrop lifetime, catalog level loading, authored-player handoff, pause/resume, HUD binding, post-processing, mouse capture, and scene transitions.
 - `levels/` — playable scene composition, spawn metadata, lighting, and object instances. Levels do not own menus, HUD, or post-processing.
-- `player/` — ball controller, settings resource, and reflective magnet-mode shader.
+- `boulder/` — ball controller, settings resource, and reflective magnet-mode shader.
 - `environment/magnet/` — reusable spherical magnet scene, attraction logic, and settings resource.
 - `environment/platform/` — reusable platform scene with mesh and collision.
 - `environment/ramp/` — reusable solid wedge ramp; its tool script builds matching visual and collision geometry in the editor and at runtime.
@@ -32,4 +32,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for gdStyle setup, checks, and Convention
 ## Future work
 
 - **Web first-use stutter:** in the web build, the first magnet toggle and the first time player assets appear cause heavy hitches. Planned fix: frontload resources during level load (or a loading screen) and warm up shaders/particles there, since WebGL compiles each material on its first draw. Suspected first-draw cases: the ball's runtime `ShaderMaterial` (`reflective.gdshader`), magnet-mode visuals, impact sparks, and the victim. Profile the web build first to confirm load vs. shader compilation per hitch. Not started.
-- **Stale scene:** `player/ball_debug.tscn` references a missing `player/ball_debug.gd` (the debug HUD now lives in `ui/debug/`); likely safe to delete.
+- **Stale scene:** `boulder/ball_debug.tscn` references a missing `boulder/ball_debug.gd` (the debug HUD now lives in `ui/debug/`); likely safe to delete.

@@ -33,7 +33,7 @@ func setup(dynamic: bool, offset: Vector3) -> void:
 	world = Node3D.new()
 	root.add_child(world)
 	current_scene = world
-	ball = load("res://player/ball.tscn").instantiate() as RigidBody3D
+	ball = load("res://boulder/ball.tscn").instantiate() as RigidBody3D
 	if dynamic:
 		magnet = load("res://environment/magnet/hanging_magnet.tscn").instantiate() as PhysicsBody3D
 	else:
@@ -200,7 +200,7 @@ func check_normal_movement() -> void:
 	root.add_child(world)
 	current_scene = world
 	world.add_child(load("res://environment/platform/platform.tscn").instantiate())
-	ball = load("res://player/ball.tscn").instantiate() as RigidBody3D
+	ball = load("res://boulder/ball.tscn").instantiate() as RigidBody3D
 	ball.position = Vector3(0, 2, 0)
 	world.add_child(ball)
 	await advance(0.5)

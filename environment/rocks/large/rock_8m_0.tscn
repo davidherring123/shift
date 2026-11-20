@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cmdmwaeymbugr"]
+
+[ext_resource type="PackedScene" uid="uid://cnsmykon0a2ba" path="res://assets/props/rocks/large/rock_8m_0.fbx" id="1_0x8en"]
+[ext_resource type="Texture2D" uid="uid://dv3wqjfisubd7" path="res://assets/ground-materials/Stone/Stone_05.png" id="2_3sxpj"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0mmwi"]
+albedo_texture = ExtResource("2_3sxpj")
+uv1_scale = Vector3(64, 64, 64)
+
+[node name="rock_8m_0" unique_id=1679186548 instance=ExtResource("1_0x8en")]
+
+[node name="SM_RP_Rock_8m_0" parent="." index="0" unique_id=1170403399]
+surface_material_override/0 = SubResource("StandardMaterial3D_0mmwi")

@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://bv5h8i1fqm3ux"]
+
+[ext_resource type="Script" uid="uid://d05wl1jxmo44w" path="res://levels/level_root.gd" id="1_kx6l7"]
+[ext_resource type="PackedScene" path="res://environment/platform/platform.tscn" id="2_n46q3"]
+[ext_resource type="PackedScene" uid="uid://c5ufd3cn6mcq6" path="res://boulder/ball.tscn" id="3_btoec"]
+[ext_resource type="PackedScene" uid="uid://dtna3g2c7w8j6" path="res://environment/cavern/cavern_world_environment.tscn" id="4_5b03i"]
+[ext_resource type="PackedScene" uid="uid://dppmntcss2v15" path="res://environment/cavern/cavern.tscn" id="5_e6u7d"]
+[ext_resource type="Script" uid="uid://0nmi3xq52cr0" path="res://environment/ramp/ramp_settings.gd" id="5_la5aw"]
+[ext_resource type="PackedScene" uid="uid://bsjnnvy0c3ci4" path="res://environment/ramp/ramp.tscn" id="5_mxc8w"]
+[ext_resource type="PackedScene" uid="uid://b6aj6eaagpt02" path="res://characters/victim/victim.tscn" id="8_qbdb0"]
+[ext_resource type="PackedScene" uid="uid://6m5g34362py0" path="res://environment/brazier/brazier.tscn" id="9_hyp3v"]
+[ext_resource type="Script" uid="uid://t8n1lcj0rse2" path="res://environment/brazier/brazier_settings.gd" id="10_1ow6f"]
+
+[sub_resource type="Resource" id="Resource_7rikf"]
+resource_local_to_scene = true
+script = ExtResource("5_la5aw")
+incline_degrees = 32.0
+width = 17.1
+length = 45.5
+
+[sub_resource type="Resource" id="Resource_ov0dm"]
+resource_local_to_scene = true
+script = ExtResource("10_1ow6f")
+light_energy = 16.0
+light_range = 20.0
+frames_per_second = 20.0
+frame_step = 2
+pulse_strength = 0.3
+
+[sub_resource type="Resource" id="Resource_lwxes"]
+resource_local_to_scene = true
+script = ExtResource("10_1ow6f")
+light_energy = 16.0
+light_range = 20.0
+frames_per_second = 20.0
+frame_step = 2
+pulse_strength = 0.3
+
+[node name="Level1" type="Node3D" unique_id=1545943872]
+script = ExtResource("1_kx6l7")
+player_path = NodePath("Ball")
+spawn_point_path = NodePath("SpawnPoint")
+objects_path = NodePath("StaticLevel")
+
+[node name="Environment" type="Node3D" parent="." unique_id=1551530980]
+
+[node name="WorldEnvironment" parent="Environment" unique_id=1734932184 instance=ExtResource("4_5b03i")]
+
+[node name="Cavern" parent="Environment" unique_id=1586637102 instance=ExtResource("5_e6u7d")]
+
+[node name="StaticLevel" type="Node3D" parent="." unique_id=883476686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, 0)
+
+[node name="Ramp" parent="StaticLevel" unique_id=522455291 instance=ExtResource("5_mxc8w")]
+transform = Transform3D(0.0019872931, 0, -0.99999803, 0, 1, 0, 0.99999803, 0, 0.0019872931, 5.3799496, -0.018692017, 2.5704217)
+settings = SubResource("Resource_7rikf")
+
+[node name="Platform" parent="StaticLevel" unique_id=16911717 instance=ExtResource("2_n46q3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.132275, 27.940048, 4.42502)
+
+[node name="Platform2" parent="StaticLevel" unique_id=1856322154 instance=ExtResource("2_n46q3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.728172, -0.4052086, 4.42502)
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=353271056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.698776, 61.02924, 2.5144925)
+
+[node name="Ball" parent="." unique_id=348468945 instance=ExtResource("3_btoec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.698776, 61.02924, 2.5144925)
+
+[node name="Victim" parent="." unique_id=2133358418 instance=ExtResource("8_qbdb0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.830566, 30.108236, 6.4262724)
+
+[node name="Victim2" parent="." unique_id=220492488 instance=ExtResource("8_qbdb0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.830566, 30.108236, 4.1491632)
+
+[node name="Brazier" parent="." unique_id=40059626 instance=ExtResource("9_hyp3v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.68245, 30.17873, 18.37478)
+settings = SubResource("Resource_ov0dm")
+
+[node name="Brazier2" parent="." unique_id=800902380 instance=ExtResource("9_hyp3v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.68245, 30.17873, -9.59669)
+settings = SubResource("Resource_lwxes")

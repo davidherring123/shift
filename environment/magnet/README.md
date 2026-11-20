@@ -1,6 +1,6 @@
 # Magnetic contact and ball states
 
-`player/ball.tscn` contains a `MotionState` node using `BallStateMachine`.
+`boulder/ball.tscn` contains a `MotionState` node using `BallStateMachine`.
 The ball supplies input-derived movement requests; this node owns movement
 forces and magnetic constraints:
 

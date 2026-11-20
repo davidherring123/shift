@@ -4,7 +4,7 @@ extends SceneTree
 ## Run: Godot --headless --path . --script characters/victim/test_victim.gd --fixed-fps 60
 
 const VICTIM_SCENE := preload("res://characters/victim/victim.tscn")
-const BALL_SCENE := preload("res://player/ball.tscn")
+const BALL_SCENE := preload("res://boulder/ball.tscn")
 
 var failures: Array[String] = []
 
