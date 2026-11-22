@@ -116,7 +116,6 @@ func _load_level(definition: LevelDefinition) -> void:
 	_loading_screen.open()
 	var packed := await _load_scene_threaded(definition.scene_path)
 	await _loading_screen.wait_for_min_display_time()
-	_loading = false
 	if packed == null:
 		_fail_level_load("Could not load level scene: %s" % definition.scene_path)
 		return
@@ -138,7 +137,9 @@ func _load_level(definition: LevelDefinition) -> void:
 	if _current_player.has_method("warm_up_visuals"):
 		await _current_player.call("warm_up_visuals")
 		if not is_instance_valid(_current_player):
+			_loading = false
 			return
+	_loading = false
 	_loading_screen.close()
 	_playing = true
 	_hud.visible = true
@@ -168,6 +169,7 @@ func _load_scene_threaded(path: String) -> PackedScene:
 
 func _fail_level_load(message: String) -> void:
 	push_error(message)
+	_loading = false
 	_loading_screen.close()
 	_current_definition = null
 	_show_main_menu()
