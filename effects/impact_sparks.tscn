@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c640fqbeitpme" path="res://effects/impact_sparks.gd" id="1_1kkgj"]
 [ext_resource type="Material" uid="uid://cwq520o7fgvby" path="res://effects/impact_spark_material.tres" id="1_3hlta"]
+[ext_resource type="Resource" uid="uid://c4f2b5pft47h" path="res://effects/default_impact_spark_settings.tres" id="3_0p4dj"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_0p4dj"]
 material = ExtResource("1_3hlta")
@@ -18,3 +19,4 @@ mesh = SubResource("SphereMesh_0p4dj")
 spread = 65.0
 scale_amount_min = 0.5
 script = ExtResource("1_1kkgj")
+settings = ExtResource("3_0p4dj")
