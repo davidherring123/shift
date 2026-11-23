@@ -1,0 +1,110 @@
+{
+ "connections": [
+  {
+   "from": "SurfaceNoise",
+   "to": "SlateColor",
+   "from_port": 0,
+   "to_port": 0
+  },
+  {
+   "from": "SlateColor",
+   "to": "Material",
+   "from_port": 0,
+   "to_port": 0
+  }
+ ],
+ "label": "Graph",
+ "name": "553",
+ "node_position": {
+  "x": 0,
+  "y": 0
+ },
+ "nodes": [
+  {
+   "name": "SurfaceNoise",
+   "node_position": {
+    "x": 105,
+    "y": 305
+   },
+   "parameters": {
+    "iterations": 5,
+    "persistence": 0.78,
+    "scale_x": 7,
+    "scale_y": 7
+   },
+   "type": "perlin"
+  },
+  {
+   "name": "SlateColor",
+   "type": "colorize",
+   "node_position": {
+    "x": 355,
+    "y": 240
+   },
+   "parameters": {
+    "gradient": {
+     "type": "Gradient",
+     "interpolation": 1,
+     "points": [
+      {
+       "pos": 0.16,
+       "r": 0.115,
+       "g": 0.126,
+       "b": 0.141,
+       "a": 1
+      },
+      {
+       "pos": 0.43,
+       "r": 0.172,
+       "g": 0.189,
+       "b": 0.209,
+       "a": 1
+      },
+      {
+       "pos": 0.6,
+       "r": 0.229,
+       "g": 0.245,
+       "b": 0.265,
+       "a": 1
+      },
+      {
+       "pos": 0.83,
+       "r": 0.309,
+       "g": 0.322,
+       "b": 0.337,
+       "a": 1
+      }
+     ]
+    }
+   }
+  },
+  {
+   "name": "Material",
+   "node_position": {
+    "x": 768,
+    "y": 239
+   },
+   "parameters": {
+    "albedo_color": {
+     "a": 1,
+     "b": 1,
+     "g": 1,
+     "r": 1,
+     "type": "Color"
+    },
+    "ao_light_affect": 1,
+    "depth_scale": 1,
+    "emission_energy": 1,
+    "metallic": 0,
+    "normal_scale": 1,
+    "resolution": 1,
+    "roughness": 0.94,
+    "size": 11,
+    "subsurf_scatter_strength": 0
+   },
+   "type": "material"
+  }
+ ],
+ "parameters": {},
+ "type": "graph"
+}

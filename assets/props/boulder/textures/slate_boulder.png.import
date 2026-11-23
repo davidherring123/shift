@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://djx6k0mbag2o8"
-path.s3tc="res://.godot/imported/lambert1_Roughness.png-a6c8e14c1bdc97082865a2ac63e7b0d6.s3tc.ctex"
+uid="uid://h6l01mdu8bsf"
+path.s3tc="res://.godot/imported/slate_boulder.png-fd941687a9a21eeb53b19cafe6bcad0e.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/props/boulder/textures/lambert1_Roughness.png"
-dest_files=["res://.godot/imported/lambert1_Roughness.png-a6c8e14c1bdc97082865a2ac63e7b0d6.s3tc.ctex"]
+source_file="res://assets/props/boulder/textures/slate_boulder.png"
+dest_files=["res://.godot/imported/slate_boulder.png-fd941687a9a21eeb53b19cafe6bcad0e.s3tc.ctex"]
 
 [params]
 
@@ -37,5 +37,5 @@ process/premult_alpha=false
 process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
-process/size_limit=1024
+process/size_limit=0
 detect_3d/compress_to=0

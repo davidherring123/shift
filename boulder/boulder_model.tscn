@@ -1,15 +1,14 @@
 [gd_scene format=3 uid="uid://b7u8rjwxucx81"]
 
 [ext_resource type="PackedScene" uid="uid://btrdstn371okl" path="res://assets/props/boulder/source/Boulder.fbx" id="1_fbx"]
-[ext_resource type="Texture2D" uid="uid://habvtawh23ty" path="res://assets/props/boulder/textures/lambert1_Base_color.png" id="2_albedo"]
-[ext_resource type="Texture2D" uid="uid://lvqjwjc6kqp5" path="res://assets/props/boulder/textures/lambert1_Metallic.png" id="3_metal"]
-[ext_resource type="Texture2D" uid="uid://djx6k0mbag2o8" path="res://assets/props/boulder/textures/lambert1_Roughness.png" id="4_rough"]
+[ext_resource type="Shader" uid="uid://gssy8scfib82" path="res://boulder/boulder_stone.gdshader" id="2_4xo4b"]
+[ext_resource type="Texture2D" uid="uid://h6l01mdu8bsf" path="res://assets/props/boulder/textures/slate_boulder.png" id="2_x4euh"]
 
-[sub_resource type="StandardMaterial3D" id="BoulderMaterial"]
-albedo_texture = ExtResource("2_albedo")
-metallic = 1.0
-metallic_texture = ExtResource("3_metal")
-roughness_texture = ExtResource("4_rough")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_evl8h"]
+render_priority = 0
+shader = ExtResource("2_4xo4b")
+shader_parameter/stone_texture = ExtResource("2_x4euh")
+shader_parameter/relief = 0.027
 
 [node name="BoulderModel" type="Node3D" unique_id=1010253849]
 
@@ -18,6 +17,6 @@ roughness_texture = ExtResource("4_rough")
 [node name="pSphere1" parent="Boulder" index="0" unique_id=668009510]
 transform = Transform3D(73.9, 0, 0, 0, 73.9, 0, 0, 0, 73.9, 0, 0, 0)
 layers = 3
-material_override = SubResource("BoulderMaterial")
+material_override = SubResource("ShaderMaterial_evl8h")
 
 [editable path="Boulder"]
