@@ -41,6 +41,11 @@ while [ $# -gt 0 ]; do
 	shift
 done
 
+if ! [[ "$port" =~ ^[0-9]+$ ]] || [ "$port" -lt 1 ] || [ "$port" -gt 65535 ]; then
+	echo "web.sh: --port must be a number from 1 to 65535, got '$port'" >&2
+	exit 2
+fi
+
 repo_root="$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 cd "$repo_root"
 build_dir="$repo_root/build"

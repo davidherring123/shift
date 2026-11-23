@@ -116,7 +116,6 @@ func _load_level(definition: LevelDefinition) -> void:
 	_loading_screen.open()
 	var packed := await _load_scene_threaded(definition.scene_path)
 	await _loading_screen.wait_for_min_display_time()
-	_loading = false
 	if packed == null:
 		_fail_level_load("Could not load level scene: %s" % definition.scene_path)
 		return
@@ -134,10 +133,19 @@ func _load_level(definition: LevelDefinition) -> void:
 		_unload_level()
 		_fail_level_load("Level has no player or spawn point: %s" % definition.scene_path)
 		return
-	_loading_screen.close()
-	_playing = true
+	# Compile first-use shaders while the opaque loading screen hides the level.
+	# The HUD and post-processing draw below it, so show them now to warm up
+	# their shaders too.
 	_hud.visible = true
 	_post_processing.visible = true
+	if _current_player.has_method("warm_up_visuals"):
+		await _current_player.call("warm_up_visuals")
+		if not is_instance_valid(_current_player):
+			_loading = false
+			return
+	_loading = false
+	_loading_screen.close()
+	_playing = true
 	_ball_debug.call("bind_ball", _current_player)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -163,6 +171,7 @@ func _load_scene_threaded(path: String) -> PackedScene:
 
 func _fail_level_load(message: String) -> void:
 	push_error(message)
+	_loading = false
 	_loading_screen.close()
 	_current_definition = null
 	_show_main_menu()
