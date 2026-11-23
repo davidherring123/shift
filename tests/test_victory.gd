@@ -1,0 +1,94 @@
+extends SceneTree
+
+const MAIN := preload("res://main.tscn")
+const LEVEL := preload("res://levels/level_1/level_1.tres")
+const VICTIM := preload("res://characters/victim/victim.tscn")
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	var shell := MAIN.instantiate()
+	root.add_child(shell)
+	current_scene = shell
+	shell.get_node("Menus/MainMenu").close_menu()
+	await shell._load_level(LEVEL)
+	var counter: Label = shell.get_node("Hud/VictimCount")
+	var panel: Control = shell.get_node("Hud/Victory")
+	var hint: Label = panel.get_node("Content/Hint")
+	var level: Node = shell._current_level
+	var ball: RigidBody3D = shell._current_player
+	var extra := VICTIM.instantiate() as Victim
+	level.add_child(extra)
+	await process_frame
+	if counter.text != "0/2 victims killed":
+		_fail("The HUD should include runtime-spawned victims.")
+		return
+	extra.die()
+	await process_frame
+	if counter.text != "1/2 victims killed" or panel.visible:
+		_fail("An incomplete objective should not trigger victory.")
+		return
+	level.get_node("Victim").die()
+	await process_frame
+	await create_timer(0.2).timeout
+	if not panel.visible or ball.victory_orbit or hint.modulate.a > 0.0:
+		_fail("The title should drop before the hint or victory orbit starts.")
+		return
+	await create_timer(1.25).timeout
+	var yaw: float = ball.camera_yaw
+	await create_timer(0.2).timeout
+	var orbit_moved := not is_equal_approx(yaw, ball.camera_yaw)
+	if not panel.visible or ball.freeze or not ball.victory_orbit or not orbit_moved:
+		_fail("Victory should orbit the camera without freezing the ball.")
+		return
+	await _check_void_and_replay(shell, level, counter, panel, ball)
+
+
+func _check_void_and_replay(
+	shell: Node, level: Node, counter: Label, panel: Control, ball: RigidBody3D,
+) -> void:
+	var hint: Label = panel.get_node("Content/Hint")
+	ball.global_position.y = -21.0
+	await create_timer(0.15).timeout
+	if ball.void_break_time < 0.0 or ball.get_node("BoulderModel").visible:
+		_fail("A fall after victory should break and hide the boulder.")
+		return
+	await create_timer(1.0).timeout
+	if ball.global_position.y >= -21.0 or ball.void_break_time < 0.9:
+		_fail("The boulder should keep falling after victory, not respawn.")
+		return
+	if not hint.text.contains(LEVEL.next_level.title):
+		_fail("The victory hint should use the configured next level.")
+		return
+	await _check_replay_and_continue(shell, level, counter, panel)
+
+
+func _check_replay_and_continue(shell: Node, level: Node, counter: Label, panel: Control) -> void:
+	var restart := InputEventKey.new()
+	restart.physical_keycode = KEY_R
+	restart.keycode = KEY_R
+	restart.pressed = true
+	shell._input(restart)
+	await create_timer(2.0).timeout
+	if shell._current_level == level or counter.text != "0/1 victims killed" or panel.visible:
+		_fail("R should reload the entire level and clear victory.")
+		return
+	shell._current_level.get_node("Victim").die()
+	await create_timer(1.45).timeout
+	var click := InputEventMouseButton.new()
+	click.button_index = MOUSE_BUTTON_LEFT
+	click.pressed = true
+	shell._input(click)
+	await create_timer(2.0).timeout
+	if shell._current_definition != LEVEL.next_level or panel.visible or counter.visible:
+		_fail("Continue should load the next level and clear the objective UI.")
+		return
+	quit()
+
+
+func _fail(message: String) -> void:
+	push_error(message)
+	quit(1)

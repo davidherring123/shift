@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dh6ettyb137wi" path="res://main.gd" id="1_7mycd"]
 [ext_resource type="PackedScene" uid="uid://bw4r1dnxkg52e" path="res://ui/debug/ball_debug.tscn" id="2_h2yge"]
 [ext_resource type="Theme" uid="uid://cl0j5a6u8ghdy" path="res://ui/debug/debug_theme.tres" id="3_272bh"]
+[ext_resource type="Theme" uid="uid://cn8wtju33nwd2" path="res://ui/shift_theme.tres" id="4_5vw27"]
 [ext_resource type="PackedScene" uid="uid://6hujiykilkub" path="res://ui/main_menu/main_menu.tscn" id="5_5vw27"]
 [ext_resource type="Shader" uid="uid://b5ms62rb6wusb" path="res://effects/crt.gdshader" id="5_kek77"]
 [ext_resource type="PackedScene" uid="uid://dj42a65c2lch8" path="res://ui/pause_menu.tscn" id="6_kek77"]
@@ -42,6 +43,45 @@ offset_bottom = 44.0
 theme = ExtResource("3_272bh")
 text = "MAGNET: OFF  •  F to toggle"
 
+[node name="VictimCount" type="Label" parent="Hud" unique_id=2044581469]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -160.0
+offset_top = 24.0
+offset_right = 160.0
+offset_bottom = 55.0
+theme = ExtResource("4_5vw27")
+text = "0/0 victims killed"
+horizontal_alignment = 1
+
+[node name="Victory" type="CenterContainer" parent="Hud" unique_id=638664960]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("4_5vw27")
+
+[node name="Content" type="VBoxContainer" parent="Hud/Victory" unique_id=1645439715]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="Hud/Victory/Content" unique_id=1458978269]
+layout_mode = 2
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 72
+text = "LEVEL COMPLETE"
+horizontal_alignment = 1
+
+[node name="Hint" type="Label" parent="Hud/Victory/Content" unique_id=1507897192]
+layout_mode = 2
+theme_override_constants/outline_size = 5
+theme_override_font_sizes/font_size = 20
+text = "Click anywhere to continue  ·  R to restart"
+horizontal_alignment = 1
+
 [node name="PostProcessing" type="CanvasLayer" parent="." unique_id=419432033]
 layer = 0
 visible = false
@@ -64,3 +104,21 @@ layer = 20
 [node name="PauseMenu" parent="Menus" unique_id=979073813 instance=ExtResource("6_kek77")]
 
 [node name="LoadingScreen" parent="Menus" unique_id=934069091 instance=ExtResource("7_272bh")]
+
+[node name="PixelDisplay" type="SubViewportContainer" parent="." unique_id=295310004]
+visible = false
+texture_filter = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="LevelViewport" type="SubViewport" parent="PixelDisplay" unique_id=435609695]
+process_mode = 1
+own_world_3d = true
+handle_input_locally = false
+audio_listener_enable_3d = true
+size = Vector2i(1152, 648)
+render_target_update_mode = 0

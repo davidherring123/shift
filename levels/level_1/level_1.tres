@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="LevelDefinition" format=3 uid="uid://bi7rjuvdy3hus"]
 
 [ext_resource type="Script" uid="uid://n5jcgiluegnv" path="res://levels/level_definition.gd" id="1_hva2k"]
+[ext_resource type="Resource" uid="uid://bjtqthb4fokyj" path="res://levels/level_test_cavern/level_test_cavern.tres" id="1_xey7y"]
 
 [resource]
 script = ExtResource("1_hva2k")
@@ -8,4 +9,5 @@ id = "level_1"
 title = "Level 1"
 description = "The first level of da game type shit, yea type shit, this lit type shit, fuck yea type shit."
 scene_path = "res://levels/level_1/level_1.tscn"
+next_level = ExtResource("1_xey7y")
 metadata/_custom_type_script = "uid://n5jcgiluegnv"

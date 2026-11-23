@@ -1,3 +1,5 @@
+# The shell binds the authored HUD and menu controls across level transitions.
+# gdstyle:ignore-file=quality/max-class-variables
 extends Node3D
 ## Gameplay shell: owns the main menu, level lifetime, pause/resume, HUD binding,
 ## post-processing visibility, mouse capture, and scene transitions.
@@ -9,6 +11,7 @@ extends Node3D
 
 const PLAYER_SCENE := preload("res://boulder/ball.tscn")
 const MAIN_MENU_BACKDROP_SCENE := preload("res://ui/main_menu/main_menu_backdrop.tscn")
+const PIXEL_LEVEL_PATH := "res://levels/level_1/level_1.tscn"
 
 var _current_definition: LevelDefinition
 var _current_level: LevelRoot
@@ -16,9 +19,15 @@ var _current_player: Node3D
 var _menu_backdrop: Node3D
 var _playing := false
 var _loading := false
+var _victory := false
+var _victory_slide: Tween
+var _victory_pulse: Tween
+var _victims: Dictionary[int, bool] = {}
 
 @onready var _backdrop_host: Node3D = $MenuBackdropHost
 @onready var _level_host: Node3D = $LevelHost
+@onready var _pixel_display: SubViewportContainer = $PixelDisplay
+@onready var _pixel_viewport: SubViewport = $PixelDisplay/LevelViewport
 @onready var _hud: CanvasLayer = $Hud
 @onready var _magnet_status: Label = $Hud/MagnetStatus
 @onready var _ball_debug: Control = $Hud/BallDebug
@@ -26,6 +35,10 @@ var _loading := false
 @onready var _main_menu: MainMenu = $Menus/MainMenu
 @onready var _pause_menu: PauseMenu = $Menus/PauseMenu
 @onready var _loading_screen: LoadingScreen = $Menus/LoadingScreen
+@onready var _victim_count: Label = $Hud/VictimCount
+@onready var _victory_panel: Control = $Hud/Victory
+@onready var _victory_title: Label = $Hud/Victory/Content/Title
+@onready var _victory_hint: Label = $Hud/Victory/Content/Hint
 
 
 func _ready() -> void:
@@ -38,13 +51,27 @@ func _ready() -> void:
 	_pause_menu.resume_requested.connect(_resume)
 	_pause_menu.restart_level_requested.connect(_restart_level)
 	_pause_menu.main_menu_requested.connect(_return_to_main_menu)
+	get_tree().node_added.connect(_register_victim)
+	get_tree().node_removed.connect(_remove_live_victim)
 	_show_main_menu()
 
 
 func _input(event: InputEvent) -> void:
+	if _playing and event.is_action_pressed("reset_ball"):
+		get_viewport().set_input_as_handled()
+		_restart_level.call_deferred()
+		return
+	if _victory and event is InputEventMouseButton:
+		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			get_viewport().set_input_as_handled()
+			_continue_after_victory.call_deferred()
+		return
 	# Escape is owned by the shell during play, before the ball's release-mouse
 	# action can see it. The main menu keeps its own Escape handling.
 	if not _playing or not event.is_action_pressed("ui_cancel"):
+		return
+	if _victory:
+		get_viewport().set_input_as_handled()
 		return
 	if _pause_menu.visible:
 		_resume()
@@ -126,7 +153,12 @@ func _load_level(definition: LevelDefinition) -> void:
 		_fail_level_load("Level root must use LevelRoot: %s" % definition.scene_path)
 		return
 	_current_definition = definition
-	_level_host.add_child(level)
+	var pixel_render := level.scene_file_path == PIXEL_LEVEL_PATH
+	_pixel_display.visible = pixel_render
+	var host: Node = _pixel_viewport if pixel_render else _level_host
+	host.add_child(level)
+	if pixel_render:
+		_add_world_pixel_pass(level)
 	_current_level = level
 	_current_player = _ensure_player(level)
 	if _current_player == null:
@@ -137,7 +169,7 @@ func _load_level(definition: LevelDefinition) -> void:
 	# The HUD and post-processing draw below it, so show them now to warm up
 	# their shaders too.
 	_hud.visible = true
-	_post_processing.visible = true
+	_post_processing.visible = not pixel_render
 	if _current_player.has_method("warm_up_visuals"):
 		await _current_player.call("warm_up_visuals")
 		if not is_instance_valid(_current_player):
@@ -148,6 +180,96 @@ func _load_level(definition: LevelDefinition) -> void:
 	_playing = true
 	_ball_debug.call("bind_ball", _current_player)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	for node in level.find_children("*", "", true, false):
+		_register_victim(node)
+	_refresh_objective()
+
+
+func _register_victim(node: Node) -> void:
+	var victim := node as Victim
+	if victim == null or _current_level == null or not _current_level.is_ancestor_of(victim):
+		return
+	var id := victim.get_instance_id()
+	if _victims.has(id):
+		return
+	_victims[id] = victim.dead
+	victim.died.connect(_on_victim_died.bind(id), CONNECT_ONE_SHOT)
+	_refresh_objective.call_deferred()
+
+
+func _remove_live_victim(node: Node) -> void:
+	if node is Victim and _victims.get(node.get_instance_id(), true) == false:
+		_victims.erase(node.get_instance_id())
+		_refresh_objective.call_deferred()
+
+
+func _on_victim_died(_killer: Node3D, id: int) -> void:
+	if _victims.has(id):
+		_victims[id] = true
+		_refresh_objective.call_deferred()
+
+
+func _refresh_objective() -> void:
+	if not _playing or _victory or _victory_slide != null:
+		return
+	var total := _victims.size()
+	var killed := _victims.values().count(true)
+	_victim_count.text = "%d/%d victims killed" % [killed, total]
+	_victim_count.visible = total > 0
+	if total == 0 or killed != total:
+		return
+	var next := _next_level()
+	var destination := next.title if next != null else "Main Menu"
+	_victory_hint.text = "Left-click to continue to %s  ·  R to replay" % destination
+	_victory_hint.modulate.a = 0.0
+	_victory_title.position.y = -_victory_panel.size.y * 0.65
+	_victory_panel.show()
+	_victory_slide = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_victory_slide.set_pause_mode(Tween.TWEEN_PAUSE_STOP)
+	_victory_slide.tween_property(_victory_title, "position:y", 0.0, 1.05)
+	_victory_slide.tween_property(_victory_hint, "modulate:a", 1.0, 0.30)
+	_victory_slide.finished.connect(_finish_victory_intro)
+
+
+func _finish_victory_intro() -> void:
+	_victory_slide = null
+	_victory = true
+	_current_player.call("begin_victory_orbit")
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_victory_pulse = create_tween().set_loops().set_trans(Tween.TRANS_SINE)
+	_victory_pulse.tween_property(_victory_hint, "modulate:a", 0.75, 0.8)
+	_victory_pulse.tween_property(_victory_hint, "modulate:a", 1.0, 0.8)
+
+
+func _next_level() -> LevelDefinition:
+	var next := _current_definition.next_level
+	return next if next != null and next.is_valid() else null
+
+
+func _continue_after_victory() -> void:
+	if not _victory:
+		return
+	var next := _next_level()
+	if next == null:
+		_return_to_main_menu()
+	else:
+		_load_level(next)
+
+
+## Pixelate the opaque world before the full-resolution character pass.
+func _add_world_pixel_pass(level: Node3D) -> void:
+	var pass_mesh := QuadMesh.new()
+	pass_mesh.size = Vector2(2.0, 2.0)
+	var material := ShaderMaterial.new()
+	material.shader = preload("res://ui/pixel_world.gdshader")
+	material.render_priority = -127
+	var pixel_pass := MeshInstance3D.new()
+	pixel_pass.name = "WorldPixelPass"
+	pixel_pass.mesh = pass_mesh
+	pixel_pass.material_override = material
+	pixel_pass.custom_aabb = AABB(Vector3.ONE * -10_000.0, Vector3.ONE * 20_000.0)
+	pixel_pass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	level.add_child(pixel_pass)
 
 
 ## Loads a scene on a background thread, feeding progress to the loading screen
@@ -212,6 +334,16 @@ func _clear_menu_backdrop() -> void:
 
 
 func _unload_level() -> void:
+	if _victory_slide != null:
+		_victory_slide.kill()
+		_victory_slide = null
+	if _victory_pulse != null:
+		_victory_pulse.kill()
+		_victory_pulse = null
+	_victims.clear()
+	_victory = false
+	_victory_panel.hide()
+	_victim_count.hide()
 	_ball_debug.call("bind_ball", null)
 	if is_instance_valid(_current_level):
 		if _current_level.get_parent():
@@ -219,6 +351,7 @@ func _unload_level() -> void:
 		_current_level.queue_free()
 	_current_level = null
 	_current_player = null
+	_pixel_display.hide()
 	_playing = false
 	_hud.visible = false
 	_post_processing.visible = false

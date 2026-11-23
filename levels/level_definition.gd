@@ -13,6 +13,8 @@ extends Resource
 ## Path to the authored level scene. Use a LevelRoot at the scene root when
 ## possible. Stored as a path so the scene loads on demand, not with the catalog.
 @export_file("*.tscn") var scene_path: String = ""
+## Optional next level. Leave empty to return to the main menu on victory.
+@export var next_level: LevelDefinition
 
 
 func is_valid() -> bool:
