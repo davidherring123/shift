@@ -4,7 +4,11 @@ extends Node3D
 ## Emitted once, when a lethal body hits the victim fast enough.
 signal died(killer: Node3D)
 
+const SHOULDER_ACCENT := preload("res://characters/victim/shoulder_accent.gdshader")
+
 @export var settings: VictimSettings = VictimSettings.new()
+@export var use_shoulder_accent: bool = false
+@export var boulder_hit_response: ImpactResponse
 
 var dead: bool = false
 ## Created on death when settings.use_ragdoll is on.
@@ -17,6 +21,8 @@ var ragdoll: VictimRagdoll
 
 
 func _ready() -> void:
+	if use_shoulder_accent:
+		_apply_shoulder_accent()
 	_play_alive_pose()
 
 
@@ -30,11 +36,29 @@ func _physics_process(_delta: float) -> void:
 			return
 
 
+func _apply_shoulder_accent() -> void:
+	for child in model.find_children("*", "MeshInstance3D", true, false):
+		var mesh_instance := child as MeshInstance3D
+		if mesh_instance.mesh == null:
+			continue
+		for surface in mesh_instance.mesh.get_surface_count():
+			var base := mesh_instance.get_active_material(surface) as StandardMaterial3D
+			if base == null or base.albedo_texture == null:
+				continue
+			var accent := ShaderMaterial.new()
+			accent.shader = SHOULDER_ACCENT
+			accent.set_shader_parameter("base_texture", base.albedo_texture)
+			mesh_instance.set_surface_override_material(surface, accent)
+
+
 ## Plays the death animation and stops reacting to further hits.
 func die(killer: Node3D = null) -> void:
 	if dead:
 		return
 	dead = true
+	if is_instance_valid(killer) and killer.has_method(&"play_character_impact"):
+		var point := hitbox.to_global(Vector3.UP * 0.9)
+		killer.call(&"play_character_impact", point, boulder_hit_response)
 	set_physics_process(false)
 	hitbox.set_deferred(&"monitoring", false)
 	if settings.use_ragdoll:

@@ -6,11 +6,20 @@ extends RigidBody3D
 signal landed(point: Vector3, normal: Vector3, impulse: float)
 
 const IMPACT_SPARKS_SCENE := preload("res://effects/impact_sparks.tscn")
+const WORLD_SFX_BUS := &"World SFX"
+const BOULDER_BASE_PITCH := 0.84 # About three semitones below the source clips.
+const STONE_IMPACT_VFX := preload("res://boulder/stone_impact_vfx.gd")
+const VOID_BREAK := preload("res://boulder/void_break.gd")
+const VOID_HEIGHT := -20.0
+const VOID_BREAK_DURATION := 0.9
+const MAX_GROUND_MARKS := 16
 
 ## Movement uses the physics solver, never velocity assignments.
 @export var settings: BallSettings = BallSettings.new()
 
 var camera_yaw: float = 0.0
+var victory_orbit := false
+var void_break_time := -1.0
 var camera_pitch: float = -0.45
 var resetting: bool = false
 var magnet_enabled: bool = false
@@ -24,6 +33,10 @@ var previous_support_normal := Vector3.UP
 var shake_strength: float = 0.0
 var shake_time_left: float = 0.0
 var shake_duration: float = 0.0
+var speed_effect: float = 0.0
+var rolling_speed: float = 0.0
+var rolling_gain: float = 0.0
+var ground_marks: Array[Node3D] = []
 var effects_random := RandomNumberGenerator.new()
 var debug_drive_force := Vector3.ZERO
 var debug_magnet_force := Vector3.ZERO
@@ -33,11 +46,18 @@ var debug_grounded: bool = false
 
 @onready var camera_pivot: Node3D = $CameraPivot
 @onready var camera_arm: SpringArm3D = $CameraPivot/SpringArm3D
+@onready var camera: Camera3D = $CameraPivot/SpringArm3D/Camera3D
+@onready var base_fov: float = camera.fov
+@onready var speed_wind: AudioStreamPlayer = $SpeedWind
+@onready var rolling_audio: AudioStreamPlayer3D = $RollingAudio
+@onready var rolling_max_db: float = rolling_audio.volume_db
 @onready var motion_state: BallStateMachine = $MotionState
 
 
 func _ready() -> void:
 	spawn_transform = global_transform
+	rolling_audio.bus = WORLD_SFX_BUS
+	rolling_audio.pitch_scale = 0.75 * BOULDER_BASE_PITCH
 	add_to_group(&"ball")
 	contact_monitor = true
 	max_contacts_reported = 8
@@ -54,49 +74,86 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if victory_orbit or void_break_time >= 0.0:
+		return
 	if event.is_action_pressed("toggle_magnet"):
 		magnet_enabled = not magnet_enabled
 		if not magnet_enabled:
 			motion_state.transition_to(BallStateMachine.State.NORMAL)
 		_update_magnet_visuals()
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		camera_yaw -= event.relative.x * settings.camera_sensitivity
+		camera_yaw -= event.screen_relative.x * settings.camera_sensitivity
 		camera_pitch = clampf(
-			camera_pitch - event.relative.y * settings.camera_sensitivity,
+			camera_pitch - event.screen_relative.y * settings.camera_sensitivity,
 			-1.2,
 			0.15,
 		)
 	if event.is_action_pressed("release_mouse"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	elif event.is_action_pressed("reset_ball"):
-		_restart()
+		get_tree().reload_current_scene.call_deferred()
 	if event.is_action_pressed("capture_mouse"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func _physics_process(delta: float) -> void:
-	debug_grounded = _is_grounded()
+	if void_break_time >= 0.0:
+		void_break_time += delta
+		if not victory_orbit and void_break_time >= VOID_BREAK_DURATION:
+			void_break_time = -1.0
+			_update_magnet_visuals()
+			_restart()
+		return
+	if global_position.y < VOID_HEIGHT:
+		_begin_void_break()
+		return
+	if victory_orbit:
+		return
+	var ground_normal := _ground_normal()
+	debug_grounded = ground_normal != Vector3.ZERO
 	var input_direction := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var slope := 1.0 - ground_normal.y
+	var steering := lerpf(1.2, settings.slope_steering_multiplier, smoothstep(0.0, 0.17, slope))
 	var direction := Basis(
 		Vector3.UP,
 		camera_yaw,
-	) * Vector3(input_direction.x, 0.0, input_direction.y)
+	) * Vector3(input_direction.x * steering, 0.0, input_direction.y)
 	# Drive against supporting surfaces; preserve momentum in the air.
 	var drive_force := Vector3.ZERO
 	var drive_torque := Vector3.ZERO
 	if debug_grounded:
-		drive_force = direction * settings.move_force
-		drive_torque = Vector3.UP.cross(direction) * settings.roll_torque
-	if global_position.y < -20.0:
-		_restart()
+		var tangent := direction.slide(ground_normal).normalized() * direction.length()
+		drive_force = tangent * settings.move_force
+		drive_torque = ground_normal.cross(tangent) * settings.roll_torque
 	motion_state.step(delta, magnet_enabled, resetting, drive_force, drive_torque)
 
 
 func _process(delta: float) -> void:
+	if victory_orbit:
+		camera_yaw = wrapf(camera_yaw + delta * 0.55, -PI, PI)
+		camera_pitch = move_toward(camera_pitch, -0.35, delta)
 	_update_camera()
+	_update_speed_effects(delta)
+	_update_rolling_audio(delta)
 	shake_time_left = maxf(0.0, shake_time_left - delta)
 	if shake_time_left <= 0.0:
 		shake_strength = 0.0
+
+
+func begin_victory_orbit() -> void:
+	victory_orbit = true
+
+
+func _begin_void_break() -> void:
+	void_break_time = 0.0
+	$Mesh.hide()
+	$BoulderModel.hide()
+	_clear_rolling_audio()
+	var effect := VOID_BREAK.new()
+	effect.top_level = true
+	add_child(effect)
+	var sphere := $CollisionShape3D.shape as SphereShape3D
+	effect.burst(global_position, linear_velocity, sphere.radius, VOID_BREAK_DURATION)
 
 
 func _update_magnet_visuals() -> void:
@@ -123,10 +180,10 @@ func _update_magnet_visuals() -> void:
 func warm_up_visuals() -> void:
 	$Mesh.visible = true
 	$BoulderModel.visible = true
-	var camera := $CameraPivot/SpringArm3D/Camera3D as Camera3D
 	var forward := -camera.global_basis.z
 	var sparks := IMPACT_SPARKS_SCENE.instantiate() as ImpactSparks
-	get_tree().current_scene.add_child(sparks)
+	sparks.top_level = true
+	add_child(sparks)
 	sparks.burst(camera.global_position + forward * 2.0, -forward, 1.0, 1)
 	# Particles appear on the next process step and each frame draws after
 	# processing, so three frames draw everything at least once. Counting process
@@ -142,6 +199,7 @@ func warm_up_visuals() -> void:
 ## Places the ball at an authored spawn and makes reset return there. The shell
 ## uses this after instancing a player or validating an authored ball's spawn.
 func place_at_spawn(value: Transform3D) -> void:
+	_clear_rolling_audio()
 	global_transform = value
 	spawn_transform = value
 	_update_camera()
@@ -149,25 +207,74 @@ func place_at_spawn(value: Transform3D) -> void:
 
 func _update_camera() -> void:
 	# Follow position without inheriting the ball's spin.
-	camera_pivot.global_position = global_position + Vector3.UP * 0.35
+	if not victory_orbit or void_break_time < VOID_BREAK_DURATION:
+		camera_pivot.global_position = global_position + Vector3.UP * 0.35
 	camera_pivot.rotation = Vector3(camera_pitch, camera_yaw, 0.0)
-	var camera := $CameraPivot/SpringArm3D/Camera3D as Camera3D
 	var envelope := shake_time_left / maxf(shake_duration, 0.001)
 	var amplitude := settings.camera_shake_distance * shake_strength * envelope
 	camera.h_offset = effects_random.randf_range(-amplitude, amplitude)
 	camera.v_offset = effects_random.randf_range(-amplitude, amplitude)
 
 
-func _is_grounded() -> bool:
+func _update_speed_effects(delta: float) -> void:
+	var span := maxf(settings.speed_effect_full - settings.speed_effect_start, 0.01)
+	var ratio := (linear_velocity.length() - settings.speed_effect_start) / span
+	var target := smoothstep(0.0, 1.0, ratio)
+	var response := 5.0 if target > speed_effect else 2.5
+	speed_effect = lerpf(speed_effect, target, 1.0 - exp(-response * delta))
+	camera.fov = base_fov + speed_effect * settings.speed_fov_increase
+	if speed_effect < 0.005:
+		speed_wind.stop()
+		return
+	speed_wind.volume_db = settings.speed_wind_max_db + linear_to_db(speed_effect)
+	if not speed_wind.playing:
+		speed_wind.play()
+
+
+func _update_rolling_audio(delta: float) -> void:
+	var speed := 0.0 if resetting or sleeping else rolling_speed
+	# Fade near the stop threshold; ease pitch independently of the gain.
+	var target_gain := smoothstep(0.4, 2.0, speed)
+	var target_pitch := lerpf(0.75, 1.35, clampf(inverse_lerp(0.4, 24.0, speed), 0.0, 1.0))
+	target_pitch *= BOULDER_BASE_PITCH
+	var blend := 1.0 - exp(-18.0 * delta)
+	rolling_gain = lerpf(rolling_gain, target_gain, blend)
+	rolling_audio.pitch_scale = lerpf(rolling_audio.pitch_scale, target_pitch, blend)
+	if rolling_gain < 0.005:
+		rolling_audio.stop()
+		return
+	rolling_audio.volume_db = rolling_max_db + linear_to_db(rolling_gain)
+	if not rolling_audio.playing:
+		rolling_audio.play()
+
+
+func _clear_rolling_audio() -> void:
+	rolling_speed = 0.0
+	rolling_gain = 0.0
+	rolling_audio.stop()
+	rolling_audio.pitch_scale = 0.75 * BOULDER_BASE_PITCH
+
+
+func _ground_normal() -> Vector3:
+	var sphere := $CollisionShape3D.shape as SphereShape3D
+	var reach := sphere.radius + 0.15
 	var query := PhysicsRayQueryParameters3D.create(
 		global_position,
-		global_position + Vector3.DOWN * 0.9,
+		global_position + Vector3.DOWN * (reach / 0.65),
 	)
 	query.exclude = [get_rid()]
-	return not get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	if hit.is_empty():
+		return Vector3.ZERO
+	var normal: Vector3 = hit.normal
+	var point: Vector3 = hit.position
+	if normal.y < 0.65 or (global_position - point).dot(normal) > reach:
+		return Vector3.ZERO
+	return normal
 
 
 func _restart() -> void:
+	_clear_rolling_audio()
 	motion_state.transition_to(BallStateMachine.State.RESETTING)
 	resetting = true
 	sleeping = false
@@ -187,6 +294,7 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		previous_support_normal = Vector3.UP
 		shake_strength = 0.0
 		shake_time_left = 0.0
+		speed_effect = 0.0
 		resetting = false
 		return
 	impact_cooldown_left = maxf(0.0, impact_cooldown_left - state.step)
@@ -194,12 +302,14 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	time_since_support += state.step
 	var velocity_change := state.linear_velocity - previous_velocity
 	var support_normal := Vector3.ZERO
+	rolling_speed = 0.0
 	var strongest_impulse := 0.0
 	var strongest_approach := 0.0
 	var strongest_normal_change := 0.0
 	var impact_point := Vector3.ZERO
 	var impact_normal := Vector3.UP
 	var impact_collider := "none"
+	var impact_surface: ImpactResponse
 	var impact_speed_loss := 0.0
 	var impact_normal_turn := 0.0
 	var impact_velocity_turn := 0.0
@@ -208,11 +318,12 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	for index in state.get_contact_count():
 		# "Local" identifies this body's contact; these values are already world-space.
 		var normal := state.get_contact_local_normal(index).normalized()
-		if normal.dot(Vector3.UP) > 0.65 and normal.y > support_normal.y:
-			support_normal = normal
 		var collider_velocity := state.get_contact_collider_velocity_at_position(index)
 		var relative_velocity := previous_velocity - collider_velocity
 		var current_relative_velocity := state.linear_velocity - collider_velocity
+		if normal.dot(Vector3.UP) > 0.65 and normal.y > support_normal.y:
+			support_normal = normal
+			rolling_speed = current_relative_velocity.slide(normal).length()
 		var approach_speed := maxf(0.0, -relative_velocity.dot(normal))
 		# Positive change along the outward normal means stopping or bouncing off it.
 		var normal_change := maxf(0.0, velocity_change.dot(normal))
@@ -250,6 +361,8 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 			impact_normal_turn = normal_turn
 			impact_velocity_turn = velocity_turn
 			var collider := state.get_contact_collider_object(index)
+			var surface := collider as ImpactSurface
+			impact_surface = surface.impact_response if surface != null else null
 			if collider is Node:
 				impact_collider = str(collider.get_path())
 			else:
@@ -276,14 +389,65 @@ func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 		impact_debug_delay = 0.2
 	if triggers_effects:
 		impact_cooldown_left = settings.impact_cooldown
-		landed.emit.call_deferred(impact_point, impact_normal, strongest_impulse)
+		_dispatch_impact.call_deferred(
+			impact_point, impact_normal, strongest_impulse, impact_surface,
+		)
 	if support_normal != Vector3.ZERO:
 		time_since_support = 0.0
 		previous_support_normal = support_normal
 	previous_velocity = state.linear_velocity
 
 
-func _on_landed(point: Vector3, normal: Vector3, impulse: float) -> void:
+func _dispatch_impact(
+	point: Vector3, normal: Vector3, impulse: float, response: ImpactResponse,
+) -> void:
+	landed.emit(point, normal, impulse)
+	if response == null:
+		return
+	var strength := _impact_strength(impulse)
+	var sound := response.sound
+	# Metal uses the generic sparks as its visual cue. Stone waits for a fracture.
+	if not response.leaves_stone_fracture and sound != null:
+		_play_impact_sound(sound, point, strength)
+	var hard_landing := normal.y > 0.65 and strength >= settings.impact_ground_mark_strength
+	if response.leaves_stone_fracture and hard_landing:
+		var mark := STONE_IMPACT_VFX.new()
+		mark.top_level = true
+		add_child(mark)
+		var minimum := settings.impact_ground_mark_strength
+		var mark_scale := inverse_lerp(minimum, 1.0, strength) if minimum < 1.0 else 1.0
+		mark.start(point, normal, strength, mark_scale, get_rid())
+		if sound != null:
+			_play_impact_sound(sound, point, strength)
+		ground_marks.append(mark)
+		if ground_marks.size() > MAX_GROUND_MARKS:
+			ground_marks.pop_front().queue_free()
+
+
+## Called once by a live victim when this boulder hits it.
+func play_character_impact(point: Vector3, response: ImpactResponse) -> void:
+	if response != null and response.sound != null:
+		var strength := lerpf(0.15, 1.0, smoothstep(2.0, 24.0, linear_velocity.length()))
+		_play_impact_sound(response.sound, point, strength)
+
+
+func _play_impact_sound(stream: AudioStream, point: Vector3, strength: float) -> void:
+	var player := AudioStreamPlayer3D.new()
+	player.stream = stream
+	player.bus = WORLD_SFX_BUS
+	player.top_level = true # Stay at the hit point even as the ball rolls away.
+	player.unit_size = 4.0
+	# Use the new shake kick, not leftover camera motion from a previous impact.
+	var intensity := remap(strength, 0.15, 1.0, 0.0, 1.0)
+	player.volume_db = lerpf(-18.0, -2.0, intensity)
+	player.pitch_scale = lerpf(1.08, 0.87, intensity) * BOULDER_BASE_PITCH
+	add_child(player)
+	player.global_position = point
+	player.finished.connect(player.queue_free)
+	player.play()
+
+
+func _impact_strength(impulse: float) -> float:
 	var strength := clampf(
 		inverse_lerp(
 			settings.impact_threshold,
@@ -293,7 +457,11 @@ func _on_landed(point: Vector3, normal: Vector3, impulse: float) -> void:
 		0.0,
 		1.0,
 	)
-	strength = lerpf(0.15, 1.0, strength)
+	return lerpf(0.15, 1.0, strength)
+
+
+func _on_landed(point: Vector3, normal: Vector3, impulse: float) -> void:
+	var strength := _impact_strength(impulse)
 	var current_amplitude := shake_strength * shake_time_left / maxf(shake_duration, 0.001)
 	shake_strength = maxf(current_amplitude, strength)
 	shake_duration = maxf(
@@ -306,5 +474,6 @@ func _on_landed(point: Vector3, normal: Vector3, impulse: float) -> void:
 
 func _spawn_sparks(point: Vector3, normal: Vector3, strength: float) -> void:
 	var sparks := IMPACT_SPARKS_SCENE.instantiate() as ImpactSparks
-	get_tree().current_scene.add_child(sparks)
+	sparks.top_level = true
+	add_child(sparks)
 	sparks.burst(point, normal, strength, settings.spark_count)

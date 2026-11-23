@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ImpactResponse" format=3 uid="uid://cf3t1vdkwyfcj"]
+
+[ext_resource type="Script" uid="uid://dndisb7jeu4o0" path="res://boulder/impact_response.gd" id="1_f04i1"]
+[ext_resource type="AudioStream" uid="uid://bunpwavpwenq2" path="res://assets/sounds/boulder/stone-impact/Heavy_Boulder_Impact_#1-1795247904797.mp3" id="2_rytca"]
+
+[resource]
+script = ExtResource("1_f04i1")
+sound = ExtResource("2_rytca")
+leaves_stone_fracture = true

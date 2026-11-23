@@ -29,7 +29,13 @@ func contact() -> MagneticContact:
 	return ball.motion_state.contacts.get(magnet.get_instance_id()) as MagneticContact
 
 
-func setup(dynamic: bool, offset: Vector3) -> void:
+func touching_distance() -> float:
+	var sphere := ball.get_node("CollisionShape3D").shape as SphereShape3D
+	var pole := magnet.get_node("CollisionShape3D").shape as SphereShape3D
+	return sphere.radius + pole.radius
+
+
+func setup(dynamic: bool, direction: Vector3) -> void:
 	world = Node3D.new()
 	root.add_child(world)
 	current_scene = world
@@ -39,7 +45,7 @@ func setup(dynamic: bool, offset: Vector3) -> void:
 	else:
 		magnet = load("res://environment/magnet/magnet.tscn").instantiate() as PhysicsBody3D
 	magnet.position = Vector3(0, 20, 0)
-	ball.position = magnet.position + offset
+	ball.position = magnet.position + direction * (touching_distance() - 0.01)
 	# Test tuning is local, independent of scene/resource overrides made while authoring.
 	magnet.settings = MagnetSettings.new()
 	magnet.settings.force = 200.0
@@ -80,7 +86,7 @@ func run() -> void:
 # Keep this sequential physics scenario and its assertions together.
 # gdstyle:ignore=quality/max-function-length
 func check_rest_and_rolling() -> void:
-	setup(true, Vector3.LEFT * 1.74)
+	setup(true, Vector3.LEFT)
 	await advance(2.0)
 	check(
 		contact() != null and contact().state == MagneticContact.State.ADHERING,
@@ -112,7 +118,7 @@ func check_rest_and_rolling() -> void:
 		"Gentle tangential travel should remain attached",
 	)
 	check(
-		absf(ball.global_position.distance_to(magnet.global_position) - 1.75) < 0.06,
+		absf(ball.global_position.distance_to(magnet.global_position) - touching_distance()) < 0.06,
 		"Rolling contact exceeded allowed numerical softness",
 	)
 	var momentum_after: Vector3 = (
@@ -140,7 +146,7 @@ func check_rest_and_rolling() -> void:
 # Keep this sequential physics scenario and its assertions together.
 # gdstyle:ignore=quality/max-function-length
 func check_supported_load_and_release() -> void:
-	setup(false, Vector3.DOWN * 1.74)
+	setup(false, Vector3.DOWN)
 	ball.gravity_scale = 1.0
 	await advance(3.0)
 	check(
@@ -148,7 +154,7 @@ func check_supported_load_and_release() -> void:
 		"Sub-limit hanging weight should stay attached",
 	)
 	check(
-		ball.global_position.distance_to(magnet.global_position) < 1.80,
+		ball.global_position.distance_to(magnet.global_position) < touching_distance() + 0.05,
 		"Adhesion should support the ball's weight",
 	)
 	check(
@@ -230,7 +236,7 @@ func check_normal_movement() -> void:
 
 
 func check_rope_breakaway() -> void:
-	setup(true, Vector3.DOWN * 1.74)
+	setup(true, Vector3.DOWN)
 	# Replace the free magnet with a real rope payload, preserving its starting point.
 	world.remove_child(magnet)
 	var rope := load("res://environment/rope/rope.tscn").instantiate() as PhysicsRope
@@ -259,7 +265,7 @@ func check_rope_breakaway() -> void:
 	check(broke, "Rope tension must be able to pull the magnetic pair apart")
 	await advance(0.1)
 	check(
-		ball.global_position.distance_to(magnet.global_position) > 1.85,
+		ball.global_position.distance_to(magnet.global_position) > touching_distance() + 0.10,
 		"Rope-held magnet and overloaded ball should physically separate",
 	)
 	await teardown()

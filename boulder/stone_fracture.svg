@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs><radialGradient id="dust"><stop stop-color="#292520" stop-opacity=".82"/><stop offset=".62" stop-color="#494037" stop-opacity=".5"/><stop offset="1" stop-color="#494037" stop-opacity="0"/></radialGradient></defs>
+  <path fill="url(#dust)" d="M12 122 41 65 88 39 139 15 195 48 231 96 247 153 204 212 147 241 77 221 29 180Z"/>
+  <path fill="#241d17" fill-opacity=".42" d="m60 120 16-34 43-19 44 6 34 32 8 45-32 40-45 16-45-23-22-33Z"/>
+  <path fill="#433a31" fill-opacity=".7" d="m94 105 25-19 42 9 21 32-15 39-36 13-39-19-12-33Z"/>
+  <path fill="none" stroke="#9b8970" stroke-opacity=".72" stroke-width="5" transform="translate(2 3)" d="m27 92 42 17 26 0 24-23 42 9 21 32-15 39-36 13-39-19-12-33 15-18m24-23-9-24 8-26m43 59 30-25 19-3m-28 60 25 13 27-4m-67 30 11 30-5 22m-81-58-21 23-31 6m91-10-14 27 3 21"/>
+  <path fill="none" stroke="#211c18" stroke-opacity=".95" stroke-width="5" d="m27 92 42 17 26 0 24-23 42 9 21 32-15 39-36 13-39-19-12-33 15-18m24-23-9-24 8-26m43 59 30-25 19-3m-28 60 25 13 27-4m-67 30 11 30-5 22m-81-58-21 23-31 6m91-10-14 27 3 21"/>
+  <path fill="none" stroke="#302822" stroke-opacity=".7" stroke-width="2" d="m69 109-6-22-16-13m63-12-25-12m106 20 1-23m15 93 9 21 16 8m-54 27 22 4m-83 6-19 7m-27-30-12-12-19-2"/>
+</svg>

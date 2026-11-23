@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://xyvkhkxhlh34" path="res://boulder/ball_settings.gd" id="2_ww0x1"]
 [ext_resource type="Script" uid="uid://c3lfmvikfyb5i" path="res://boulder/ball_state_machine.gd" id="3_ww0x1"]
 [ext_resource type="PackedScene" uid="uid://b7u8rjwxucx81" path="res://boulder/boulder_model.tscn" id="4_bldr"]
+[ext_resource type="AudioStream" uid="uid://dvuf851ji311j" path="res://boulder/speed_wind.wav" id="5_a8kiw"]
+[ext_resource type="AudioStream" uid="uid://cnu6nf6v60lgf" path="res://assets/sounds/boulder/rolling/807186__sound368__boulder-roll.wav" id="6_jm6ey"]
 
 [sub_resource type="PhysicsMaterial" id="BallPhysics"]
 friction = 0.85
@@ -13,38 +15,39 @@ bounce = 0.15
 script = ExtResource("2_ww0x1")
 move_force = 12.5
 
-[sub_resource type="SphereMesh" id="SphereMesh_mm0a5"]
-radius = 0.75
-height = 1.5
+[sub_resource type="SphereMesh" id="SphereMesh_jm6ey"]
+radius = 1.5
+height = 3.0
 radial_segments = 48
 rings = 24
 
-[sub_resource type="SphereShape3D" id="BallShape"]
-radius = 0.75
+[sub_resource type="SphereShape3D" id="SphereShape3D_be1te"]
+radius = 1.5
 
 [node name="Ball" type="RigidBody3D" unique_id=348468945]
 mass = 2.0
 physics_material_override = SubResource("BallPhysics")
 continuous_cd = true
-linear_damp = 0.35
-angular_damp = 0.4
+linear_damp = 0.06
+angular_damp = 0.08
 script = ExtResource("1_w0m6g")
 settings = SubResource("Resource_axubb")
 
 [node name="Mesh" type="MeshInstance3D" parent="." unique_id=792055788]
 visible = false
 layers = 3
-mesh = SubResource("SphereMesh_mm0a5")
+mesh = SubResource("SphereMesh_jm6ey")
 
 [node name="BoulderModel" parent="." unique_id=1236395590 instance=ExtResource("4_bldr")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1636973889]
-shape = SubResource("BallShape")
+shape = SubResource("SphereShape3D_be1te")
 
 [node name="CameraPivot" type="Node3D" parent="." unique_id=5155357]
 
 [node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=2008255213]
-spring_length = 7.0
+spring_length = 9.0
 margin = 0.2
 
 [node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=889403871]
@@ -53,3 +56,11 @@ fov = 70.0
 
 [node name="MotionState" type="Node" parent="." unique_id=1258564580]
 script = ExtResource("3_ww0x1")
+
+[node name="SpeedWind" type="AudioStreamPlayer" parent="." unique_id=1162725234]
+stream = ExtResource("5_a8kiw")
+
+[node name="RollingAudio" type="AudioStreamPlayer3D" parent="." unique_id=222747238]
+stream = ExtResource("6_jm6ey")
+volume_db = -12.0
+unit_size = 8.0

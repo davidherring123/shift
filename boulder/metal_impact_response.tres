@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ImpactResponse" format=3 uid="uid://v41353f5c3g5"]
+
+[ext_resource type="Script" uid="uid://dndisb7jeu4o0" path="res://boulder/impact_response.gd" id="1_0olor"]
+[ext_resource type="AudioStream" uid="uid://v4ccwpxa8uv1" path="res://assets/sounds/boulder/metal-impact/heavy_impact_of_a_me_#2-1795324316054.mp3" id="2_66xv7"]
+
+[resource]
+script = ExtResource("1_0olor")
+sound = ExtResource("2_66xv7")
