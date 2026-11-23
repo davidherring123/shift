@@ -6,6 +6,11 @@
 - Use Godot tools for supported scene/resource edits; edit GDScript directly.
 - For impact changes, check smooth rolling/ramp entry as well as hard landings and wall hits. Keep debug rejection reasons useful and preserve reset camera angles.
 
+## Agent playtesting
+
+- Use headless runs for gameplay checks (`runtime_start` with `headless: true`). For visual checks, use `editor_capture` when the editor viewport is sufficient.
+- Ask the user before launching a windowed game or scene preview, including for a runtime screenshot. Loading the boulder can capture the shared Windows cursor even in a separate game process, and the cursor may stay confined to the preview area until the user switches focus. Stop the test process when finished.
+
 ## UI authoring
 
 - Author persistent UI structure and layout in `.tscn` files so it is editable and previewable: screens, panels, menus, HUDs, buttons, labels, anchors, spacing, and static text. Reuse component scenes such as `ui/main_menu/menu_panel.tscn` and apply the shared `ui/shift_theme.tres`.

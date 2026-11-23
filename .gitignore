@@ -5,6 +5,9 @@
 # Local export output
 /build/
 
+# Review screenshots and other disposable previews
+/generated/
+
 # GodotEnv-managed addons and download cache
 /addons/
 /.addons/
