@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b58jhxv87cukp"
+path="res://.godot/imported/03. Damage Grunt (Male).wav-d42875b5d54cbfaed93f4eb7273c3522.sample"
+
+[deps]
+
+source_file="res://assets/sounds/characters/groan/03. Damage Grunt (Male).wav"
+dest_files=["res://.godot/imported/03. Damage Grunt (Male).wav-d42875b5d54cbfaed93f4eb7273c3522.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
