@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="ImpactSparkSettings" format=3 uid="uid://c4f2b5pft47h"]
+
+[ext_resource type="Script" uid="uid://beh8u5rrqlefp" path="res://effects/impact_spark_settings.gd" id="1_33uaq"]
+
+[resource]
+script = ExtResource("1_33uaq")
