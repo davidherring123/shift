@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cnyhl8dcmqwr1"]
+
+[ext_resource type="Shader" uid="uid://dp43fme4td8da" path="res://environment/platform/mossy_limestone.gdshader" id="1_w7xum"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_w7xum")
+shader_parameter/texels_per_unit = 0.0
+shader_parameter/procedural_joints = true

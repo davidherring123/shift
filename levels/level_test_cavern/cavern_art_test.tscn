@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://dssdjitudy8hh"]
+
+[ext_resource type="Script" uid="uid://hcmqodokcajh" path="res://levels/level_test_cavern/cavern_art_test.gd" id="1_drho7"]
+[ext_resource type="Shader" uid="uid://dp43fme4td8da" path="res://environment/platform/mossy_limestone.gdshader" id="2_a17fm"]
+[ext_resource type="ArrayMesh" uid="uid://ggiackxticf8" path="res://environment/platform/limestone_brazier_deck.obj" id="3_rkmtc"]
+[ext_resource type="PackedScene" uid="uid://b7u8rjwxucx81" path="res://boulder/boulder_model.tscn" id="4_oc83a"]
+[ext_resource type="PackedScene" uid="uid://6m5g34362py0" path="res://environment/brazier/brazier.tscn" id="5_bewbn"]
+[ext_resource type="Script" uid="uid://t8n1lcj0rse2" path="res://environment/brazier/brazier_settings.gd" id="6_qsci0"]
+[ext_resource type="PackedScene" uid="uid://dppmntcss2v15" path="res://environment/cavern/cavern.tscn" id="7_5bth4"]
+[ext_resource type="PackedScene" uid="uid://dtna3g2c7w8j6" path="res://environment/cavern/cavern_world_environment.tscn" id="8_7c42g"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_77ent"]
+render_priority = 0
+shader = ExtResource("2_a17fm")
+shader_parameter/texels_per_unit = 0.0
+
+[sub_resource type="Resource" id="Resource_1dqb4"]
+resource_local_to_scene = true
+script = ExtResource("6_qsci0")
+light_energy = 8.5
+light_range = 32.0
+frames_per_second = 20.0
+frame_step = 2
+pulse_strength = 0.3
+
+[node name="CavernArtTest" type="Control" unique_id=600074773]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_drho7")
+
+[node name="Display" type="SubViewportContainer" parent="." unique_id=849609799]
+texture_filter = 1
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+stretch = true
+
+[node name="Shot" type="SubViewport" parent="Display" unique_id=425397347]
+size = Vector2i(1152, 648)
+render_target_update_mode = 4
+
+[node name="Stage" type="Node3D" parent="Display/Shot" unique_id=25385483]
+
+[node name="Deck" type="MeshInstance3D" parent="Display/Shot/Stage" unique_id=1311278176]
+material_override = SubResource("ShaderMaterial_77ent")
+mesh = ExtResource("3_rkmtc")
+
+[node name="Boulder" parent="Display/Shot/Stage" unique_id=1010253849 instance=ExtResource("4_oc83a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.65, 1.1, 0.32)
+
+[node name="Brazier" parent="Display/Shot/Stage" unique_id=40059626 instance=ExtResource("5_bewbn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.68, 0.5, -0.72)
+settings = SubResource("Resource_1dqb4")
+
+[node name="Cavern" parent="Display/Shot/Stage" unique_id=1586637102 instance=ExtResource("7_5bth4")]
+transform = Transform3D(1.5, 0, 0, 0, 2, 0, 0, 0, 1.5, 0, -58.44, 0)
+
+[node name="World" parent="Display/Shot/Stage" unique_id=1734932184 instance=ExtResource("8_7c42g")]
+
+[node name="Fill" type="DirectionalLight3D" parent="Display/Shot/Stage" unique_id=831277500]
+transform = Transform3D(0.81915206, 0.4262504, -0.38379753, 0, 0.66913056, 0.74314487, 0.57357645, -0.6087487, 0.54811966, 0, 0, 0)
+light_color = Color(0.76, 0.84, 1, 1)
+light_energy = 0.52
+shadow_enabled = true
+
+[node name="Camera" type="Camera3D" parent="Display/Shot/Stage" unique_id=1187220186]
+transform = Transform3D(0.8571673, -0.15915552, 0.48983032, 0, 0.95105654, 0.309017, -0.5150381, -0.26487926, 0.8152146, 4.75, 3.9, 7.6)
+current = true
+fov = 44.0
+
+[node name="Caption" type="Label" parent="." unique_id=1284666840]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 16.0
+text = "A  /  PIXELATED MATERIALS     [1 / 2]"

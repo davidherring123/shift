@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://yx4gavop75l3"]
+
+[ext_resource type="Script" uid="uid://fyb2xvsyijhq" path="res://boulder/impact_surface.gd" id="1_42b3d"]
+[ext_resource type="Shader" uid="uid://dwxtjoi3brubo" path="res://environment/platform/limestone_7m.gdshader" id="1_dyy4n"]
+[ext_resource type="Resource" uid="uid://cf3t1vdkwyfcj" path="res://boulder/stone_impact_response.tres" id="2_n4ied"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_emrwd"]
+render_priority = 0
+shader = ExtResource("1_dyy4n")
+
+[sub_resource type="BoxMesh" id="BoxMesh_dyy4n"]
+size = Vector3(7, 1, 7)
+subdivide_width = 55
+subdivide_height = 7
+subdivide_depth = 55
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_n4ied"]
+size = Vector3(7, 1, 7)
+
+[node name="LimestonePlatform7m" type="StaticBody3D" unique_id=1440032309 groups=["impact_stone"]]
+script = ExtResource("1_42b3d")
+impact_response = ExtResource("2_n4ied")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1943975808]
+layers = 3
+material_override = SubResource("ShaderMaterial_emrwd")
+mesh = SubResource("BoxMesh_dyy4n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=148381841]
+shape = SubResource("BoxShape3D_n4ied")
+
+[node name="BrazierCell" type="Marker3D" parent="." unique_id=63048488]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, -2)

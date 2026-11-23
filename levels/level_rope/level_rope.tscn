@@ -33,7 +33,7 @@ objects_path = NodePath("Objects")
 [node name="Platform" parent="." unique_id=16911717 instance=ExtResource("1_5ytgb")]
 
 [node name="Ball" parent="." unique_id=348468945 instance=ExtResource("2_tdutd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 8)
 
 [node name="HangingRope" parent="." unique_id=1395736086 instance=ExtResource("3_ak365")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 17.050428, -30.783377)
@@ -54,6 +54,6 @@ light_energy = 1.5
 shadow_enabled = true
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1493206491]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 8)
 
 [node name="Objects" type="Node3D" parent="." unique_id=978281485]

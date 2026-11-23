@@ -49,6 +49,9 @@ func _rebuild() -> void:
 	var shape := ConvexPolygonShape3D.new()
 	shape.points = points
 	$CollisionShape3D.shape = shape
+	# Centerline points on the top surface, for lining up adjacent platforms.
+	$HighEdge.position = Vector3(0.0, height, -half_length)
+	$LowEdge.position = Vector3(0.0, 0.0, half_length)
 
 
 func _build_mesh(points: PackedVector3Array, center: Vector3) -> ArrayMesh:

@@ -1,4 +1,4 @@
-[gd_resource type="Environment" format=3]
+[gd_resource type="Environment" format=3 uid="uid://7da15svypp17"]
 
 [resource]
 background_mode = 1
@@ -16,4 +16,4 @@ fog_height_density = 0.01
 fog_depth_curve = 1.0090749
 fog_depth_begin = 0.0
 volumetric_fog_enabled = true
-volumetric_fog_density = 0.01
+volumetric_fog_density = 0.006

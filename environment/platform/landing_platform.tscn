@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ddaaatvwm3xay"]
+
+[ext_resource type="Shader" uid="uid://bbhw3u6hiirp1" path="res://environment/grid.gdshader" id="1_bpet8"]
+[ext_resource type="Material" uid="uid://cnyhl8dcmqwr1" path="res://environment/platform/mossy_limestone_floor.tres" id="1_cvp8b"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cvp8b"]
+render_priority = 0
+shader = ExtResource("1_bpet8")
+
+[sub_resource type="BoxMesh" id="BoxMesh_bpet8"]
+material = SubResource("ShaderMaterial_cvp8b")
+size = Vector3(22, 1, 8)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cvp8b"]
+size = Vector3(22, 1, 8)
+
+[node name="LandingPlatform" type="StaticBody3D" unique_id=97354038]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=239886718]
+material_override = ExtResource("1_cvp8b")
+mesh = SubResource("BoxMesh_bpet8")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1934060764]
+shape = SubResource("BoxShape3D_cvp8b")

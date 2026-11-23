@@ -1,0 +1,14 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://d066hljjk27tu"]
+
+[ext_resource type="Texture2D" uid="uid://degvcqkhtcbvi" path="res://environment/platform/worn_flagstone_albedo.png" id="1_calp8"]
+[ext_resource type="Texture2D" uid="uid://djcjmfb0a3qpe" path="res://environment/platform/worn_flagstone_normal.png" id="2_pf8de"]
+
+[resource]
+albedo_texture = ExtResource("1_calp8")
+metallic_specular = 0.22
+roughness = 0.96
+normal_enabled = true
+normal_scale = 0.72
+normal_texture = ExtResource("2_pf8de")
+uv1_scale = Vector3(0.2, 0.2, 0.2)
+uv1_triplanar = true

@@ -12,7 +12,7 @@ spawn_point_path = NodePath("SpawnPoint")
 objects_path = NodePath("Objects")
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=353271056]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 8)
 
 [node name="Objects" type="Node3D" parent="." unique_id=883476686]
 
@@ -20,7 +20,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 8)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 
 [node name="Ball" parent="." unique_id=348468945 instance=ExtResource("3_8xmsw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 8)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 8)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1188952950]
 environment = ExtResource("4_yglgk")

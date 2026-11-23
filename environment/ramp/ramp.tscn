@@ -31,3 +31,7 @@ mesh = SubResource("ArrayMesh_nkl5e")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=9070032]
 shape = SubResource("ConvexPolygonShape3D_351tx")
+
+[node name="HighEdge" type="Marker3D" parent="." unique_id=3536434]
+
+[node name="LowEdge" type="Marker3D" parent="." unique_id=1735041776]

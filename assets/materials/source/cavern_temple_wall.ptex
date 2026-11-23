@@ -1,0 +1,102 @@
+{
+  "connections": [
+    {
+      "from": "Stone",
+      "from_port": 0,
+      "to": "Palette",
+      "to_port": 0
+    },
+    {
+      "from": "Stone",
+      "from_port": 0,
+      "to": "Relief",
+      "to_port": 0
+    },
+    {
+      "from": "Relief",
+      "from_port": 0,
+      "to": "Material",
+      "to_port": 4
+    },
+    {
+      "from": "Palette",
+      "from_port": 0,
+      "to": "Material",
+      "to_port": 0
+    }
+  ],
+  "label": "cavern_temple_wall",
+  "name": "cavern_temple_wall",
+  "nodes": [
+    {
+      "name": "Material",
+      "parameters": {},
+      "type": "material"
+    },
+    {
+      "name": "Stone",
+      "node_position": {
+        "x": 0,
+        "y": 0
+      },
+      "parameters": {
+        "bevel": 0.16,
+        "columns": 3,
+        "corner": 0.08,
+        "mortar": 0.065,
+        "pattern": 0,
+        "row_offset": 0.5,
+        "rows": 7
+      },
+      "type": "bricks3"
+    },
+    {
+      "name": "Palette",
+      "node_position": {
+        "x": 0,
+        "y": 0
+      },
+      "parameters": {
+        "gradient": {
+          "interpolation": 1,
+          "points": [
+            {
+              "a": 1,
+              "b": 0.13,
+              "g": 0.126,
+              "pos": 0,
+              "r": 0.12
+            },
+            {
+              "a": 1,
+              "b": 0.245,
+              "g": 0.247,
+              "pos": 0.32,
+              "r": 0.24
+            },
+            {
+              "a": 1,
+              "b": 0.42,
+              "g": 0.42,
+              "pos": 1,
+              "r": 0.4
+            }
+          ],
+          "type": "Gradient"
+        }
+      },
+      "type": "colorize"
+    },
+    {
+      "name": "Relief",
+      "node_position": {
+        "x": 0,
+        "y": 0
+      },
+      "parameters": {
+        "strength": 1
+      },
+      "type": "normal_map2"
+    }
+  ]
+}
