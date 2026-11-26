@@ -16,6 +16,7 @@ const PIXEL_LEVEL_PATH := "res://levels/level_1/level_1.tscn"
 const LOAD_PHASE_END := 0.6
 const INSTANTIATE_PHASE_END := 0.7
 const MOUNT_PHASE_END := 0.8
+const LEVEL_WARM_UP_END := 0.95
 
 var _current_definition: LevelDefinition
 var _current_level: LevelRoot
@@ -164,9 +165,10 @@ func _load_level(definition: LevelDefinition) -> void:
 	if not await _mount_level(level):
 		return
 	timings.lap("mount")
-	if not await _warm_up_level():
+	var warm_up_groups := await _warm_up_level()
+	if warm_up_groups < 0:
 		return
-	timings.lap("warmup")
+	timings.lap("warmup (%d groups)" % warm_up_groups)
 	timings.report(definition.id)
 	_loading = false
 	_loading_screen.close()
@@ -199,6 +201,9 @@ func _mount_level(level: LevelRoot) -> bool:
 	var pixel_render := level.scene_file_path == PIXEL_LEVEL_PATH
 	_pixel_display.visible = pixel_render
 	var host: Node = _pixel_viewport if pixel_render else _level_host
+	# Hold physics and level scripts still behind the loading screen; the shell,
+	# the loading screen, and the warm-up keep running.
+	get_tree().paused = true
 	host.add_child(level)
 	if pixel_render:
 		_add_world_pixel_pass(level)
@@ -217,18 +222,27 @@ func _mount_level(level: LevelRoot) -> bool:
 
 
 ## Compiles first-use shaders while the opaque loading screen hides the level.
-## The level's first drawn frame is where WebGL compiles most shaders, so the bar
-## shows this phase before that frame blocks. Returns false if the player was
-## freed meanwhile.
-func _warm_up_level() -> bool:
-	_loading_screen.begin_phase(MOUNT_PHASE_END, 1.0, "Preparing shaders...")
-	if not _current_player.has_method("warm_up_visuals"):
-		return true
-	await _current_player.call("warm_up_visuals", _loading_screen.set_progress)
+## The level's geometry is hidden and then revealed a group per frame (see
+## [LevelWarmUp]), so no single frame compiles the whole level. The first frame
+## draws with the level hidden, so the bar shows this phase before compiling
+## starts. Then the ball warms up its alternate visuals. Returns the number of
+## warm-up groups, or -1 if the player was freed meanwhile.
+func _warm_up_level() -> int:
+	_loading_screen.begin_phase(MOUNT_PHASE_END, LEVEL_WARM_UP_END, "Preparing shaders...")
+	var warm_up := LevelWarmUp.new()
+	warm_up.hide_geometry(_current_level)
+	await _loading_screen.present()
+	await warm_up.run(get_tree(), _loading_screen.set_progress)
 	if is_instance_valid(_current_player):
-		return true
+		_loading_screen.begin_phase(LEVEL_WARM_UP_END, 1.0, "Preparing shaders...")
+		if _current_player.has_method("warm_up_visuals"):
+			await _current_player.call("warm_up_visuals", _loading_screen.set_progress)
+	get_tree().paused = false
+	if is_instance_valid(_current_player):
+		return warm_up.get_group_count()
+	warm_up.reveal_all()
 	_loading = false
-	return false
+	return -1
 
 
 func _register_victim(node: Node) -> void:
@@ -339,6 +353,7 @@ func _load_scene_threaded(path: String) -> PackedScene:
 
 func _fail_level_load(message: String) -> void:
 	push_error(message)
+	get_tree().paused = false
 	_loading = false
 	_loading_screen.close()
 	_current_definition = null

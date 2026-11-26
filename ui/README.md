@@ -157,14 +157,18 @@ before each so the bar never freezes on a stale value:
 | --- | --- | --- |
 | Load | 0–60% | `ResourceLoader.load_threaded_request` on `scene_path`, polling progress each frame. |
 | Instantiate | 60–70% | `PackedScene.instantiate()`. |
-| Mount | 70–80% | Add the level to its host, place the player, show HUD/post-processing. |
-| Warm-up | 80–100% | The ball's `warm_up_visuals()` draws behind the screen; the level's first frame compiles its shaders. |
+| Mount | 70–80% | Pause the tree, add the level to its host, place the player, show HUD/post-processing. |
+| Warm-up | 80–95% | `LevelWarmUp` (`levels/level_warm_up.gd`) hides the level's geometry, then reveals one shader-set group per frame, so WebGL compiles a few shaders per frame instead of the whole level in one long frame. |
+| Ball warm-up | 95–100% | The ball's `warm_up_visuals()` draws its alternate visuals. |
 
-The minimum display time is waited out after loading and before mounting, so
-physics does not run behind the screen. The shell closes the screen once warm-up
+The minimum display time is waited out after loading and before mounting. The
+tree stays paused from mounting until warm-up ends, so physics and level scripts
+do not run behind the screen. The shell closes the screen once warm-up
 ends, or returns to the main menu on failure. On Web and in debug builds it
 prints one `[load] <level>: load …ms, wait …ms, instantiate …ms, mount …ms,
-warmup …ms, total …ms` line per load, for profiling from the browser console.
+warmup (N groups) …ms, total …ms` line per load, plus a `[warmup]` line for
+each warm-up group slower than 250 ms naming its meshes and shaders, for
+profiling from the browser console.
 
 ## Composition
 
