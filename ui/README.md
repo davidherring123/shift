@@ -155,7 +155,7 @@ before each so the bar never freezes on a stale value:
 
 | Phase | Bar | Work |
 | --- | --- | --- |
-| Load | 0–60% | `ResourceLoader.load_threaded_request` on `scene_path`, polling progress each frame. |
+| Load | 0–60% | `ResourceLoader.load_threaded_request` on `scene_path`, polling progress each frame. Restarting the same level reuses the scene the shell keeps from the last load, so its materials and compiled shaders are not rebuilt. |
 | Instantiate | 60–70% | `PackedScene.instantiate()`. |
 | Mount | 70–80% | Pause the tree, add the level to its host, place the player, show HUD/post-processing. |
 | Warm-up | 80–95% | `LevelWarmUp` (`levels/level_warm_up.gd`) hides the level's geometry, then reveals one shader-set group per frame, so WebGL compiles a few shaders per frame instead of the whole level in one long frame. |

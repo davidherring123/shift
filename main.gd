@@ -28,6 +28,10 @@ var _victory := false
 var _victory_slide: Tween
 var _victory_pulse: Tween
 var _victims: Dictionary[int, bool] = {}
+# The last loaded level scene stays referenced, so its materials (and the shaders
+# WebGL compiled for them) survive a restart instead of compiling again.
+var _cached_scene_path := ""
+var _cached_scene: PackedScene
 
 @onready var _backdrop_host: Node3D = $MenuBackdropHost
 @onready var _level_host: Node3D = $LevelHost
@@ -150,7 +154,7 @@ func _load_level(definition: LevelDefinition) -> void:
 	_loading_screen.begin_phase(0.0, LOAD_PHASE_END, "Loading level...")
 	# Without web threads the request below can block, so draw the screen first.
 	await _loading_screen.present()
-	var packed := await _load_scene_threaded(definition.scene_path)
+	var packed := await _load_level_scene(definition.scene_path)
 	timings.lap("load")
 	await _loading_screen.wait_for_min_display_time()
 	timings.lap("wait")
@@ -330,6 +334,14 @@ func _add_world_pixel_pass(level: Node3D) -> void:
 	pixel_pass.custom_aabb = AABB(Vector3.ONE * -10_000.0, Vector3.ONE * 20_000.0)
 	pixel_pass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	level.add_child(pixel_pass)
+
+
+## Returns the level scene, reusing the last one when restarting the same level.
+func _load_level_scene(path: String) -> PackedScene:
+	if path != _cached_scene_path or _cached_scene == null:
+		_cached_scene_path = path
+		_cached_scene = await _load_scene_threaded(path)
+	return _cached_scene
 
 
 ## Loads a scene on a background thread, feeding progress to the loading screen
