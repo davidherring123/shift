@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://environment/platform/limestone_7m.gdshader" id="1_om4eu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_emrwd"]
+render_priority = 0
+shader = ExtResource("1_om4eu")
+
+[sub_resource type="BoxMesh" id="BoxMesh_dyy4n"]
+size = Vector3(7, 1, 7)
+subdivide_width = 55
+subdivide_height = 7
+subdivide_depth = 55
+
+[node name="Mesh" type="MeshInstance3D" unique_id=1943975808]
+layers = 3
+material_override = SubResource("ShaderMaterial_emrwd")
+mesh = SubResource("BoxMesh_dyy4n")
