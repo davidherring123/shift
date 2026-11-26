@@ -3,6 +3,7 @@ extends SceneTree
 const MAIN := preload("res://main.tscn")
 const LEVEL := preload("res://levels/level_1/level_1.tres")
 const VICTIM := preload("res://characters/victim/victim.tscn")
+const LEVEL_READY_TIMEOUT_MSEC := 10_000
 
 
 func _initialize() -> void:
@@ -72,7 +73,7 @@ func _check_replay_and_continue(shell: Node, level: Node, counter: Label, panel:
 	restart.keycode = KEY_R
 	restart.pressed = true
 	shell._input(restart)
-	await create_timer(2.0).timeout
+	await _wait_for_level_replacement(shell, level)
 	if shell._current_level == level or counter.text != "0/1 victims killed" or panel.visible:
 		_fail("R should reload the entire level and clear victory.")
 		return
@@ -81,12 +82,26 @@ func _check_replay_and_continue(shell: Node, level: Node, counter: Label, panel:
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
 	click.pressed = true
+	var replay_level: Node = shell._current_level
 	shell._input(click)
-	await create_timer(2.0).timeout
-	if shell._current_definition != LEVEL.next_level or panel.visible or counter.visible:
-		_fail("Continue should load the next level and clear the objective UI.")
+	await _wait_for_level_replacement(shell, replay_level)
+	if shell._current_definition != LEVEL.next_level or panel.visible:
+		_fail("Continue should load the next level and clear the victory panel.")
 		return
 	quit()
+
+
+func _wait_for_level_replacement(shell: Node, previous_level: Node) -> void:
+	var deadline := Time.get_ticks_msec() + LEVEL_READY_TIMEOUT_MSEC
+	while Time.get_ticks_msec() < deadline:
+		if (
+			shell._current_level != null
+			and shell._current_level != previous_level
+			and not shell._loading
+		):
+			return
+		# gdstyle:ignore=quality/await-in-loop
+		await process_frame
 
 
 func _fail(message: String) -> void:

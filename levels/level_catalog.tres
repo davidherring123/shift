@@ -3,9 +3,10 @@
 [ext_resource type="Script" uid="uid://n5jcgiluegnv" path="res://levels/level_definition.gd" id="1_wbvic"]
 [ext_resource type="Resource" uid="uid://b2452g454q4n4" path="res://levels/level_0/level_0.tres" id="2_1lcab"]
 [ext_resource type="Resource" uid="uid://bi7rjuvdy3hus" path="res://levels/level_1/level_1.tres" id="3_wbvic"]
+[ext_resource type="Resource" uid="uid://dtw17ewk08741" path="res://levels/level_2/level_2.tres" id="4_1lcab"]
 [ext_resource type="Script" uid="uid://b67eape2j54ff" path="res://levels/level_catalog.gd" id="5_532im"]
 [ext_resource type="Resource" uid="uid://bjtqthb4fokyj" path="res://levels/level_test_cavern/level_test_cavern.tres" id="6_kt221"]
 
 [resource]
 script = ExtResource("5_532im")
-definitions = Array[ExtResource("1_wbvic")]([ExtResource("2_1lcab"), ExtResource("3_wbvic"), ExtResource("6_kt221")])
+definitions = Array[ExtResource("1_wbvic")]([ExtResource("2_1lcab"), ExtResource("3_wbvic"), ExtResource("4_1lcab"), ExtResource("6_kt221")])

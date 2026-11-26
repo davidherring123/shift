@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LevelDefinition" format=3 uid="uid://dtw17ewk08741"]
+
+[ext_resource type="Resource" path="res://levels/level_test_cavern/level_test_cavern.tres" id="1_pcvlr"]
+[ext_resource type="Script" path="res://levels/level_definition.gd" id="2_visqf"]
+
+[resource]
+script = ExtResource("2_visqf")
+id = "level_2"
+title = "Leap of Faith"
+description = "Ride the long slope, launch from the kicker, and land on the far platform."
+scene_path = "res://levels/level_2/level_2.tscn"
+next_level = ExtResource("1_pcvlr")
