@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dhkcqfmqe1bbf"]
+
+[ext_resource type="Script" uid="uid://deiq7vqsfvrdw" path="res://environment/magnet/magnet_power_up.gd" id="1_fis31"]
+[ext_resource type="Resource" uid="uid://co0hur4dwfm83" path="res://environment/magnet/default_magnet_power_up_settings.tres" id="2_6iqpd"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_fis31"]
+radius = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6iqpd"]
+albedo_color = Color(0.08, 0.8, 1, 1)
+metallic = 0.45
+roughness = 0.28
+emission_enabled = true
+emission = Color(0.03, 0.45, 0.8, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_b45qo"]
+material = SubResource("StandardMaterial3D_6iqpd")
+size = Vector3(0.8, 0.8, 0.8)
+
+[node name="MagnetPowerUp" type="Area3D" unique_id=160438809]
+collision_layer = 0
+monitorable = false
+script = ExtResource("1_fis31")
+settings = ExtResource("2_6iqpd")
+
+[node name="PickupShape" type="CollisionShape3D" parent="." unique_id=856348127]
+shape = SubResource("SphereShape3D_fis31")
+
+[node name="Placeholder" type="MeshInstance3D" parent="." unique_id=1927028895]
+transform = Transform3D(0.7071055, 0.40507922, 0.5795798, 0, 0.819648, -0.57286745, -0.7071081, 0.40507773, 0.5795776, 0, 0, 0)
+mesh = SubResource("BoxMesh_b45qo")
+
+[node name="PickupLabel" type="Label3D" parent="." unique_id=1434226916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
+billboard = 1
+modulate = Color(0.55, 0.93, 1, 1)
+text = "MAGNET"
+font_size = 60

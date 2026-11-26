@@ -2,7 +2,8 @@
 
 Open `res://levels/level_rope/level_rope.tscn` and run the current scene (F6). It contains a
 hanging rope with two magnets and a two-end-pinned rope with a rigid weight.
-Use the usual ball controls; F toggles magnet mode. Move the mouse to look up.
+Roll through the cyan **MAGNET** pickup and hold left-click to attract while powered.
+Move the mouse to look up.
 
 ## Authoring in Godot
 

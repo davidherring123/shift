@@ -6,8 +6,9 @@
 [ext_resource type="PackedScene" path="res://environment/platform/platform.tscn" id="3_6nilq"]
 [ext_resource type="Script" uid="uid://0nmi3xq52cr0" path="res://environment/ramp/ramp_settings.gd" id="4_afo73"]
 [ext_resource type="PackedScene" uid="uid://cwft5r5msprll" path="res://environment/magnet/magnet.tscn" id="4_nfufi"]
+[ext_resource type="PackedScene" uid="uid://dhkcqfmqe1bbf" path="res://environment/magnet/magnet_power_up.tscn" id="7_v8pkn"]
 
-[sub_resource type="Resource" id="Resource_v8pkn"]
+[sub_resource type="Resource" id="Resource_kr0p0"]
 resource_local_to_scene = true
 script = ExtResource("4_afo73")
 
@@ -39,7 +40,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0)
 
 [node name="Ramp" parent="." unique_id=522455291 instance=ExtResource("2_q0l8r")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10, 0, 0)
-settings = SubResource("Resource_v8pkn")
+settings = SubResource("Resource_kr0p0")
 
 [node name="Platform" parent="." unique_id=16911717 instance=ExtResource("3_6nilq")]
 
@@ -61,3 +62,6 @@ shadow_enabled = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 0)
 
 [node name="Objects" type="Node3D" parent="." unique_id=977411476]
+
+[node name="MagnetPowerUp" parent="." unique_id=160438809 instance=ExtResource("7_v8pkn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.65, 0)

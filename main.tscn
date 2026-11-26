@@ -41,7 +41,7 @@ offset_top = 16.0
 offset_right = 420.0
 offset_bottom = 44.0
 theme = ExtResource("3_272bh")
-text = "MAGNET: OFF  •  F to toggle"
+text = "MAGNET: OFF"
 
 [node name="VictimCount" type="Label" parent="Hud" unique_id=2044581469]
 visible = false

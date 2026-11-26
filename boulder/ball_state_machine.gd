@@ -21,7 +21,7 @@ var contacts: Dictionary[int, MagneticContact] = {}
 
 func step(
 	delta: float,
-	magnet_enabled: bool,
+	attract: bool,
 	resetting: bool,
 	drive_force: Vector3,
 	drive_torque: Vector3,
@@ -32,7 +32,7 @@ func step(
 	if resetting:
 		transition_to(State.RESETTING)
 	else:
-		transition_to(State.MAGNETIC if magnet_enabled else State.NORMAL)
+		transition_to(State.MAGNETIC if attract else State.NORMAL)
 	match state:
 		State.NORMAL:
 			_apply_drive(drive_force, drive_torque)

@@ -1,6 +1,6 @@
 # Shift
 
-Shift is a 3D physics playground built in Godot, centered on a rolling ball with switchable magnetism. Explore ramps and platforms, cling to spherical magnets, and interact with swinging ropes and hanging magnetic objects. Force-driven movement, magnetic breakaway, impact sparks, and camera shake give the prototype its physical feel.
+Shift is a 3D physics playground built in Godot, centered on a rolling ball with switchable magnetism. Explore ramps and platforms, cling to spherical magnets, and interact with swinging ropes and hanging magnetic objects. Force-driven movement, magnetic breakaway, stone impact chips, and camera shake give the prototype its physical feel.
 
 ## Getting started
 
@@ -8,7 +8,7 @@ Open `project.godot` in Godot 4.7 and run the project (F6 runs an individual lev
 
 **Web build:** `scripts/web.sh` exports the `Web` preset headlessly to `build/` and serves it at `http://localhost:8060/` with caching disabled, so a reload always picks up the latest build. Use `--no-build` to serve the existing build, `--no-serve` to only export, `--release` for a release export, and `--port N` to pick another port. `--isolate` adds the COOP/COEP headers that itch.io's "SharedArrayBuffer support" option sends; the preset doesn't enable threads, so the default matches itch.io with that option off. Set `GODOT` if Godot isn't on `PATH`. The preset's exclude filter keeps `tests/`, editor-only addons, and local agent config (`.mcp.json` and similar, which hold machine paths) out of the package; add any new editor-only addon or local config file there. Runtime addons such as Dialogue Manager stay in.
 
-**Controls:** WASD to roll, mouse to look, F to toggle magnetism, R to reset the ball, Tab to toggle the debug HUD, and Escape to pause/resume in the gameplay shell. While paused, Resume restores play, Restart Level reloads the whole level, and Main Menu unloads it. In a standalone F6 level Escape releases the mouse; click to capture it again.
+**Controls:** WASD to roll, mouse to look, hold left-click to attract after collecting a magnet pickup, R to reset the level, Tab to toggle the debug HUD, and Escape to pause/resume in the gameplay shell. While paused, Resume restores play, Restart Level reloads the whole level, and Main Menu unloads it. In a standalone F6 level Escape releases the mouse; click to capture it again.
 
 ## Domains
 
@@ -33,5 +33,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for gdStyle setup, checks, and Convention
 
 ## Future work
 
-- **Web first-use stutter:** in the web build, the first magnet toggle and the first time player assets appear cause heavy hitches. Levels now load on a background thread behind a loading screen (`ui/loading_screen.tscn`); WebGL compiles each material on its first draw, so the ball now warms up its magnet-mode sphere and impact sparks behind that screen (`warm_up_visuals()`). Remaining suspected first-draw cases are materials that start off-camera, such as the victim. Profile the web build first to confirm load vs. shader compilation per hitch. The web export has no thread support, so its bar fills in one step.
+- **Web first-use stutter:** in the web build, the first appearance of the magnetic form and other player assets can cause heavy hitches. Levels load behind a loading screen (`ui/loading_screen.tscn`); WebGL compiles each material on its first draw, so the ball warms up both of its visuals behind that screen (`warm_up_visuals()`). Remaining suspected first-draw cases are materials that start off-camera, such as the victim. Profile the web build first to confirm load vs. shader compilation per hitch. The web export has no thread support, so its bar fills in one step.
 - **Stale scene:** `boulder/ball_debug.tscn` references a missing `boulder/ball_debug.gd` (the debug HUD now lives in `ui/debug/`); likely safe to delete.

@@ -33,6 +33,3 @@ extends Resource
 @export var camera_shake_distance: float = 0.24
 @export var camera_shake_decay: float = 3.5
 @export var camera_shake_min_duration: float = 0.18
-@export var spark_count: int = 28
-@export_group("Magnet")
-@export var magnet_enabled_on_start: bool = false

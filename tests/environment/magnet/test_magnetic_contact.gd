@@ -52,7 +52,8 @@ func setup(dynamic: bool, direction: Vector3) -> void:
 	magnet.settings.attraction_range = 25.0
 	world.add_child(magnet)
 	world.add_child(ball)
-	ball.magnet_enabled = true
+	ball.grant_magnet_power(60.0)
+	Input.action_press(&"attract_magnet")
 	for body in [ball, magnet]:
 		if body is RigidBody3D:
 			body.gravity_scale = 0.0
@@ -63,6 +64,7 @@ func setup(dynamic: bool, direction: Vector3) -> void:
 
 
 func teardown() -> void:
+	Input.action_release(&"attract_magnet")
 	world.free()
 	await process_frame
 
@@ -128,8 +130,8 @@ func check_rest_and_rolling() -> void:
 		(momentum_after - momentum_before - Vector3(0, 0, 2)).length() < 0.05,
 		"Dynamic adhesion should conserve pair momentum",
 	)
-	# Disabling the power exits its state and releases every owned contact.
-	ball.magnet_enabled = false
+	# Releasing input exits the attraction state without ending the power.
+	Input.action_release(&"attract_magnet")
 	await advance(0.05)
 	var in_normal_state: bool = (
 		ball.motion_state.state == BallStateMachine.State.NORMAL
@@ -138,7 +140,7 @@ func check_rest_and_rolling() -> void:
 	check(in_normal_state, "Normal state must own no magnetic constraints")
 	check(
 		ball.debug_magnet_force.is_zero_approx(),
-		"Disabling magnet mode must stop magnetic force",
+		"Releasing attraction must stop magnetic force",
 	)
 	await teardown()
 

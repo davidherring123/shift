@@ -5,7 +5,6 @@ extends RigidBody3D
 ## World-space contact and estimated impulse, including ground and wall impacts.
 signal landed(point: Vector3, normal: Vector3, impulse: float)
 
-const IMPACT_SPARKS_SCENE := preload("res://effects/impact_sparks.tscn")
 const WORLD_SFX_BUS := &"World SFX"
 const BOULDER_BASE_PITCH := 0.84 # About three semitones below the source clips.
 const STONE_IMPACT_VFX := preload("res://boulder/stone_impact_vfx.gd")
@@ -22,7 +21,12 @@ var victory_orbit := false
 var void_break_time := -1.0
 var camera_pitch: float = -0.45
 var resetting: bool = false
-var magnet_enabled: bool = false
+var magnet_time_left := 0.0
+
+var magnet_enabled: bool:
+	get:
+		return magnet_time_left > 0.0
+
 var ball_material: ShaderMaterial
 var spawn_transform: Transform3D
 var previous_velocity: Vector3
@@ -65,7 +69,6 @@ func _ready() -> void:
 	effects_random.randomize()
 	ball_material = ShaderMaterial.new()
 	ball_material.shader = preload("res://boulder/reflective.gdshader")
-	magnet_enabled = settings.magnet_enabled_on_start
 	_update_magnet_visuals()
 	camera_pivot.top_level = true
 	camera_arm.add_excluded_object(get_rid())
@@ -76,11 +79,6 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if victory_orbit or void_break_time >= 0.0:
 		return
-	if event.is_action_pressed("toggle_magnet"):
-		magnet_enabled = not magnet_enabled
-		if not magnet_enabled:
-			motion_state.transition_to(BallStateMachine.State.NORMAL)
-		_update_magnet_visuals()
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		camera_yaw -= event.screen_relative.x * settings.camera_sensitivity
 		camera_pitch = clampf(
@@ -109,6 +107,7 @@ func _physics_process(delta: float) -> void:
 		return
 	if victory_orbit:
 		return
+	_update_magnet_power(delta)
 	var ground_normal := _ground_normal()
 	debug_grounded = ground_normal != Vector3.ZERO
 	var input_direction := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
@@ -125,7 +124,8 @@ func _physics_process(delta: float) -> void:
 		var tangent := direction.slide(ground_normal).normalized() * direction.length()
 		drive_force = tangent * settings.move_force
 		drive_torque = ground_normal.cross(tangent) * settings.roll_torque
-	motion_state.step(delta, magnet_enabled, resetting, drive_force, drive_torque)
+	var attract := magnet_enabled and Input.is_action_pressed(&"attract_magnet")
+	motion_state.step(delta, attract, resetting, drive_force, drive_torque)
 
 
 func _process(delta: float) -> void:
@@ -142,12 +142,12 @@ func _process(delta: float) -> void:
 
 func begin_victory_orbit() -> void:
 	victory_orbit = true
+	_clear_magnet_power()
 
 
 func _begin_void_break() -> void:
 	void_break_time = 0.0
-	$Mesh.hide()
-	$BoulderModel.hide()
+	_clear_magnet_power()
 	_clear_rolling_audio()
 	var effect := VOID_BREAK.new()
 	effect.top_level = true
@@ -156,43 +156,67 @@ func _begin_void_break() -> void:
 	effect.burst(global_position, linear_velocity, sphere.radius, VOID_BREAK_DURATION)
 
 
+## Collecting another pickup refreshes the power without shortening its timer.
+func grant_magnet_power(duration: float) -> bool:
+	if (
+		duration <= 0.0 or not is_finite(duration)
+		or resetting or victory_orbit or void_break_time >= 0.0
+	):
+		return false
+	magnet_time_left = maxf(magnet_time_left, duration)
+	_update_magnet_visuals()
+	return true
+
+
+func _update_magnet_power(delta: float) -> void:
+	if not magnet_enabled:
+		return
+	var previous_seconds := ceili(magnet_time_left)
+	magnet_time_left = maxf(0.0, magnet_time_left - delta)
+	if not magnet_enabled:
+		_update_magnet_visuals()
+	elif ceili(magnet_time_left) != previous_seconds:
+		_update_magnet_status()
+
+
+func _clear_magnet_power() -> void:
+	magnet_time_left = 0.0
+	if motion_state.state == BallStateMachine.State.MAGNETIC:
+		motion_state.transition_to(BallStateMachine.State.NORMAL)
+	debug_magnet_force = Vector3.ZERO
+	_update_magnet_visuals()
+
+
 func _update_magnet_visuals() -> void:
 	# The default (non-magnetic) state shows the boulder; magnet mode shows the
 	# reflective sphere.
 	$Mesh.material_override = ball_material
-	$Mesh.visible = magnet_enabled
-	$BoulderModel.visible = not magnet_enabled
+	$Mesh.visible = void_break_time < 0.0 and magnet_enabled
+	$BoulderModel.visible = void_break_time < 0.0 and not magnet_enabled
+	_update_magnet_status()
+
+
+func _update_magnet_status() -> void:
 	# The shell registers its HUD label in this group; standalone F6 has none.
 	var status := get_tree().get_first_node_in_group(&"magnet_status") as Label
 	if status:
 		if magnet_enabled:
-			status.text = "MAGNET: ON  •  F to toggle"
+			status.text = "MAGNET: %ds  •  Hold left-click to attract" % ceili(magnet_time_left)
 			status.modulate = Color(0.4, 0.9, 1.0)
 		else:
-			status.text = "MAGNET: OFF  •  F to toggle"
+			status.text = "MAGNET: OFF"
 			status.modulate = Color.WHITE
 
 
-## Draws both ball visuals and one spark in front of the camera for a couple of
-## rendered frames, then restores the magnet visuals. The web renderer compiles
-## each shader on first draw, so the shell runs this behind the loading screen
-## to move those hitches out of play (first magnet toggle, first impact).
+## Draws both ball visuals behind the loading screen to warm up WebGL shaders,
+## then restores the magnet visuals.
 func warm_up_visuals() -> void:
 	$Mesh.visible = true
 	$BoulderModel.visible = true
-	var forward := -camera.global_basis.z
-	var sparks := IMPACT_SPARKS_SCENE.instantiate() as ImpactSparks
-	sparks.top_level = true
-	add_child(sparks)
-	sparks.burst(camera.global_position + forward * 2.0, -forward, 1.0, 1)
-	# Particles appear on the next process step and each frame draws after
-	# processing, so three frames draw everything at least once. Counting process
-	# frames (not frame_post_draw) also works without a renderer, as in tests.
+	# Process frames also work without a renderer, as in tests.
 	for _frame in 3:
 		# gdstyle:ignore=quality/await-in-loop
 		await get_tree().process_frame
-	if is_instance_valid(sparks):
-		sparks.queue_free()
 	_update_magnet_visuals()
 
 
@@ -275,6 +299,7 @@ func _ground_normal() -> Vector3:
 
 func _restart() -> void:
 	_clear_rolling_audio()
+	_clear_magnet_power()
 	motion_state.transition_to(BallStateMachine.State.RESETTING)
 	resetting = true
 	sleeping = false
@@ -406,7 +431,7 @@ func _dispatch_impact(
 		return
 	var strength := _impact_strength(impulse)
 	var sound := response.sound
-	# Metal uses the generic sparks as its visual cue. Stone waits for a fracture.
+	# Metal plays sound on any qualifying impact. Stone waits for a fracture.
 	if not response.leaves_stone_fracture and sound != null:
 		_play_impact_sound(sound, point, strength)
 	var hard_landing := normal.y > 0.65 and strength >= settings.impact_ground_mark_strength
@@ -460,7 +485,7 @@ func _impact_strength(impulse: float) -> float:
 	return lerpf(0.15, 1.0, strength)
 
 
-func _on_landed(point: Vector3, normal: Vector3, impulse: float) -> void:
+func _on_landed(_point: Vector3, _normal: Vector3, impulse: float) -> void:
 	var strength := _impact_strength(impulse)
 	var current_amplitude := shake_strength * shake_time_left / maxf(shake_duration, 0.001)
 	shake_strength = maxf(current_amplitude, strength)
@@ -469,11 +494,3 @@ func _on_landed(point: Vector3, normal: Vector3, impulse: float) -> void:
 		shake_strength / maxf(settings.camera_shake_decay, 0.001),
 	)
 	shake_time_left = shake_duration
-	_spawn_sparks(point, normal, strength)
-
-
-func _spawn_sparks(point: Vector3, normal: Vector3, strength: float) -> void:
-	var sparks := IMPACT_SPARKS_SCENE.instantiate() as ImpactSparks
-	sparks.top_level = true
-	add_child(sparks)
-	sparks.burst(point, normal, strength, settings.spark_count)

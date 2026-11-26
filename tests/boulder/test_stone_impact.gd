@@ -1,6 +1,7 @@
 extends SceneTree
 
 const BALL := preload("res://boulder/ball.tscn")
+const BallController := preload("res://boulder/ball.gd")
 const STONE := preload("res://boulder/stone_impact_response.tres")
 const METAL := preload("res://boulder/metal_impact_response.tres")
 
@@ -40,17 +41,32 @@ func _run() -> void:
 		push_error("A moderate stone impact should spawn both a fracture and a sound.")
 		quit(1)
 		return
+	ball.shake_time_left = 0.0
 	ball._dispatch_impact(Vector3.ZERO, Vector3.RIGHT, 26.0, METAL)
 	if ball.ground_marks.size() != 2 or _count_audio_players(ball) != audio_count + 2:
 		push_error("Metal should spawn a sound without a stone fracture.")
+		quit(1)
+		return
+	if not _check_wall_feedback(ball):
 		quit(1)
 		return
 	await create_timer(4.1).timeout
 	if effect.get_child_count() != 1 or not effect.has_node("Fracture"):
 		push_error("Chips should expire while the fracture remains.")
 		quit(1)
-		return
-	quit()
+	else:
+		quit()
+
+
+func _check_wall_feedback(ball: BallController) -> bool:
+	for child in ball.get_children():
+		if child is CPUParticles3D:
+			push_error("Boulder impacts should no longer spawn generic sparks.")
+			return false
+	if ball.shake_time_left <= 0.0:
+		push_error("A hard wall impact should still shake the camera.")
+		return false
+	return true
 
 
 func _add_floor(fixture: Node3D) -> void:
