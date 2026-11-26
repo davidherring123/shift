@@ -12,7 +12,7 @@ loading, tree pausing, mouse capture, and when each overlay is shown.
 | `ui/main_menu/main_menu.tscn` | Full-rect Control with scene-authored panel pages and catalog-driven level rows, pinned lower-left. |
 | `ui/main_menu/main_menu_backdrop.tscn` | Menu-only 3D platform, sky, lighting, and orbiting camera. |
 | `ui/pause_menu.tscn` | Hidden-by-default pause overlay with Resume/Restart/Main Menu. |
-| `ui/loading_screen.tscn` | Hidden-by-default opaque overlay with "Loading..." and a progress bar. |
+| `ui/loading_screen.tscn` | Hidden-by-default opaque overlay with "Loading...", a progress bar, and a phase status line. |
 
 ## Main menu API
 
@@ -119,15 +119,19 @@ panel style.
 ## Loading screen API
 
 `ui/loading_screen.tscn` authors an opaque background and a centered column with a
-`TitleLabel` and a `ProgressBar` styled by the theme's `ProgressBar` entries. The
-root starts hidden; to preview it, enable **Visible** and reset it before saving.
-`ui/loading_screen.gd` (`class_name LoadingScreen`) only manages visibility and the
-bar:
+`TitleLabel`, a `ProgressBar` styled by the theme's `ProgressBar` entries, and a
+dimmed `StatusLabel` for the current phase. The root starts hidden; to preview
+it, enable **Visible** and reset it before saving. `ui/loading_screen.gd`
+(`class_name LoadingScreen`) only manages visibility, the bar, and the status:
 
-- `open()` shows it with an empty bar; `close()` hides it.
-- `set_progress(ratio)` sets the 0–1 load ratio the bar fills toward.
-- `@export var min_display_time = 1.5` keeps the screen up at least that many
-  seconds so fast loads do not flash; the bar fills no faster than this.
+- `open()` shows it with an empty bar and no status; `close()` hides it.
+- `begin_phase(start, end, status)` gives the next phase the `start`–`end` slice
+  of the bar and shows `status`. `set_progress(ratio)` sets 0–1 progress within
+  that phase. The bar never moves backwards.
+- `present()` awaits one drawn frame, so the bar is on screen before the caller
+  blocks the main thread.
+- `@export var min_display_time = 0.4` keeps the screen up at least that many
+  seconds on Web so fast loads do not flash; native runs do not wait.
   `wait_for_min_display_time()` awaits the remainder.
 
 ## Gameplay shell wiring
@@ -146,12 +150,21 @@ still returns from the level list because no level is playing then. The menus
 never pause, load, or capture the mouse themselves.
 
 `LoadingScreen` is the last child of `Menus`, so it draws over everything. When a
-level is selected or restarted, the shell opens it, requests the definition's
-`scene_path` with `ResourceLoader.load_threaded_request`, and feeds
-`load_threaded_get_status` progress to the bar each frame. After loading it waits
-out the minimum display time before mounting the level, so physics does not run
-behind the screen. It closes the screen
-once the level and player are mounted, or returns to the main menu on failure.
+level is selected or restarted, the shell runs four phases, presenting a frame
+before each so the bar never freezes on a stale value:
+
+| Phase | Bar | Work |
+| --- | --- | --- |
+| Load | 0–60% | `ResourceLoader.load_threaded_request` on `scene_path`, polling progress each frame. |
+| Instantiate | 60–70% | `PackedScene.instantiate()`. |
+| Mount | 70–80% | Add the level to its host, place the player, show HUD/post-processing. |
+| Warm-up | 80–100% | The ball's `warm_up_visuals()` draws behind the screen; the level's first frame compiles its shaders. |
+
+The minimum display time is waited out after loading and before mounting, so
+physics does not run behind the screen. The shell closes the screen once warm-up
+ends, or returns to the main menu on failure. On Web and in debug builds it
+prints one `[load] <level>: load …ms, wait …ms, instantiate …ms, mount …ms,
+warmup …ms, total …ms` line per load, for profiling from the browser console.
 
 ## Composition
 

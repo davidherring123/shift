@@ -209,14 +209,18 @@ func _update_magnet_status() -> void:
 
 
 ## Draws both ball visuals behind the loading screen to warm up WebGL shaders,
-## then restores the magnet visuals.
-func warm_up_visuals() -> void:
+## then restores the magnet visuals. [param on_progress], if valid, is called with
+## the finished fraction (0–1] after each warm-up frame.
+func warm_up_visuals(on_progress := Callable()) -> void:
 	$Mesh.visible = true
 	$BoulderModel.visible = true
 	# Process frames also work without a renderer, as in tests.
-	for _frame in 3:
+	const FRAMES := 3
+	for frame in FRAMES:
 		# gdstyle:ignore=quality/await-in-loop
 		await get_tree().process_frame
+		if on_progress.is_valid():
+			on_progress.call(float(frame + 1) / FRAMES)
 	_update_magnet_visuals()
 
 
