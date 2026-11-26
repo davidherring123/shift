@@ -1,4 +1,4 @@
-[gd_resource type="AudioBusLayout" format=3]
+[gd_resource type="AudioBusLayout" format=3 uid="uid://trj4qjyen4bq"]
 
 [sub_resource type="AudioEffectReverb" id="AudioEffectReverb_cave"]
 resource_name = "Cave Reverb"
@@ -7,7 +7,6 @@ predelay_feedback = 0.18
 room_size = 0.84
 damping = 0.68
 hipass = 0.15
-dry = 1.0
 wet = 0.15
 
 [resource]
