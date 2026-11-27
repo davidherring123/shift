@@ -26,9 +26,20 @@ func _run() -> void:
 		ball.get_node("Mesh").visible == ball.magnet_enabled,
 		"warm-up should restore the magnet visuals",
 	)
+	await process_frame
+	_check(_effect_count(ball) == 0, "warm-up should free its effects")
 	# Callers without a callback still work.
 	await ball.warm_up_visuals()
 	quit(failures)
+
+
+## Counts stone impact and void break effects under the ball.
+func _effect_count(ball: Node) -> int:
+	var count := 0
+	for child in ball.get_children():
+		if child.get_script() in [ball.STONE_IMPACT_VFX, ball.VOID_BREAK]:
+			count += 1
+	return count
 
 
 func _check(condition: bool, message: String) -> void:

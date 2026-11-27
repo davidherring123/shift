@@ -1,0 +1,7 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://h3gbmiwo732x"]
+
+[ext_resource type="Texture2D" uid="uid://h6l01mdu8bsf" path="res://assets/props/boulder/textures/slate_boulder.png" id="1_vkjci"]
+
+[resource]
+albedo_texture = ExtResource("1_vkjci")
+roughness = 0.94
