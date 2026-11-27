@@ -46,6 +46,7 @@ var _hitch_log := HitchLog.new()
 @onready var _pause_menu: PauseMenu = $Menus/PauseMenu
 @onready var _loading_screen: LoadingScreen = $Menus/LoadingScreen
 @onready var _victim_count: Label = $Hud/VictimCount
+@onready var _run_stats: RunStats = $Hud/RunStats
 @onready var _victory_panel: Control = $Hud/Victory
 @onready var _victory_title: Label = $Hud/Victory/Content/Title
 @onready var _victory_hint: Label = $Hud/Victory/Content/Hint
@@ -188,7 +189,7 @@ func _load_level(definition: LevelDefinition) -> void:
 	if _current_player.has_signal(&"landed"):
 		_current_player.connect(&"landed", _on_player_landed)
 	_playing = true
-	_ball_debug.call("bind_ball", _current_player)
+	_bind_hud()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	for node in level.find_children("*", "", true, false):
 		_register_victim(node)
@@ -264,6 +265,11 @@ func _warm_up_level() -> int:
 	return -1
 
 
+func _bind_hud() -> void:
+	_ball_debug.call("bind_ball", _current_player)
+	_run_stats.start(_current_player as RigidBody3D)
+
+
 func _register_victim(node: Node) -> void:
 	var victim := node as Victim
 	if victim == null or _current_level == null or not _current_level.is_ancestor_of(victim):
@@ -306,6 +312,7 @@ func _refresh_objective() -> void:
 	var destination := next.title if next != null else "Main Menu"
 	_victory_hint.text = "Left-click to continue to %s  ·  R to replay" % destination
 	_victory_hint.modulate.a = 0.0
+	_run_stats.stop()
 	_victory_title.position.y = -_victory_panel.size.y * 0.65
 	_victory_panel.show()
 	_hitch_log.note("victory shown")
@@ -439,6 +446,7 @@ func _unload_level() -> void:
 	_victory = false
 	_victory_panel.hide()
 	_victim_count.hide()
+	_run_stats.stop()
 	_ball_debug.call("bind_ball", null)
 	if is_instance_valid(_current_level):
 		if _current_level.get_parent():
