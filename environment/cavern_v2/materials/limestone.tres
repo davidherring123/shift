@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://itai7axxyubf"]
+
+[ext_resource type="Texture2D" uid="uid://g54kbmetu84v" path="res://assets/materials/generated/drowned_gallery_limestone/drowned_gallery_limestone_albedo.png" id="1_o8moj"]
+[ext_resource type="Texture2D" uid="uid://cb6v60gb2a0ru" path="res://assets/materials/generated/drowned_gallery_limestone/drowned_gallery_limestone_normal.png" id="2_4unjx"]
+
+[resource]
+albedo_texture = ExtResource("1_o8moj")
+metallic_specular = 0.18
+roughness = 0.94
+normal_enabled = true
+normal_scale = 0.12
+normal_texture = ExtResource("2_4unjx")
+uv1_scale = Vector3(0.085, 0.085, 0.085)
+uv1_triplanar = true
+uv1_world_triplanar = true

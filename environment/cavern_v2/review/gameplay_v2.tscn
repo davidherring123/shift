@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://c0fbu0toh5swv"]
+
+[ext_resource type="PackedScene" uid="uid://c18cr535fj82c" path="res://environment/cavern_v2/cavern_v2.tscn" id="1_axy7a"]
+[ext_resource type="Script" uid="uid://d05wl1jxmo44w" path="res://levels/level_root.gd" id="1_qm4k7"]
+[ext_resource type="Texture2D" uid="uid://dv3wqjfisubd7" path="res://assets/ground-materials/Stone/Stone_05.png" id="2_qm4k7"]
+[ext_resource type="PackedScene" uid="uid://6m5g34362py0" path="res://environment/brazier/brazier.tscn" id="3_3y130"]
+[ext_resource type="Resource" uid="uid://dvc3g8071mi60" path="res://environment/cavern_v2/review/local_flame.tres" id="4_axy7a"]
+[ext_resource type="PackedScene" uid="uid://c5ufd3cn6mcq6" path="res://boulder/ball.tscn" id="5_6glhy"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wpdrj"]
+albedo_texture = ExtResource("2_qm4k7")
+uv1_scale = Vector3(64, 64, 64)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7w8bc"]
+size = Vector3(22, 1, 17.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q4p8d"]
+size = Vector3(22, 1, 17.2)
+
+[node name="GameplayV2" type="Node3D" unique_id=574348098]
+script = ExtResource("1_qm4k7")
+player_path = NodePath("Ball")
+spawn_point_path = NodePath("SpawnPoint")
+
+[node name="CavernV2" parent="." unique_id=1402367299 instance=ExtResource("1_axy7a")]
+
+[node name="Platform" type="StaticBody3D" parent="." unique_id=1179662756]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 58.443314, 0)
+
+[node name="Deck" type="MeshInstance3D" parent="Platform" unique_id=1209524970]
+layers = 3
+material_override = SubResource("StandardMaterial3D_wpdrj")
+mesh = SubResource("BoxMesh_7w8bc")
+
+[node name="Collision" type="CollisionShape3D" parent="Platform" unique_id=1598468070]
+shape = SubResource("BoxShape3D_q4p8d")
+
+[node name="Brazier" parent="." unique_id=40059626 instance=ExtResource("3_3y130")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 58.955, -2)
+settings = ExtResource("4_axy7a")
+
+[node name="DistantBrazier" parent="." unique_id=605807935 instance=ExtResource("3_3y130")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 58.955, -7)
+settings = ExtResource("4_axy7a")
+
+[node name="Ball" parent="." unique_id=348468945 instance=ExtResource("5_6glhy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 60.75, 2)
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=83535905]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 60.75, 2)
