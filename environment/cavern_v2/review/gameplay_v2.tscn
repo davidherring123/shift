@@ -25,7 +25,7 @@ spawn_point_path = NodePath("SpawnPoint")
 [node name="CavernV2" parent="." unique_id=1402367299 instance=ExtResource("1_axy7a")]
 
 [node name="Platform" type="StaticBody3D" parent="." unique_id=1179662756]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 58.443314, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 
 [node name="Deck" type="MeshInstance3D" parent="Platform" unique_id=1209524970]
 layers = 3
@@ -36,15 +36,15 @@ mesh = SubResource("BoxMesh_7w8bc")
 shape = SubResource("BoxShape3D_q4p8d")
 
 [node name="Brazier" parent="." unique_id=40059626 instance=ExtResource("3_3y130")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 58.955, -2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.01169, -2)
 settings = ExtResource("4_axy7a")
 
 [node name="DistantBrazier" parent="." unique_id=605807935 instance=ExtResource("3_3y130")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 58.955, -7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.01169, -7)
 settings = ExtResource("4_axy7a")
 
 [node name="Ball" parent="." unique_id=348468945 instance=ExtResource("5_6glhy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 60.75, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.80669, 2)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=83535905]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 60.75, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.80669, 2)

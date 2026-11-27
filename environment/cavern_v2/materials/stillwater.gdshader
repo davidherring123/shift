@@ -12,13 +12,16 @@ void fragment(){
  float fade=1.0-smoothstep(24.,82.,length(VERTEX));
  vec3 n=normalize(vec3(.012*b+.014*bend,1.,.048*a+.023*b+.009*c*fade));
  NORMAL=normalize(mat3(VIEW_MATRIX)*n);
- float bank=smoothstep(.12,.87,abs(normalize(world_point-CAMERA_POSITION_WORLD).x)+.12*a+.065*b);
  float streak=.5+.5*sin(p.x*.29+p.y*.09+b*.65);
  ALBEDO=deep.rgb*.48; ROUGHNESS=.44+.05*b; METALLIC=.025; SPECULAR=.13;
  vec3 ray=reflect(normalize(world_point-CAMERA_POSITION_WORLD),n);
- float hit=clamp((22.0*sign(ray.x)-p.x)/(sign(ray.x)*max(abs(ray.x),.015)+.0001),0.,140.);
+  // Project onto the approximate waterline ring to pick up the three near rakes.
+  vec2 heading=normalize(ray.xz+vec2(.0001));
+  float along=dot(p,heading);
+  float hit=(sqrt(max(along*along+62.*62.-dot(p,p),0.))-along)/max(length(ray.xz),.015);
  vec3 face=world_point+ray*hit;
- float lamp=exp(-abs(face.z+18.)*.047-abs(face.y-59.)*.086);
- float ledge=.48+.52*smoothstep(-.6,.7,sin(face.y*.65+face.z*.17));
- EMISSION=vec3(.12,.091,.052)*lamp*ledge*bank*(.35+.65*streak)+deep.rgb*.024;
+  float reach=min(length(face.xz-vec2(-53.,-26.)),min(length(face.xz-vec2(56.,-25.)),length(face.xz-vec2(-21.,-58.))));
+  float lamp=exp(-reach*.065-abs(face.y-1.)*.086);
+  float ledge=.48+.52*smoothstep(-.6,.7,sin(face.y*.65+dot(face.xz,vec2(.12,.17))));
+  EMISSION=vec3(.17,.135,.083)*lamp*ledge*(.35+.65*streak)+deep.rgb*(.19+.045*a);
 }

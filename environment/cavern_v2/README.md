@@ -1,33 +1,31 @@
-# Cavern V2 — flooded limestone gallery
+# Cavern V2 — circular flooded chamber
 
-Open [the lake-camera comparison](review/images/lake_comparison.jpg) first. It shows both environments at the **same world-space camera pose**, each with its own environment settings. The two water surfaces sit at different elevations. The [player-camera comparison](review/images/gameplay_comparison.jpg) shows how much of the gallery is visible from the existing test deck.
+Instance [cavern_v2.tscn](cavern_v2.tscn) **at identity** around a level built at world origin. `(0, 0, 0)` is the walking surface at the center of the review deck. The cavern supplies the rock, water, lights and atmosphere; the [gameplay review level](review/gameplay_v2.tscn) supplies the deck, ball and braziers. V2 is not in the level catalog.
 
-| View | Original | V2 |
-| --- | --- | --- |
-| Environment only, cinematic camera | [Review scene](review/cinematic_original.tscn) | [Review scene](review/cinematic_v2.tscn) |
-| Test deck, player and braziers | [Existing test level](../../levels/level_test_cavern/level_test_cavern.tscn) | [Review level](review/gameplay_v2.tscn) |
+![From the deck center: left, ahead and right across the lake](review/images/chamber_survey.jpg)
 
-Instance [cavern_v2.tscn](cavern_v2.tscn) to use the environment without a camera or deck. The prototype is not registered in the level catalog. Both cinematic cameras sit at `(0, 50.1, 27)`, pitched up 0.225 radians, with 57° vertical FOV. The gameplay captures use the ball scene's actual Camera3D at the authored spawn, with its initial −0.45-radian pitch and 9 m arm extended. They are editor captures before physics settles the ball, not screenshots of a running game.
+These three environment-only editor views share the same eye position `(0, 1.7, 0)`; only the heading changes. The [cinematic scene](review/cinematic_v2.tscn) gives a wider view across the basin from `(-7, -3.4, 18)`, 7.54 m above the lake, at 66° vertical FOV. See the [lake comparison](review/images/lake_comparison.jpg) for this view beside the original cavern's existing cinematic capture. The two cinematic shots have different framing.
 
-## Construction
+The [gameplay comparison](review/images/gameplay_comparison.jpg) uses the authored player camera at spawn (−0.45 rad pitch, 9 m arm). The 22 × 17.2 m deck, spawn offset and brazier spacing are retained. The downward player view intentionally shows much more deck than the environment-only views. These are isolated Compatibility editor captures, before physics settles the ball.
 
-- The lake is a single opaque 360 × 490 m surface at Y=48. The deck center is at Y=58.44. Wall toes and the rock connecting the distant bends extend below the surface. The prototype has no terrain floor, beach or freestanding floor dressing.
-- The [Fiend kit](https://anoma.ly/labs/fiend/s/f26e7dde-5282-46bd-8e8c-23d45acf705a) was authored as fractured slab, block, trapezoid, two-bed shelf, buttress and pendant. The installed pendant is the later five-sided `dripstone_tip` study. Local OBJ exports flatten each module to a reusable mesh and remove the kit display offsets. The six modules have 65–124 triangles each. The assembled rock instances total 11,528 source triangles, excluding roof and water. Background geology has no collision.
-- The [Material Maker graph](../../assets/materials/source/drowned_gallery_limestone.ptex) combines broad bedding, pressure bands, mineral clouds and a matte limestone matrix. The mineral ramp uses `#201B17`, `#44352A`, `#796047` and `#AD8D65`. [Exported maps](../../assets/materials/generated/drowned_gallery_limestone/) are 512². The [shared production material](materials/limestone.tres) projects albedo and low-strength normal in world space at about 11.8 m per repeat; it uses constant roughness so it need not sample the exported ORM map.
-- The [water shader](materials/stillwater.gdshader) uses `#292D27`, animated surface normals and a low-cost approximation of the illuminated walls seen at grazing angles. It does not sample the screen or render a reflection viewport. Four localized lights shape the environment; only the east light casts shadows. The scene uses ordinary depth fog, starting at 48 m.
+## Placement and clearance
 
-## Review history and verification
+| Feature | World coordinates or extent, in meters |
+| --- | --- |
+| Cavern root and review instance | Identity in both review scenes |
+| Deck | Center `(0, -0.5, 0)`; top and collision surface Y=0 |
+| Ball and spawn marker | `(0, 1.80669, 2)` |
+| Continuous lake | Y=−10.94331; 198 × 196, centered on XZ origin |
+| Roof underside | Y=53; pendants descend below it |
+| Transformed kit vertex bounds, including pendants | X −90.92…83.03; Y −24.63…81.88; Z −86.98…89.87 |
+| Whole environment mesh bounds, including water and roof | X and Z −99.2…99.2; Y −24.63…81.88 |
 
-The [graybox capture](review/images/graybox.png) established the waterline and upper silhouettes. The first material pass obscured the big faces; later passes softened the mineral contrast, shortened the longest pendants, added overlapping lower beds and connected the distant outcrops to their walls. The [limestone sample](review/images/limestone_preview.png) shows the final material on curved and flat faces. Material Maker validated and exported the graph; its standalone preview process was killed, so this sample was rendered from the exported maps in the worktree editor.
+The perimeter uses 24 overlapping cliff sections with variable radius, staggered lower faces and interrupted shelves. To verify the enclosure, horizontal rays were intersected with transformed rock triangles at 1° increments around the origin. All 360 hit the rim at both lake height (48.76–64.55 m) and deck height (50.23–68.77 m). At lake height the wall is 55.66 m ahead (−Z), 58.34 m left and 51.51 m right of deck center.
 
-The gameplay comparison retains the 22 × 17.2 m deck, player spawn and both brazier positions. V2 shortens the preview braziers' range from 32 to 16 m: at the original range the fire washed out the nearer cavern walls.
+## Rendering and verification
 
-Godot 4.7.2's isolated worktree MCP editor validated the cavern and review scenes and rendered the comparison captures in **Compatibility**. The review level also started headlessly, completed a 90-frame smoke check with empty stderr, and stopped with exit code 0. This was not a browser performance benchmark.
+- The six angular modules from the [V2 Fiend kit](https://anoma.ly/labs/fiend/s/f26e7dde-5282-46bd-8e8c-23d45acf705a) share the [world-projected limestone material](materials/limestone.tres) and its 512² maps. The layout uses 7,320 source rock triangles, down from the committed gallery's 11,528, excluding water and roof. Background rock has no collision.
+- Four localized lights shape the rim; only the east light casts shadows. The [opaque water shader](materials/stillwater.gdshader) approximates broken reflections by intersecting the reflected view direction with a ring. It uses neither screen reads nor a reflection viewport. Fog starts at 48 m. Browser frame time was not benchmarked.
+- Godot 4.7.2's worktree-scoped MCP validated the standalone cavern, cinematic and gameplay scenes. The gameplay review ran headlessly for 90 physics frames with empty stderr and stopped with exit code 0.
 
-**Remaining discrepancies:** Compared with the supplied photo, some close faces have cleaner bevels and broader, softer discoloration. The central passage reads darker, the fractures are less fine, and the water reflects broad light patches rather than individual rock silhouettes. The gameplay camera naturally devotes much more of its frame to the deck than the low reference camera.
-
-## Provenance
-
-The single supplied cavern image was the visual design reference. During the initial technical survey, the original cavern and world settings, original test level, and existing art-test scene declarations were read for structure, camera and scale. A portion of the old `cavern_temple_floor.ptex` was also read while checking the graph file format; that was outside the later, narrower reference instruction. No old graph was cloned, sampled or used as a generator, and no old rock meshes or texture pixels were used to create the new geology. GPT-6.2 Astra authored the new profiles and the new Material Maker graph from an empty scene and an empty graph, respectively.
-
-Existing game assets appear only where required for comparison: the original review scene, and the ball, braziers, test-deck surface and gameplay logic in the gameplay views. No original cavern scene, asset, project default or main-checkout editor was modified.
+The supplied photo informed the angular geology, dark water and warm light. The circular footprint supersedes its longitudinal composition. The [graybox](review/images/graybox.png) and [limestone study](review/images/limestone_preview.png) are historical V2 development images. The original [environment review](review/cinematic_original.tscn), [test level](../../levels/level_test_cavern/level_test_cavern.tscn) and project default are unchanged.

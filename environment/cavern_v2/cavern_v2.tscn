@@ -22,632 +22,408 @@ size = Vector3(160, 18, 320)
 environment = ExtResource("1_lf444")
 
 [node name="Flood" type="MeshInstance3D" parent="." unique_id=1415560471]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 48, -40)
+transform = Transform3D(0.55, 0, 0, 0, 1, 0, 0, 0, 0.4, 0, -10.94331, 0)
 material_override = ExtResource("2_ojv31")
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_u3eja")
 
-[node name="WestFault" type="Node3D" parent="." unique_id=1033552670]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 0, 0)
-
-[node name="Spine0" type="MeshInstance3D" parent="WestFault" unique_id=1034730406]
-transform = Transform3D(0.30792066, 0.10536603, -5.4923124, 0.10127103, 8.939023, 0.06970007, 5.967443, -0.1571374, 0.28222102, -29.940605, 43, 70)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp0" type="MeshInstance3D" parent="WestFault" unique_id=1554676039]
-transform = Transform3D(-0.079239376, -0.12930489, -2.5975235, 0.07091415, 3.7727559, -0.090738684, 2.927599, -0.094885886, -0.068107516, -19.940605, 44, 72.36727)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("5_boy2g")
-
-[node name="Bedding0" type="MeshInstance3D" parent="WestFault" unique_id=1749212003]
-transform = Transform3D(0.37802798, -0.11071051, -2.4609609, 0.03614924, 2.972834, -0.08724874, 2.1640801, -0.030319592, 0.43134537, -18.140604, 45.31175, 73.163895)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("6_ndc2l")
-
-[node name="Spine1" type="MeshInstance3D" parent="WestFault" unique_id=1126817561]
-transform = Transform3D(0.7753524, 0.43006438, -5.4519186, 0.3280734, 8.805512, 0.30473036, 6.2668176, -0.51418537, 0.6585773, -29.813585, 43, 55.93826)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp1" type="MeshInstance3D" parent="WestFault" unique_id=1272718220]
-transform = Transform3D(0.0710303, -0.13065173, -2.5977206, 0.019458296, 3.7268538, -0.090738684, 3.098692, -0.020407962, 0.060116485, -19.813585, 44, 53.901928)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("5_boy2g")
-
-[node name="Spine2" type="MeshInstance3D" parent="WestFault" unique_id=85735694]
-transform = Transform3D(-1.0377923, -0.4376008, -5.410555, 0.13664544, 7.580159, -0.34265438, 6.009657, -0.2479231, -0.9265438, -31.678263, 43, 41.060337)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp2" type="MeshInstance3D" parent="WestFault" unique_id=1109047495]
-transform = Transform3D(-0.016528439, -0.15673296, -2.5983558, -0.02618549, 4.4794188, -0.090738684, 2.5628953, 0.0447561, -0.01768422, -21.678263, 44, 40.227337)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("7_20xhq")
-
-[node name="Bedding2" type="MeshInstance3D" parent="WestFault" unique_id=80641633]
-transform = Transform3D(-0.104993366, -0.07183184, -2.4956675, -0.037871372, 2.0130432, -0.08724874, 2.239918, 0.030668464, -0.11845647, -19.878263, 46.217525, 44.28982)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("6_ndc2l")
-
-[node name="Spine3" type="MeshInstance3D" parent="WestFault" unique_id=941796880]
-transform = Transform3D(-1.8412621, 0.03146565, -5.3727317, -0.4795382, 6.9783845, 0.09234791, 8.397998, 0.405375, -1.172699, -30.969093, 43, 26.707075)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp3" type="MeshInstance3D" parent="WestFault" unique_id=1631739850]
-transform = Transform3D(-0.94438523, -0.12680574, -2.5083752, 0.006176705, 3.8120306, -0.090738684, 3.4925673, -0.041029777, -0.67810065, -20.969093, 44, 24.601276)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("7_20xhq")
-
-[node name="Bedding3" type="MeshInstance3D" parent="WestFault" unique_id=1384081928]
-transform = Transform3D(-0.2931683, -0.08531546, -2.4877439, 0.0012645544, 2.456272, -0.08724874, 3.1521463, -0.008920233, -0.23133995, -19.169094, 45.466564, 31.265757)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("6_ndc2l")
-
-[node name="Spine4" type="MeshInstance3D" parent="WestFault" unique_id=1761144479]
-transform = Transform3D(-0.30553508, -0.41124514, -5.4826736, -0.07421323, 7.570165, -0.29432404, 5.2708397, 0.08274897, -0.32195854, -29.043116, 43, 6.446274)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp4" type="MeshInstance3D" parent="WestFault" unique_id=1479797564]
-transform = Transform3D(0.18680055, -0.2271751, -2.588605, 0.15375517, 5.5642514, -0.090738684, 2.205344, -0.3686935, 0.22559036, -19.043116, 44, 4.4048095)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("7_20xhq")
-
-[node name="Spine5" type="MeshInstance3D" parent="WestFault" unique_id=1634619939]
-transform = Transform3D(1.1640148, -0.6357246, -5.3779817, 0.089095056, 8.969836, -0.37991694, 5.7867155, -0.010226056, 1.0876461, -33.315887, 43, -5.9777484)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp5" type="MeshInstance3D" parent="WestFault" unique_id=53644362]
-transform = Transform3D(0.1857115, -0.13051732, -2.5929472, 0.05474439, 3.6178677, -0.090738684, 2.8872905, -0.060201563, 0.16849968, -23.315887, 44, -3.623861)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("5_boy2g")
-
-[node name="Bedding5" type="MeshInstance3D" parent="WestFault" unique_id=1679227284]
-transform = Transform3D(0.6818755, -0.12978223, -2.370286, 0.1070908, 2.6611362, -0.08724874, 2.0576477, -0.0954915, 0.79002035, -21.515888, 44.955063, -2.852472)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("6_ndc2l")
-
-[node name="Spine6" type="MeshInstance3D" parent="WestFault" unique_id=1640441420]
-transform = Transform3D(-0.028578147, 0.44145012, -5.4916444, -0.21685323, 8.042796, 0.3023883, 4.5478044, 0.3862792, -0.020090384, -40.02619, 43, -19.867867)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp6" type="MeshInstance3D" parent="WestFault" unique_id=1200681564]
-transform = Transform3D(-0.2962879, -0.2218253, -2.574954, -0.08004686, 5.6267743, -0.090738684, 2.2106905, 0.17400964, -0.3483939, -30.02619, 44, -20.771633)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("5_boy2g")
-
-[node name="Bedding6" type="MeshInstance3D" parent="WestFault" unique_id=1695319906]
-transform = Transform3D(0.19948065, -0.06396358, -2.4809513, -0.04728599, 2.0415847, -0.08724874, 1.6613183, 0.06578983, 0.29541367, -28.22619, 44.80005, -17.457422)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("6_ndc2l")
-
-[node name="Spine7" type="MeshInstance3D" parent="WestFault" unique_id=593316475]
-transform = Transform3D(0.41904035, 0.58850485, -5.467785, 0.14583404, 8.959633, 0.37559894, 4.854352, -0.31996584, 0.4607098, -41.81512, 43, -30.580952)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp7" type="MeshInstance3D" parent="WestFault" unique_id=459021200]
-transform = Transform3D(0.4480289, -0.16302882, -2.5353572, 0.012985343, 4.597113, -0.090738684, 1.9985, 0.006678269, 0.5689725, -31.815123, 44, -27.67933)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("7_20xhq")
-
-[node name="Spine8" type="MeshInstance3D" parent="WestFault" unique_id=1852270166]
-transform = Transform3D(-0.63272345, 0.026255848, -5.474685, -0.17366923, 8.025592, 0.03197592, 6.5734963, 0.21456029, -0.52611405, -44.954662, 43, -42.050568)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp8" type="MeshInstance3D" parent="WestFault" unique_id=1950148654]
-transform = Transform3D(0.14880323, -0.1717954, -2.595384, 0.20845893, 4.52102, -0.090738684, 3.2281697, -0.28402573, 0.12549427, -34.954662, 44, -42.61633)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("5_boy2g")
-
-[node name="Bedding8" type="MeshInstance3D" parent="WestFault" unique_id=2029629864]
-transform = Transform3D(0.0641576, -0.10816365, -2.4976087, -0.0035675892, 3.1019244, -0.08724874, 2.427885, 0.007416295, 0.06587186, -33.154663, 44.87398, -38.55319)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("6_ndc2l")
-
-[node name="Spine9" type="MeshInstance3D" parent="WestFault" unique_id=1121054782]
-transform = Transform3D(0.14571129, -0.5224926, -5.487064, 0.38657284, 7.828868, -0.361652, 8.819954, -0.33450228, 0.10650077, -42.20652, 43, -57.594475)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp9" type="MeshInstance3D" parent="WestFault" unique_id=1551860178]
-transform = Transform3D(0.73974174, -0.1453808, -2.5596113, 0.1469208, 3.6115632, -0.090738684, 4.2620325, -0.099264726, 0.44738814, -32.20652, 44, -57.06645)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("8_t4t0a")
-
-[node name="Bedding9" type="MeshInstance3D" parent="WestFault" unique_id=17702665]
-transform = Transform3D(0.44978875, -0.10144009, -2.473478, 0.21118599, 2.3169317, -0.08724874, 3.2079294, -0.1383063, 0.352554, -30.40652, 44.477207, -52.919968)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("6_ndc2l")
-
-[node name="Spine10" type="MeshInstance3D" parent="WestFault" unique_id=1432732813]
-transform = Transform3D(-0.966487, -0.15143657, -5.3975053, -0.34251714, 6.615695, -0.055387918, 4.960762, 0.42727864, -1.0554004, -31.753532, 43, -78.37006)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp10" type="MeshInstance3D" parent="WestFault" unique_id=284590068]
-transform = Transform3D(-0.50076574, -0.16882914, -2.5451248, 0.013027288, 5.093468, -0.090738684, 2.432098, -0.06204435, -0.5235518, -21.753532, 44, -76.41966)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("5_boy2g")
-
-[node name="Spine11" type="MeshInstance3D" parent="WestFault" unique_id=772378600]
-transform = Transform3D(0.35195485, -0.2605402, -5.4878526, -0.2858283, 6.6490755, -0.22811237, 6.53986, 0.3046231, 0.28536934, -26.079863, 43, -90.289185)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp11" type="MeshInstance3D" parent="WestFault" unique_id=570751915]
-transform = Transform3D(-0.012669195, -0.14837022, -2.5983856, -0.08276714, 4.233669, -0.090738684, 3.2124174, 0.10849429, -0.012585424, -16.079863, 44, -92.11631)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("8_t4t0a")
-
-[node name="Bedding11" type="MeshInstance3D" parent="WestFault" unique_id=1221676277]
-transform = Transform3D(0.415264, -0.10333642, -2.460696, 0.062388044, 2.657534, -0.08724874, 2.373267, -0.051779445, 0.43285555, -14.279863, 44.37039, -86.818596)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("6_ndc2l")
-
-[node name="Spine12" type="MeshInstance3D" parent="WestFault" unique_id=56466408]
-transform = Transform3D(1.2898419, 0.29620102, -5.389358, 0.45177534, 7.020557, 0.30978423, 6.468505, -0.54939544, 1.0530204, -27.254007, 43, -105.71402)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp12" type="MeshInstance3D" parent="WestFault" unique_id=1357674605]
-transform = Transform3D(0.11352849, -0.12115374, -2.5964677, -0.17756693, 3.7379804, -0.090738684, 2.7698524, 0.24459644, 0.10060495, -17.254007, 44, -104.78827)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("7_20xhq")
-
-[node name="Bedding12" type="MeshInstance3D" parent="WestFault" unique_id=1561738634]
-transform = Transform3D(0.7526457, -0.09325476, -2.3754416, 0.020432245, 2.604168, -0.08724874, 2.3110716, 0.0073467162, 0.7743803, -15.454008, 46.098907, -102.21392)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("6_ndc2l")
-
-[node name="Spine13" type="MeshInstance3D" parent="WestFault" unique_id=180663912]
-transform = Transform3D(2.0108993, -0.124366544, -5.3503633, 0.18355572, 7.3753395, -0.06772746, 8.465416, -0.1303772, 1.2724092, -28.315239, 43, -121.270035)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp13" type="MeshInstance3D" parent="WestFault" unique_id=1524422773]
-transform = Transform3D(1.3070725, -0.10115808, -2.4740121, -0.095685765, 3.8343809, -0.090738684, 4.05984, 0.122939974, 0.79437387, -18.315239, 44, -121.778046)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("8_t4t0a")
-
-[node name="Spine14" type="MeshInstance3D" parent="WestFault" unique_id=1774091436]
-transform = Transform3D(-0.08346104, 0.5588243, -5.4903398, 0.038674653, 9.782234, 0.31305468, 5.203819, -0.06373866, -0.090383, -37.584316, 43, -141.74748)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp14" type="MeshInstance3D" parent="WestFault" unique_id=331712145]
-transform = Transform3D(-0.23106235, -0.15156725, -2.5878735, 0.043286454, 4.5583873, -0.090738684, 2.5404367, -0.09145589, -0.23383081, -27.584314, 44, -142.27647)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("5_boy2g")
-
-[node name="Bedding14" type="MeshInstance3D" parent="WestFault" unique_id=1148946359]
-transform = Transform3D(0.20528975, -0.06911098, -2.4845297, -0.10664365, 2.3972933, -0.08724874, 1.8994321, 0.14206555, 0.2636283, -25.784315, 45.58471, -138.99208)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("6_ndc2l")
-
-[node name="Spine15" type="MeshInstance3D" parent="WestFault" unique_id=316929932]
-transform = Transform3D(0.5177294, -0.47474793, -5.4819, -0.17586285, 8.526911, -0.3126422, 8.756569, 0.19931985, 0.31783667, -35.865513, 43, -153.99367)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp15" type="MeshInstance3D" parent="WestFault" unique_id=184037180]
-transform = Transform3D(0.9634665, -0.15936871, -2.5327873, -0.09395634, 5.4666843, -0.090738684, 4.1904354, 0.15921402, 0.5803049, -25.865515, 44, -151.44559)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("8_t4t0a")
-
-[node name="Bedding15" type="MeshInstance3D" parent="WestFault" unique_id=338232697]
-transform = Transform3D(0.5757909, -0.10819195, -2.4580717, 0.054745305, 2.8928208, -0.08724874, 3.1733174, -0.030275075, 0.44751644, -24.065514, 44.96513, -149.3488)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("6_ndc2l")
-
-[node name="EastFault" type="Node3D" parent="." unique_id=762227360]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 0)
-
-[node name="Spine0" type="MeshInstance3D" parent="EastFault" unique_id=2004279076]
-transform = Transform3D(-0.7945876, -0.32630563, 5.4202867, -0.08784259, 9.944262, 0.1658088, -4.7067018, -0.13050568, -0.91814977, 36.216602, 43, 70)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp0" type="MeshInstance3D" parent="EastFault" unique_id=440373449]
-transform = Transform3D(-0.33021706, -0.1638365, 2.5714705, -0.15138495, 3.7336345, 0.090738684, -2.3118846, -0.22108129, -0.3732366, 26.216604, 44, 67.56237)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("5_boy2g")
-
-[node name="Bedding0" type="MeshInstance3D" parent="EastFault" unique_id=78009573]
-transform = Transform3D(-0.503278, 0.048277386, 2.3941708, -0.04829939, 1.8871471, -0.08724874, -1.6807922, -0.068684876, -0.71437716, 24.416603, 45.42528, 72.52747)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("6_ndc2l")
-
-[node name="Spine1" type="MeshInstance3D" parent="EastFault" unique_id=1724620006]
-transform = Transform3D(1.1779681, -0.41033715, 5.40733, -0.060726263, 9.5445175, 0.24909899, -6.5239673, -0.1629326, 0.97402936, 36.973484, 43, 58.7668)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp1" type="MeshInstance3D" parent="EastFault" unique_id=316912051]
-transform = Transform3D(0.80136293, -0.13182859, 2.488387, 0.019185891, 3.7210748, 0.090738684, -2.6677787, -0.012838554, 0.7481288, 26.973484, 44, 58.9744)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("7_20xhq")
-
-[node name="Spine2" type="MeshInstance3D" parent="EastFault" unique_id=1711681044]
-transform = Transform3D(0.16406184, -0.31990305, 5.4933376, -0.01654114, 8.7252245, 0.20222121, -4.9924774, -0.039421115, 0.17985101, 37.528656, 43, 43.16741)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp2" type="MeshInstance3D" parent="EastFault" unique_id=248249027]
-transform = Transform3D(0.054737, -0.18704933, 2.5974817, 0.043856096, 5.2735505, 0.090738684, -2.097651, 0.10537444, 0.06967688, 27.528656, 44, 40.817112)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("7_20xhq")
-
-[node name="Bedding2" type="MeshInstance3D" parent="EastFault" unique_id=401870827]
-transform = Transform3D(-0.16483423, 0.09248343, 2.4884894, -0.023092672, 2.7478635, -0.08724874, -1.8289125, -0.04303101, -0.22317824, 25.728655, 45.796257, 45.81193)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("6_ndc2l")
-
-[node name="Spine3" type="MeshInstance3D" parent="EastFault" unique_id=1188571684]
-transform = Transform3D(-1.1840711, -0.1305206, 5.3515906, -0.19697468, 6.717785, 0.059942644, -5.008143, -0.23335753, -1.2676299, 41.872852, 43, 31.414)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp3" type="MeshInstance3D" parent="EastFault" unique_id=2103000996]
-transform = Transform3D(-0.6489463, -0.076841496, 2.4798152, 0.10134796, 3.98025, 0.090738684, -2.061766, 0.21983881, -0.77606803, 31.872852, 44, 33.66631)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("7_20xhq")
-
-[node name="Bedding3" type="MeshInstance3D" parent="EastFault" unique_id=677873575]
-transform = Transform3D(-0.655657, 0.12873814, 2.3428998, 0.05383719, 3.0192292, -0.08724874, -1.7754118, 0.044011626, -0.8678753, 30.072851, 46.170753, 34.14046)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("6_ndc2l")
-
-[node name="Spine4" type="MeshInstance3D" parent="EastFault" unique_id=514118851]
-transform = Transform3D(1.5699931, -0.3198497, 5.4049993, 0.024194002, 8.005623, 0.22042738, -8.545167, -0.036099214, 0.993678, 43.858055, 43, 19.296396)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp4" type="MeshInstance3D" parent="EastFault" unique_id=1795481082]
-transform = Transform3D(0.42845285, -0.11389742, 2.5804715, -0.0048798053, 3.2992148, 0.090738684, -3.625283, -0.017901829, 0.30484998, 33.858055, 44, 20.865984)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("7_20xhq")
-
-[node name="Spine5" type="MeshInstance3D" parent="EastFault" unique_id=741003136]
-transform = Transform3D(1.4784331, 0.15375064, 5.3573737, 0.054806653, 9.6212225, -0.100857124, -6.3814454, 0.11825174, 1.2403132, 37.178345, 43, -1.1464996)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp5" type="MeshInstance3D" parent="EastFault" unique_id=1400161044]
-transform = Transform3D(0.35412073, -0.11639995, 2.57741, -0.15623178, 4.245846, 0.090738684, -2.7250428, -0.25854847, 0.32973352, 27.178345, 44, -2.3234432)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("7_20xhq")
-
-[node name="Bedding5" type="MeshInstance3D" parent="EastFault" unique_id=955560749]
-transform = Transform3D(0.25535107, 0.06870947, 2.4846294, 0.06420842, 2.1525722, -0.08724874, -2.393908, 0.06506444, 0.2626879, 25.378344, 45.277966, 2.321516)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("6_ndc2l")
-
-[node name="Spine6" type="MeshInstance3D" parent="EastFault" unique_id=1359334244]
-transform = Transform3D(-2.1168988, -0.07957138, 5.335576, 0.4654896, 6.8832064, 0.13857205, -8.459378, 0.3986706, -1.3275644, 28.053375, 43, -16.559902)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp6" type="MeshInstance3D" parent="EastFault" unique_id=1616908662]
-transform = Transform3D(-1.7020084, -0.07080559, 2.385439, 0.21257958, 5.7471733, 0.090738684, -3.9220436, 0.34223062, -1.0302659, 18.053375, 44, -19.235374)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("8_t4t0a")
-
-[node name="Bedding6" type="MeshInstance3D" parent="EastFault" unique_id=1437459484]
-transform = Transform3D(-1.1484354, 0.063886404, 2.3329625, 0.019707236, 1.8354406, -0.08724874, -2.9980347, -0.012407443, -0.89424455, 16.253376, 44.697166, -11.936739)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("6_ndc2l")
-
-[node name="Spine7" type="MeshInstance3D" parent="EastFault" unique_id=1716300430]
-transform = Transform3D(0.2447617, 0.21150848, 5.4932528, 0.06325741, 7.2529163, -0.16271013, -6.109052, 0.08357596, 0.21840464, 21.403673, 43, -37.107292)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp7" type="MeshInstance3D" parent="EastFault" unique_id=899519436]
-transform = Transform3D(0.51726097, -0.13686652, 2.5588963, 0.09386943, 3.4353645, 0.090738684, -2.9507315, 0.08529409, 0.4514592, 11.403673, 44, -36.30803)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("5_boy2g")
-
-[node name="Spine8" type="MeshInstance3D" parent="EastFault" unique_id=1239604992]
-transform = Transform3D(-1.0205555, 0.49341643, 5.339771, 0.30843467, 6.761416, -0.3207734, -4.3406353, 0.3644388, -1.278262, 25.559315, 43, -51.493835)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp8" type="MeshInstance3D" parent="EastFault" unique_id=12018038]
-transform = Transform3D(-0.65241253, -0.2609064, 2.433732, -0.12472549, 4.654458, 0.090738684, -1.756617, -0.2335802, -0.9103377, 15.559316, 44, -51.69754)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("7_20xhq")
-
-[node name="Bedding8" type="MeshInstance3D" parent="EastFault" unique_id=513669573]
-transform = Transform3D(-0.5696586, 0.13097714, 2.3408275, 0.10861766, 2.3428912, -0.08724874, -1.5375224, 0.11698504, -0.87345004, 13.7593155, 44.64971, -49.127552)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("6_ndc2l")
-
-[node name="Spine9" type="MeshInstance3D" parent="EastFault" unique_id=1956308539]
-transform = Transform3D(1.5540498, -0.6523896, 5.398713, 0.50289315, 9.822523, 0.31148398, -8.517295, 0.46092492, 1.0034304, 32.33101, 43, -62.010662)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp9" type="MeshInstance3D" parent="EastFault" unique_id=1000069577]
-transform = Transform3D(0.43757403, -0.1655433, 2.5851035, -0.24481346, 5.727493, 0.090738684, -4.2215548, -0.3493037, 0.26268998, 22.331009, 44, -60.198116)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("8_t4t0a")
-
-[node name="Bedding9" type="MeshInstance3D" parent="EastFault" unique_id=72239346]
-transform = Transform3D(0.20202208, 0.0899199, 2.493739, 0.17351346, 2.854997, -0.08724874, -3.1772788, 0.16163081, 0.1537956, 20.53101, 44.32368, -57.41934)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("6_ndc2l")
-
-[node name="Spine10" type="MeshInstance3D" parent="EastFault" unique_id=1319579539]
-transform = Transform3D(0.96046054, -0.24685793, 5.439266, 0.01598886, 8.703327, 0.15565561, -6.5325766, -0.014992716, 0.8000962, 41.37115, 43, -82.41655)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp10" type="MeshInstance3D" parent="EastFault" unique_id=13670658]
-transform = Transform3D(-0.03201449, -0.18247384, 2.5982215, -0.055684276, 5.189188, 0.090738684, -2.7735524, -0.10207644, -0.031812433, 31.371151, 44, -85.186005)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("7_20xhq")
-
-[node name="Spine11" type="MeshInstance3D" parent="EastFault" unique_id=95677716]
-transform = Transform3D(0.82007366, 0.35453638, 5.4157553, 0.19633718, 6.9944377, -0.31895214, -4.841773, 0.34367865, 0.9043579, 40.786037, 43, -97.95261)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp11" type="MeshInstance3D" parent="EastFault" unique_id=1057487460]
-transform = Transform3D(0.2900985, -0.18217383, 2.5795267, -0.003896025, 5.284686, 0.090738684, -2.3916116, -0.030706333, 0.31274444, 30.786036, 44, -99.36212)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("5_boy2g")
-
-[node name="Bedding11" type="MeshInstance3D" parent="EastFault" unique_id=397214933]
-transform = Transform3D(0.080123276, 0.094996385, 2.4961367, 0.056552447, 2.8330626, -0.08724874, -1.8041949, 0.093021, 0.1081172, 28.986036, 45.30773, -95.35073)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("6_ndc2l")
-
-[node name="Spine12" type="MeshInstance3D" parent="EastFault" unique_id=1372180526]
-transform = Transform3D(-0.24898991, -0.44469762, 5.489664, -0.09065236, 8.205207, 0.29608852, -8.657263, -0.07312891, -0.16098763, 38.32334, 43, -109.5165)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp12" type="MeshInstance3D" parent="EastFault" unique_id=2078649520]
-transform = Transform3D(0.2631335, -0.15692146, 2.5932655, 0.11377968, 4.2944283, 0.090738684, -4.2360535, 0.10560003, 0.16352467, 28.323341, 44, -108.04624)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("8_t4t0a")
-
-[node name="Bedding12" type="MeshInstance3D" parent="EastFault" unique_id=316954569]
-transform = Transform3D(-0.48677063, 0.044984262, 2.4698627, -0.21081951, 1.8364359, -0.08724874, -3.1398127, -0.13027957, -0.37704888, 26.523342, 44.770195, -104.9311)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("6_ndc2l")
-
-[node name="Spine13" type="MeshInstance3D" parent="EastFault" unique_id=1524934253]
-transform = Transform3D(0.8887581, -0.20182504, 5.414907, -0.30510452, 7.110079, 0.21511897, -5.0530324, -0.46480817, 0.9394177, 37.421192, 43, -129.89607)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp13" type="MeshInstance3D" parent="EastFault" unique_id=1099537262]
-transform = Transform3D(0.16857399, -0.17512873, 2.5923378, 0.1008258, 4.660126, 0.090738684, -2.511773, 0.17530993, 0.17762335, 27.42119, 44, -130.53767)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("5_boy2g")
-
-[node name="Spine14" type="MeshInstance3D" parent="EastFault" unique_id=715115791]
-transform = Transform3D(-0.46418294, 0.29005176, 5.468349, 0.24795121, 7.037696, -0.19814324, -4.6629834, 0.34535146, -0.5548903, 37.758213, 43, -141.9894)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp14" type="MeshInstance3D" parent="EastFault" unique_id=1767816604]
-transform = Transform3D(0.11646484, -0.19968824, 2.5937855, 0.03372102, 5.5653667, 0.090738684, -1.967943, 0.083545715, 0.15505765, 27.758211, 44, -144.97697)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("7_20xhq")
-
-[node name="Bedding14" type="MeshInstance3D" parent="EastFault" unique_id=1838604474]
-transform = Transform3D(-0.38391125, 0.053640757, 2.436445, -0.061997898, 2.0567117, -0.08724874, -1.6808141, -0.08811509, -0.553285, 25.958212, 45.85501, -139.50508)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("6_ndc2l")
-
-[node name="Spine15" type="MeshInstance3D" parent="EastFault" unique_id=1421407381]
-transform = Transform3D(0.006778955, 0.32366306, 5.4958506, 0.4149839, 8.313581, -0.21344963, -6.4392204, 0.5361203, -0.007970224, 37.65508, 43, -153.03078)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp15" type="MeshInstance3D" parent="EastFault" unique_id=89493213]
-transform = Transform3D(0.4816855, -0.19951734, 2.568155, -0.010523539, 5.866918, 0.090738684, -3.1261208, -0.050492406, 0.3954064, 27.65508, 44, -155.28256)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("8_t4t0a")
-
-[node name="Bedding15" type="MeshInstance3D" parent="EastFault" unique_id=34360172]
-transform = Transform3D(-0.287132, 0.07783335, 2.4794097, 0.14066112, 1.853725, -0.08724874, -2.3506274, 0.10141913, -0.30808383, 25.855082, 45.97317, -149.6147)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("6_ndc2l")
-
-[node name="Spine16" type="MeshInstance3D" parent="EastFault" unique_id=1286898644]
-transform = Transform3D(-0.43027285, 0.040736012, 5.488913, 0.2960012, 8.827263, -0.010195143, -6.777749, 0.38292253, -0.34889874, 32.066277, 43, -168.21332)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Scarp16" type="MeshInstance3D" parent="EastFault" unique_id=277614773]
-transform = Transform3D(-0.2212585, -0.15211101, 2.5927904, 0.061389547, 4.522826, 0.090738684, -3.3243542, 0.09364528, -0.1708923, 22.066275, 44, -166.64137)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("5_boy2g")
-
 [node name="Vault" type="Node3D" parent="." unique_id=664173063]
 
 [node name="Drop0" type="MeshInstance3D" parent="Vault" unique_id=142999756]
-transform = Transform3D(3.2480202, 0.17449749, 0, -0.113406084, 4.9961934, -0.08726203, -0.0019795105, 0.08720887, 4.9992385, -9, 110, -34)
+transform = Transform3D(3.2480202, 0.17449749, 0, -0.113406084, 4.9961934, -0.08726203, -0.0019795105, 0.08720887, 4.9992385, -31, 59, -26)
 material_override = ExtResource("3_1eao3")
 mesh = ExtResource("9_ojv31")
 
 [node name="Drop1" type="MeshInstance3D" parent="Vault" unique_id=1278716457]
-transform = Transform3D(3.7997313, 0.21361549, 3.6558862, -0.15650038, 5.495813, -0.1204216, -2.3775568, -0.020363472, 5.850641, 7, 125, -51)
+transform = Transform3D(3.7997313, 0.21361549, 3.6558862, -0.15650038, 5.495813, -0.1204216, -2.3775568, -0.020363472, 5.850641, 21, 62, -49)
 material_override = ExtResource("3_1eao3")
 mesh = ExtResource("9_ojv31")
 
 [node name="Drop2" type="MeshInstance3D" parent="Vault" unique_id=2048426918]
-transform = Transform3D(1.7349122, 0.14248726, 5.4818087, -0.13835542, 4.596498, -0.10645965, -3.562606, -0.10911885, 2.6736567, 3, 116, -95)
+transform = Transform3D(1.7349122, 0.14248726, 5.4818087, -0.13835542, 4.596498, -0.10645965, -3.562606, -0.10911885, 2.6736567, -17, 60, -57)
 material_override = ExtResource("3_1eao3")
 mesh = ExtResource("9_ojv31")
 
 [node name="Drop3" type="MeshInstance3D" parent="Vault" unique_id=763467799]
-transform = Transform3D(-0.25952435, 0.05205329, 3.7786076, -0.08618862, 3.797107, -0.06631914, -2.4548156, -0.13881962, -0.39714783, -19, 108, 16)
+transform = Transform3D(-0.25952435, 0.05205329, 3.7786076, -0.08618862, 3.797107, -0.06631914, -2.4548156, -0.13881962, -0.39714783, 44, 58, 19)
 material_override = ExtResource("3_1eao3")
 mesh = ExtResource("9_ojv31")
 
 [node name="Roof" type="MeshInstance3D" parent="Vault" unique_id=1319792007]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 118, -45)
+transform = Transform3D(1.24, 0, 0, 0, 1, 0, 0, 0, 0.62, 0, 62, 0)
 material_override = ExtResource("3_1eao3")
 mesh = SubResource("BoxMesh_1eao3")
 
 [node name="WestRake" type="OmniLight3D" parent="." unique_id=936979776]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 59, -4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 1, -20)
 light_color = Color(1, 0.89, 0.73, 1)
 light_energy = 3.4
 light_specular = 0.16
-omni_range = 38.0
+omni_range = 54.0
 omni_attenuation = 0.7
 
 [node name="EastRake" type="OmniLight3D" parent="." unique_id=537818192]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 61, -9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 7, -19)
 light_color = Color(1, 0.94, 0.81, 1)
 light_energy = 4.2
 light_specular = 0.14
 shadow_enabled = true
-omni_range = 42.0
+omni_range = 56.0
 omni_attenuation = 0.66
 
-[node name="Narrows" type="OmniLight3D" parent="." unique_id=559078567]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 56, -70)
+[node name="NorthRake" type="OmniLight3D" parent="." unique_id=559078567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 3, -52)
 light_color = Color(0.82, 0.86, 0.73, 1)
 light_energy = 2.1
 light_specular = 0.14
-omni_range = 50.0
+omni_range = 54.0
 omni_attenuation = 0.78
 
 [node name="Return" type="OmniLight3D" parent="." unique_id=1593967115]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 60, 41)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 1, 52)
 light_color = Color(0.9, 0.84, 0.72, 1)
 light_energy = 1.5
 light_specular = 0.18
-omni_range = 42.0
+omni_range = 58.0
 omni_attenuation = 1.15
 
-[node name="SlipFaces" type="Node3D" parent="." unique_id=788083959]
+[node name="CliffRing" type="Node3D" parent="." unique_id=234115239]
 
-[node name="Heel" type="MeshInstance3D" parent="SlipFaces" unique_id=801759149]
-transform = Transform3D(2.8018897, -0.1066371, 2.0142026, 0.2720088, 2.792754, -0.050611977, -2.6991532, 0.17074554, 2.0857677, -21, 44, -22)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("7_20xhq")
-
-[node name="Shoulder" type="MeshInstance3D" parent="SlipFaces" unique_id=973448607]
-transform = Transform3D(2.9830463, 0.32966238, 2.2163813, -0.3311918, 4.781735, 0, -2.3306112, -0.2575605, 2.8368387, -23, 54, -25)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("8_t4t0a")
-
-[node name="Crown" type="MeshInstance3D" parent="SlipFaces" unique_id=1083306732]
-transform = Transform3D(3.007086, 0.3176025, 1.5240604, -0.25097033, 4.087521, -0.09771859, -1.9632746, -0.036056288, 2.346847, -24, 68, -29)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("5_boy2g")
-
-[node name="WestLip" type="MeshInstance3D" parent="SlipFaces" unique_id=1418397898]
-transform = Transform3D(1.3425413, 0.15813221, 1.882902, -0.122914575, 2.6946573, -0.08026884, -1.9248309, -0.06177874, 1.3184222, -21, 46, -18)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("6_ndc2l")
-
-[node name="Footwall" type="MeshInstance3D" parent="SlipFaces" unique_id=655936631]
-transform = Transform3D(2.179404, -0.10707912, -1.7552489, 0.16747507, 2.9958885, 0, 2.3371246, -0.114828296, 1.6367961, 22, 45, -17)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("8_t4t0a")
-
-[node name="FaultStep" type="MeshInstance3D" parent="SlipFaces" unique_id=2061324717]
-transform = Transform3D(1.908205, -0.4091691, -2.0197706, 0.40161768, 3.568269, -0.1308399, 2.6622276, -0.24502091, 1.4674492, 25, 52, -21)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("7_20xhq")
-
-[node name="BeddingPlane" type="MeshInstance3D" parent="SlipFaces" unique_id=344345254]
-transform = Transform3D(1.369312, -0.26219168, -2.0450735, 0.12543416, 3.5901392, -0.1308399, 1.9670411, -0.04641687, 1.431976, 22.5, 48, -32)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("6_ndc2l")
-
-[node name="BlindBend" type="MeshInstance3D" parent="SlipFaces" unique_id=1391309129]
-transform = Transform3D(4.3640833, -0.6115782, 3.4099917, 0.6271708, 7.9561753, 0, -4.0695744, 0.57030594, 3.6567686, -8, 43, -162)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("5_boy2g")
-
-[node name="ReturnBend" type="MeshInstance3D" parent="SlipFaces" unique_id=610576899]
-transform = Transform3D(8.885381, -0.41580802, 2.9384785, 0.7672043, 8.976709, -0.08726203, -6.4390535, 0.4957805, 4.044469, 12, 44, 86)
+[node name="Joint00" type="MeshInstance3D" parent="CliffRing" unique_id=871811918]
+transform = Transform3D(7.5766253, 0.6846273, -0.30935797, -0.57432634, 8.888025, 0.11079372, 0.50703305, -0.16278458, 4.748254, -1.5483, -17, 78.5321)
 material_override = ExtResource("3_1eao3")
 mesh = ExtResource("4_oh04h")
 
-[node name="LowerWest" type="MeshInstance3D" parent="SlipFaces" unique_id=1215239771]
-transform = Transform3D(1.9244562, 0.21755132, 1.0938805, -0.18299918, 2.4901075, -0.048866734, -0.8203533, -0.045126416, 2.5770211, -17.8, 45, -21.5)
+[node name="Joint01" type="MeshInstance3D" parent="CliffRing" unique_id=277885905]
+transform = Transform3D(7.068225, 0.25151467, 1.7471203, -0.117019065, 9.275367, -0.17477734, -2.6920996, 0.25718498, 4.594738, 20.23643, -17, 75.94206)
 material_override = ExtResource("3_1eao3")
-mesh = ExtResource("6_ndc2l")
+mesh = ExtResource("4_oh04h")
 
-[node name="JointWest" type="MeshInstance3D" parent="SlipFaces" unique_id=434784973]
-transform = Transform3D(1.8023092, 0.3071186, 1.9765905, -0.34772083, 2.4246788, -0.10120854, -1.6972837, -0.17061886, 2.119634, -18.6, 51.4, -23.3)
+[node name="Joint02" type="MeshInstance3D" parent="CliffRing" unique_id=372501135]
+transform = Transform3D(7.7218065, 0.52884537, 2.6566575, -0.5010362, 8.928414, -0.11426283, -4.565197, -0.085388966, 4.5061455, 36.01963, -17, 66.33645)
 material_override = ExtResource("3_1eao3")
-mesh = ExtResource("8_t4t0a")
+mesh = ExtResource("4_oh04h")
 
-[node name="LowerEast" type="MeshInstance3D" parent="SlipFaces" unique_id=1701076715]
-transform = Transform3D(2.6689095, 0.06661019, -0.85843045, -0.15156628, 2.3934264, -0.11513911, 1.1242557, 0.16454105, 2.0223353, 19.8, 45, -15.2)
+[node name="Joint03" type="MeshInstance3D" parent="CliffRing" unique_id=1975320773]
+transform = Transform3D(6.4151716, -0.04045326, 3.232459, -0.061237894, 9.498612, 0.07004358, -5.7118554, -0.14727081, 3.62973, 52.4594, -17, 50.6542)
 material_override = ExtResource("3_1eao3")
-mesh = ExtResource("8_t4t0a")
+mesh = ExtResource("4_oh04h")
 
-[node name="JointEast" type="MeshInstance3D" parent="SlipFaces" unique_id=1072707876]
-transform = Transform3D(1.5642893, -0.32144153, -1.4741098, 0.25557488, 2.5275238, -0.117755905, 1.3775634, -0.103911094, 1.6957694, 21.8, 53.2, -20.6)
+[node name="Joint04" type="MeshInstance3D" parent="CliffRing" unique_id=1440590644]
+transform = Transform3D(3.5942452, -0.007373749, 4.42503, 0.39857823, 8.634912, -0.11133734, -7.381853, 0.46264598, 2.1485481, 62.79845, -17, 37.18247)
 material_override = ExtResource("3_1eao3")
-mesh = ExtResource("6_ndc2l")
+mesh = ExtResource("4_oh04h")
 
-[node name="NarrowsWalls" type="Node3D" parent="." unique_id=1288488256]
+[node name="Joint05" type="MeshInstance3D" parent="CliffRing" unique_id=367048770]
+transform = Transform3D(2.8300343, 0.16409706, 4.441407, 0.16633858, 8.540246, -0.14110091, -7.046954, 0.26748762, 1.7803243, 70.1154, -17, 18.20534)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("4_oh04h")
 
-[node name="Fold0" type="MeshInstance3D" parent="NarrowsWalls" unique_id=1919201877]
-transform = Transform3D(1.01335, 0.27368915, 2.7096694, -0.10983856, 4.890304, -0.108188435, -1.8360437, -0.14150044, 1.5019941, -16, 43, -68)
+[node name="Joint06" type="MeshInstance3D" parent="CliffRing" unique_id=1153062125]
+transform = Transform3D(1.0934833, -0.113959685, 5.8849583, 0.37654555, 8.55407, 0.04616419, -8.511934, 0.3637698, 0.7580517, 70.82156, -17, 1.66888)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("4_oh04h")
+
+[node name="Joint07" type="MeshInstance3D" parent="CliffRing" unique_id=2096906148]
+transform = Transform3D(-1.8573772, 0.4299137, 4.686528, 0.3321415, 7.8666472, -0.22670135, -8.29661, 0.21868308, -1.0582573, 68.29063, -17, -19.33658)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("4_oh04h")
+
+[node name="Joint08" type="MeshInstance3D" parent="CliffRing" unique_id=1765422654]
+transform = Transform3D(-4.083358, 0.13587154, 4.1575365, 0.45229563, 7.826916, 0.044862248, -7.4337044, 0.4015855, -2.2810185, 64.89355, -17, -37.75607)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("4_oh04h")
+
+[node name="Joint09" type="MeshInstance3D" parent="CliffRing" unique_id=136925997]
+transform = Transform3D(-5.236723, 0.46544382, 4.3626556, 0.6691417, 8.308899, -0.06343146, -6.894445, 0.45289078, -3.3198414, 57.64302, -17, -54.55476)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("4_oh04h")
+
+[node name="Joint10" type="MeshInstance3D" parent="CliffRing" unique_id=1929377477]
+transform = Transform3D(-6.9618926, 0.6435559, 2.1733553, 0.6273904, 8.365557, -0.07183396, -3.8225446, 0.20094012, -3.970061, 37.64763, -17, -69.54202)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("4_oh04h")
+
+[node name="Joint11" type="MeshInstance3D" parent="CliffRing" unique_id=933154414]
+transform = Transform3D(-7.9266376, 0.54030555, 2.246877, 0.40417752, 9.409602, -0.21710101, -3.218349, -0.14903831, -5.5612135, 21.29522, -17, -71.64198)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("4_oh04h")
+
+[node name="Joint12" type="MeshInstance3D" parent="CliffRing" unique_id=675483113]
+transform = Transform3D(-7.9233017, 0.30756518, -0.67065567, 0.30011922, 8.671994, -0.10404764, 0.88859385, -0.18647504, -5.9448757, 1.62619, -17, -69.47664)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("4_oh04h")
+
+[node name="Joint13" type="MeshInstance3D" parent="CliffRing" unique_id=1503031804]
+transform = Transform3D(-7.747522, -0.40959513, -2.1048005, -0.23641178, 9.455955, -0.250094, 3.1959064, -0.293453, -5.1209617, -19.38695, -17, -66.87917)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("4_oh04h")
+
+[node name="Joint14" type="MeshInstance3D" parent="CliffRing" unique_id=242690917]
+transform = Transform3D(-7.4524508, -0.13734564, -2.860178, -0.11581705, 8.844254, -0.0442939, 3.845559, 0.00019597424, -5.544179, -38.39518, -17, -62.3487)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("4_oh04h")
+
+[node name="Joint15" type="MeshInstance3D" parent="CliffRing" unique_id=1365189099]
+transform = Transform3D(-5.0469065, -0.11124537, -4.39779, -0.44632784, 8.080198, 0.13410845, 6.5462193, 0.46514973, -3.3813987, -53.87211, -17, -52.28176)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("4_oh04h")
+
+[node name="Joint16" type="MeshInstance3D" parent="CliffRing" unique_id=897514855]
+transform = Transform3D(-3.925657, 0.19879438, -4.7241416, 0.514839, 8.102452, -0.028506553, 7.3282604, -0.46273735, -2.5286605, -63.62015, -17, -39.80567)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("4_oh04h")
+
+[node name="Joint17" type="MeshInstance3D" parent="CliffRing" unique_id=1201897603]
+transform = Transform3D(-1.7835208, -0.5558254, -4.374462, -0.40691307, 8.639731, -0.24071938, 7.530136, 0.3352255, -1.0491041, -72.78382, -17, -20.00235)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("4_oh04h")
+
+[node name="Joint18" type="MeshInstance3D" parent="CliffRing" unique_id=1238675355]
+transform = Transform3D(-0.07670016, 0.5271157, -5.9384937, 0.49483246, 9.45457, 0.32685244, 8.457158, -0.54841095, -0.072982036, -77.32531, -17, 0.33754)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("4_oh04h")
+
+[node name="Joint19" type="MeshInstance3D" parent="CliffRing" unique_id=1469586434]
+transform = Transform3D(3.1529436, -0.24859881, -5.867771, 0.53947514, 9.372285, -0.029310968, 8.173972, -0.5226708, 2.265308, -74.16957, -17, 20.84467)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("4_oh04h")
+
+[node name="Joint20" type="MeshInstance3D" parent="CliffRing" unique_id=2120719119]
+transform = Transform3D(4.3959293, -0.0633443, -3.9892879, -0.4941599, 8.210435, -0.24947047, 6.4844294, 0.6686363, 2.6854095, -64.64105, -17, 35.06209)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("4_oh04h")
+
+[node name="Joint21" type="MeshInstance3D" parent="CliffRing" unique_id=140531282]
+transform = Transform3D(6.020599, -0.04687378, -3.827148, 0.099112615, 8.21839, 0.02371555, 5.724283, -0.09299643, 4.024848, -48.45699, -17, 48.17979)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("4_oh04h")
+
+[node name="Joint22" type="MeshInstance3D" parent="CliffRing" unique_id=897021581]
+transform = Transform3D(6.7324457, -0.63407964, -2.9587967, 0.4957239, 9.130544, -0.17808153, 4.536892, -0.056717657, 4.4101152, -32.77197, -17, 60.64423)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("4_oh04h")
+
+[node name="Joint23" type="MeshInstance3D" parent="CliffRing" unique_id=1677789527]
+transform = Transform3D(7.372978, 0.46155939, -1.012921, -0.37847647, 8.899425, 0.06290144, 1.6820989, -0.020714782, 4.4539905, -17.02477, -17, 72.69348)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("4_oh04h")
+
+[node name="LowerBeds" type="Node3D" parent="." unique_id=158187960]
+
+[node name="Face00" type="MeshInstance3D" parent="LowerBeds" unique_id=938127855]
+transform = Transform3D(3.802154, -0.369444, 0.50710064, 0.27479318, 5.853289, -0.096970245, -0.7163811, 0.28443092, 2.654213, -1.3717, -15, 71.53422)
 material_override = ExtResource("3_1eao3")
 mesh = ExtResource("7_20xhq")
 
-[node name="Fold1" type="MeshInstance3D" parent="NarrowsWalls" unique_id=1888385043]
-transform = Transform3D(2.483174, 0.4240698, 2.5570717, -0.17260346, 6.7865443, -0.13610804, -2.1665766, -0.054621626, 2.9415746, -21, 45, -72)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Fold2" type="MeshInstance3D" parent="NarrowsWalls" unique_id=89205738]
-transform = Transform3D(1.2941396, 0.013321697, -2.205086, -0.10983856, 2.7944593, -0.09771859, 1.650193, 0.17555475, 1.722802, 14, 45, -93)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("6_ndc2l")
-
-[node name="Fold3" type="MeshInstance3D" parent="NarrowsWalls" unique_id=116723005]
-transform = Transform3D(2.641077, 0.07674088, -2.1567047, -0.19875549, 6.7865443, -0.10469849, 2.7249234, 0.42062992, 2.0827057, 19, 44, -98)
+[node name="Face01" type="MeshInstance3D" parent="LowerBeds" unique_id=218522973]
+transform = Transform3D(3.7918012, 0.013284046, 0.17902462, -0.019361772, 3.6274507, 0.08288085, -0.21069457, -0.09427584, 3.2142315, 20.02411, -15, 68.75438)
 material_override = ExtResource("3_1eao3")
 mesh = ExtResource("5_boy2g")
 
-[node name="Fold4" type="MeshInstance3D" parent="NarrowsWalls" unique_id=483407865]
-transform = Transform3D(0.92871773, 0.28205615, 2.8671668, -0.16737305, 5.788523, -0.10469849, -3.0576904, -0.23118505, 0.8765807, -6.5, 44, -133)
-material_override = ExtResource("3_1eao3")
-mesh = ExtResource("4_oh04h")
-
-[node name="Root0" type="MeshInstance3D" parent="NarrowsWalls" unique_id=815703939]
-transform = Transform3D(7.1467624, -0.07417401, 1.2423315, 0.1291478, 4.39933, 0, -1.9149692, 0.019874867, 4.636444, -33, 42, -70)
+[node name="Face02" type="MeshInstance3D" parent="LowerBeds" unique_id=1222211536]
+transform = Transform3D(3.1895878, 0.0066349837, 1.9492604, 0.07359823, 6.3402176, -0.13619356, -1.886756, 0.25853464, 3.2899404, 34.40759, -15, 59.24642)
 material_override = ExtResource("3_1eao3")
 mesh = ExtResource("8_t4t0a")
 
-[node name="Root1" type="MeshInstance3D" parent="NarrowsWalls" unique_id=1978603036]
-transform = Transform3D(8.987896, -0.0734352, -1.4033842, 0.1640526, 4.39933, 0, 2.7478752, -0.022451393, 4.5902634, 33, 42, -95)
+[node name="Face03" type="MeshInstance3D" parent="LowerBeds" unique_id=1645867367]
+transform = Transform3D(2.409406, 0.17108943, 2.0137305, -0.17458898, 4.426959, -0.048792973, -3.6932008, -0.097659014, 1.3160436, 47.92, -15, 45.27793)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("7_20xhq")
+
+[node name="Face04" type="MeshInstance3D" parent="LowerBeds" unique_id=468920646]
+transform = Transform3D(2.813596, 0.04494893, 2.6628344, 0.0196794, 3.4555495, -0.074579515, -3.2487369, 0.059860576, 2.3057184, 57.17559, -15, 32.93966)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("5_boy2g")
+
+[node name="Face05" type="MeshInstance3D" parent="LowerBeds" unique_id=2032962498]
+transform = Transform3D(1.4588864, 0.19117865, 3.5672941, -0.23896801, 4.798321, -0.0854392, -4.082437, -0.21255375, 1.2797979, 63.73465, -15, 14.92643)
 material_override = ExtResource("3_1eao3")
 mesh = ExtResource("8_t4t0a")
 
-[node name="Root2" type="MeshInstance3D" parent="NarrowsWalls" unique_id=1805025669]
-transform = Transform3D(9.779986, -0.07511253, 0.9979762, 0.17452405, 4.39933, 0, -2.0788004, 0.015965661, 4.695109, -29, 42, -136)
+[node name="Face06" type="MeshInstance3D" parent="LowerBeds" unique_id=531493563]
+transform = Transform3D(-1.2467957, 0.19432454, 3.5414324, 0.2638292, 3.7958467, -0.13240907, -4.266775, 0.17792648, -1.0430304, 63.79291, -15, 2.80228)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("7_20xhq")
+
+[node name="Face07" type="MeshInstance3D" parent="LowerBeds" unique_id=776891720]
+transform = Transform3D(-0.24244514, -0.028279452, 3.388026, -0.122312896, 4.556173, 0.015137101, -4.108576, -0.13396917, -0.20037647, 61.5209, -15, -17.55142)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("5_boy2g")
+
+[node name="Face08" type="MeshInstance3D" parent="LowerBeds" unique_id=1987960823]
+transform = Transform3D(-1.8863767, 0.055140078, 3.1454003, 0.084561996, 5.0451326, -0.0025093458, -3.4505398, 0.09349594, -1.7196214, 61.05101, -15, -30.44096)
 material_override = ExtResource("3_1eao3")
 mesh = ExtResource("8_t4t0a")
 
-[node name="Root3" type="MeshInstance3D" parent="NarrowsWalls" unique_id=1852006171]
-transform = Transform3D(9.779986, -0.07511253, 0.9979762, 0.17452405, 4.39933, 0, -2.0788004, 0.015965661, 4.695109, -31, 42, -163)
+[node name="Face09" type="MeshInstance3D" parent="LowerBeds" unique_id=1706845593]
+transform = Transform3D(-2.131316, -0.08829768, 2.5901403, -0.03463359, 6.242551, 0.034948286, -3.831294, -0.0073112887, -1.4411887, 50.59614, -15, -51.817)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("7_20xhq")
+
+[node name="Face10" type="MeshInstance3D" parent="LowerBeds" unique_id=1189246092]
+transform = Transform3D(-4.065076, 0.3971546, 0.49473134, 0.30419147, 5.38552, -0.023644868, -0.83289504, 0.028533963, -2.4232504, 35.63411, -15, -62.67212)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("5_boy2g")
+
+[node name="Face11" type="MeshInstance3D" parent="LowerBeds" unique_id=881596742]
+transform = Transform3D(-3.7965593, 0.46747723, 0.6783246, 0.27620077, 6.249129, -0.07532345, -0.9080896, -0.053729273, -2.8588634, 17.30751, -15, -65.52461)
 material_override = ExtResource("3_1eao3")
 mesh = ExtResource("8_t4t0a")
 
-[node name="Root4" type="MeshInstance3D" parent="NarrowsWalls" unique_id=752644981]
-transform = Transform3D(9.70148, -0.074509576, 1.1612252, 0.17452405, 4.39933, 0, -2.4188507, 0.018577324, 4.6574197, 36, 42, 86)
+[node name="Face12" type="MeshInstance3D" parent="LowerBeds" unique_id=1903189928]
+transform = Transform3D(-4.02267, 0.19940633, 0.85054827, 0.15365854, 4.499854, -0.090468004, -1.2654634, -0.087481685, -2.7147179, 5.20389, -15, -62.39099)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("7_20xhq")
+
+[node name="Face13" type="MeshInstance3D" parent="LowerBeds" unique_id=637048538]
+transform = Transform3D(-3.4273686, 0.046064816, -1.1315119, -0.013204053, 5.6572104, 0.15700068, 1.0383884, 0.22398095, -3.7327416, -21.01757, -15, -59.11831)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("5_boy2g")
+
+[node name="Face14" type="MeshInstance3D" parent="LowerBeds" unique_id=356029935]
+transform = Transform3D(-3.7828526, -0.21559004, -1.2282091, -0.10462459, 5.691066, -0.10081754, 1.8214195, -0.12085068, -2.5566227, -38.01942, -15, -54.35926)
 material_override = ExtResource("3_1eao3")
 mesh = ExtResource("8_t4t0a")
+
+[node name="Face15" type="MeshInstance3D" parent="LowerBeds" unique_id=650353856]
+transform = Transform3D(-3.1367779, -0.25474846, -1.7589523, -0.18176955, 4.1573095, -0.11614099, 2.6308153, -0.01650325, -2.1052613, -48.23605, -15, -48.03807)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("7_20xhq")
+
+[node name="Face16" type="MeshInstance3D" parent="LowerBeds" unique_id=1072725669]
+transform = Transform3D(-2.5895145, -0.0012359759, -2.7727067, 0.19000012, 4.6238394, -0.10736472, 3.5783541, -0.24640673, -2.0007985, -59.41885, -15, -33.32319)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("5_boy2g")
+
+[node name="Face17" type="MeshInstance3D" parent="LowerBeds" unique_id=1267684436]
+transform = Transform3D(-2.0423555, -0.06760678, -2.202878, 0.25021234, 3.664328, -0.13737588, 3.6452277, -0.28940225, -1.2248032, -65.94975, -15, -18.45418)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("8_t4t0a")
+
+[node name="Face18" type="MeshInstance3D" parent="LowerBeds" unique_id=1656354783]
+transform = Transform3D(-0.92016673, 0.14659135, -2.5735376, 0.18123662, 3.4118466, 0.09273612, 4.352721, -0.11107145, -0.54790795, -70.317, -15, 2.22404)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("7_20xhq")
+
+[node name="Face19" type="MeshInstance3D" parent="LowerBeds" unique_id=347410695]
+transform = Transform3D(0.7475444, 0.17486668, -2.4175553, -0.041502263, 3.8494217, 0.10874516, 3.563151, 0.008149841, 0.50846654, -67.55614, -15, 18.50421)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("5_boy2g")
+
+[node name="Face20" type="MeshInstance3D" parent="LowerBeds" unique_id=59794433]
+transform = Transform3D(2.0429177, 0.15994602, -3.045233, -0.29942745, 4.5586166, -0.027666269, 3.2433379, 0.32010797, 1.9155811, -57.99025, -15, 32.64208)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("8_t4t0a")
+
+[node name="Face21" type="MeshInstance3D" parent="LowerBeds" unique_id=1052386979]
+transform = Transform3D(2.9849167, 0.22566968, -2.6841254, -0.07493915, 5.636594, 0.14520808, 3.0777771, -0.08161855, 2.6066775, -41.04349, -15, 45.70793)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("7_20xhq")
+
+[node name="Face22" type="MeshInstance3D" parent="LowerBeds" unique_id=1557210292]
+transform = Transform3D(3.309153, 0.3345166, -1.2370876, -0.24343038, 4.317409, 0.1285745, 1.2784324, -0.043786533, 3.2266166, -29.6387, -15, 54.38072)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("5_boy2g")
+
+[node name="Face23" type="MeshInstance3D" parent="LowerBeds" unique_id=1519080211]
+transform = Transform3D(4.102531, 0.18235451, -1.1438, -0.1682502, 6.170145, -0.045421626, 1.6671503, 0.17395745, 2.8100846, -16.66786, -15, 65.58766)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("8_t4t0a")
+
+[node name="Waterline" type="Node3D" parent="." unique_id=1699648051]
+
+[node name="Shelf00" type="MeshInstance3D" parent="Waterline" unique_id=47787412]
+transform = Transform3D(2.4230175, 0.25974336, -0.039363015, -0.18150793, 3.4873533, -0.036274992, 0.048483502, 0.07465731, 1.8314079, -5.09132, -13.9, 65.16129)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("6_ndc2l")
+
+[node name="Shelf01" type="MeshInstance3D" parent="Waterline" unique_id=1376128680]
+transform = Transform3D(3.0474086, -0.011621709, 0.36862648, 0.005629697, 2.335218, 0.06069388, -0.42668632, -0.05219179, 2.6335437, 14.21478, -13.9, 63.72575)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("6_ndc2l")
+
+[node name="Shelf03" type="MeshInstance3D" parent="Waterline" unique_id=2061153749]
+transform = Transform3D(2.493816, 0.20678663, 1.301569, -0.23303184, 2.505983, -0.08920326, -2.2116206, -0.030876024, 1.4770439, 41.88089, -13.9, 42.77599)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("6_ndc2l")
+
+[node name="Shelf04" type="MeshInstance3D" parent="Waterline" unique_id=983632930]
+transform = Transform3D(0.78359985, -0.029891938, 1.5437486, 0.15043585, 2.1474206, -0.01370606, -2.1880436, 0.13693772, 0.5519174, 52.56628, -13.9, 32.52825)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("6_ndc2l")
+
+[node name="Shelf05" type="MeshInstance3D" parent="Waterline" unique_id=120459989]
+transform = Transform3D(1.6671046, 0.024887849, 2.0628586, 0.22544077, 3.4194465, -0.114370264, -2.8568313, 0.2843617, 1.1947563, 58.3264, -13.9, 9.65795)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("6_ndc2l")
+
+[node name="Shelf06" type="MeshInstance3D" parent="Waterline" unique_id=936092505]
+transform = Transform3D(0.8806869, -0.12792514, 1.8156705, 0.22227678, 1.9538897, 0.092647366, -3.1883018, 0.10088199, 0.5079916, 58.91894, -13.9, 8.78187)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("6_ndc2l")
+
+[node name="Shelf08" type="MeshInstance3D" parent="Waterline" unique_id=278715939]
+transform = Transform3D(-1.1535358, 0.19793016, 2.303551, 0.22731586, 2.7739913, -0.11115679, -2.703861, 0.14876974, -0.9920985, 54.8241, -13.9, -28.72107)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("6_ndc2l")
+
+[node name="Shelf09" type="MeshInstance3D" parent="Waterline" unique_id=2082532405]
+transform = Transform3D(-1.2277465, 0.040627148, 1.2488868, -0.075374365, 2.3571372, -0.062171984, -1.9053895, -0.119423136, -0.8022666, 53.61981, -13.9, -43.47048)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("6_ndc2l")
+
+[node name="Shelf10" type="MeshInstance3D" parent="Waterline" unique_id=640310022]
+transform = Transform3D(-2.0780222, 0.1286525, 1.6369138, 0.026305148, 3.0226672, -0.13305438, -1.827103, -0.102802664, -1.8636296, 34.9263, -13.9, -56.05914)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("6_ndc2l")
+
+[node name="Shelf11" type="MeshInstance3D" parent="Waterline" unique_id=611245759]
+transform = Transform3D(-1.9055035, -0.045921527, 0.78811914, -0.020120548, 2.1862946, 0.07691122, -0.7040774, 0.061803125, -2.1351502, 25.10578, -13.9, -58.64284)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("6_ndc2l")
+
+[node name="Shelf13" type="MeshInstance3D" parent="Waterline" unique_id=1433155403]
+transform = Transform3D(-1.8514122, -0.032946166, -0.18126328, -0.021631561, 2.3757298, -0.043282956, 0.18269314, -0.052581005, -1.8420471, -18.63953, -13.9, -54.8058)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("6_ndc2l")
+
+[node name="Shelf14" type="MeshInstance3D" parent="Waterline" unique_id=415511048]
+transform = Transform3D(-1.5020839, 0.12263188, -1.2294315, 0.1678469, 3.287402, -0.03772891, 1.568993, -0.2342757, -1.1729667, -28.41807, -13.9, -53.24191)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("6_ndc2l")
+
+[node name="Shelf15" type="MeshInstance3D" parent="Waterline" unique_id=631534902]
+transform = Transform3D(-1.9657449, 0.014752254, -1.5014501, 0.17347375, 2.3682754, -0.064781874, 2.5287254, -0.15099877, -1.1627319, -39.72105, -13.9, -47.78226)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("6_ndc2l")
+
+[node name="Shelf16" type="MeshInstance3D" parent="Waterline" unique_id=1634033435]
+transform = Transform3D(-0.7236797, 0.01514122, -1.5073063, -0.072650135, 3.386404, 0.021851417, 2.3387153, 0.10988087, -0.4657341, -54.56815, -13.9, -30.23753)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("6_ndc2l")
+
+[node name="Shelf18" type="MeshInstance3D" parent="Waterline" unique_id=1558461160]
+transform = Transform3D(0.57636076, 0.033891406, -2.3198125, -0.043243468, 1.9047672, 0.029287918, 1.9190193, 0.032743316, 0.69739544, -63.33696, -13.9, 1.05518)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("6_ndc2l")
+
+[node name="Shelf19" type="MeshInstance3D" parent="Waterline" unique_id=1234737230]
+transform = Transform3D(0.6625586, -0.1457196, -2.0493772, 0.06675485, 2.7601047, -0.09693256, 1.9617704, -0.044705838, 0.69544494, -64.55869, -13.9, 15.61482)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("6_ndc2l")
+
+[node name="Shelf20" type="MeshInstance3D" parent="Waterline" unique_id=1277678705]
+transform = Transform3D(1.0746478, -0.031084964, -1.9324518, -0.087388106, 3.3492544, -0.06573845, 2.0537755, 0.15877606, 1.0083674, -56.25724, -13.9, 24.1845)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("6_ndc2l")
+
+[node name="Shelf21" type="MeshInstance3D" parent="Waterline" unique_id=419512595]
+transform = Transform3D(1.6439028, 0.099641755, -1.5201689, -0.1756895, 2.4400568, 0.022347882, 2.6151834, 0.101289675, 0.95707864, -40.01137, -13.9, 40.44864)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("6_ndc2l")
+
+[node name="Shelf23" type="MeshInstance3D" parent="Waterline" unique_id=838298452]
+transform = Transform3D(2.2075255, -0.0005925089, -1.1546105, 0.020927196, 3.2822688, 0.043752853, 1.0907825, -0.061772816, 2.3358612, -16.76308, -13.9, 59.95583)
+material_override = ExtResource("3_1eao3")
+mesh = ExtResource("6_ndc2l")
