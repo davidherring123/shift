@@ -32,6 +32,7 @@ var _victims: Dictionary[int, bool] = {}
 # WebGL compiled for them) survive a restart instead of compiling again.
 var _cached_scene_path := ""
 var _cached_scene: PackedScene
+var _hitch_log := HitchLog.new()
 
 @onready var _backdrop_host: Node3D = $MenuBackdropHost
 @onready var _level_host: Node3D = $LevelHost
@@ -63,6 +64,13 @@ func _ready() -> void:
 	get_tree().node_added.connect(_register_victim)
 	get_tree().node_removed.connect(_remove_live_victim)
 	_show_main_menu()
+
+
+func _process(_delta: float) -> void:
+	if _playing:
+		_hitch_log.frame()
+	else:
+		_hitch_log.reset()
 
 
 func _input(event: InputEvent) -> void:
@@ -176,6 +184,7 @@ func _load_level(definition: LevelDefinition) -> void:
 	timings.report(definition.id)
 	_loading = false
 	_loading_screen.close()
+	_hitch_log.note("level start")
 	_playing = true
 	_ball_debug.call("bind_ball", _current_player)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -272,6 +281,7 @@ func _remove_live_victim(node: Node) -> void:
 
 
 func _on_victim_died(_killer: Node3D, id: int) -> void:
+	_hitch_log.note("victim died")
 	if _victims.has(id):
 		_victims[id] = true
 		_refresh_objective.call_deferred()
@@ -292,6 +302,7 @@ func _refresh_objective() -> void:
 	_victory_hint.modulate.a = 0.0
 	_victory_title.position.y = -_victory_panel.size.y * 0.65
 	_victory_panel.show()
+	_hitch_log.note("victory shown")
 	_victory_slide = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_victory_slide.set_pause_mode(Tween.TWEEN_PAUSE_STOP)
 	_victory_slide.tween_property(_victory_title, "position:y", 0.0, 1.05)
@@ -303,6 +314,7 @@ func _finish_victory_intro() -> void:
 	_victory_slide = null
 	_victory = true
 	_current_player.call("begin_victory_orbit")
+	_hitch_log.note("victory orbit started")
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_victory_pulse = create_tween().set_loops().set_trans(Tween.TRANS_SINE)
 	_victory_pulse.tween_property(_victory_hint, "modulate:a", 0.75, 0.8)
