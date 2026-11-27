@@ -170,8 +170,8 @@ warmup (N groups) …ms, total …ms` line per load, plus a `[warmup]` line for
 each warm-up group slower than 250 ms naming its meshes and shaders, for
 profiling from the browser console. During play, `HitchLog` (`ui/debug/hitch_log.gd`)
 prints a `[hitch] frame took …ms, starting …s after <event>` line for any frame of
-250 ms or more, naming the latest event the shell noted (level start, victim
-died, victory shown, victory orbit started).
+250 ms or more, naming the latest event the shell noted (level start, ball
+impact, victim died, victory shown, victory orbit started).
 
 ## Composition
 

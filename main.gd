@@ -185,6 +185,8 @@ func _load_level(definition: LevelDefinition) -> void:
 	_loading = false
 	_loading_screen.close()
 	_hitch_log.note("level start")
+	if _current_player.has_signal(&"landed"):
+		_current_player.connect(&"landed", _on_player_landed)
 	_playing = true
 	_ball_debug.call("bind_ball", _current_player)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -278,6 +280,10 @@ func _remove_live_victim(node: Node) -> void:
 	if node is Victim and _victims.get(node.get_instance_id(), true) == false:
 		_victims.erase(node.get_instance_id())
 		_refresh_objective.call_deferred()
+
+
+func _on_player_landed(_point: Vector3, _normal: Vector3, impulse: float) -> void:
+	_hitch_log.note("impact (impulse %.1f)" % impulse)
 
 
 func _on_victim_died(_killer: Node3D, id: int) -> void:
