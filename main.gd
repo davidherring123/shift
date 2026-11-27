@@ -235,8 +235,12 @@ func _warm_up_level() -> int:
 	_loading_screen.begin_phase(MOUNT_PHASE_END, LEVEL_WARM_UP_END, "Preparing shaders...")
 	var warm_up := LevelWarmUp.new()
 	warm_up.hide_geometry(_current_level)
+	# The victory banner first appears mid-play; draw it now, under the loading
+	# screen, so its text and outline don't compile when the last victim dies.
+	_victory_panel.show()
 	await _loading_screen.present()
 	await warm_up.run(get_tree(), _loading_screen.set_progress)
+	_victory_panel.hide()
 	if is_instance_valid(_current_player):
 		_loading_screen.begin_phase(LEVEL_WARM_UP_END, 1.0, "Preparing shaders...")
 		if _current_player.has_method("warm_up_visuals"):
