@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bw4r1dnxkg52e" path="res://ui/debug/ball_debug.tscn" id="2_h2yge"]
 [ext_resource type="Theme" uid="uid://cl0j5a6u8ghdy" path="res://ui/debug/debug_theme.tres" id="3_272bh"]
 [ext_resource type="Theme" uid="uid://cn8wtju33nwd2" path="res://ui/shift_theme.tres" id="4_5vw27"]
+[ext_resource type="PackedScene" uid="uid://doqdrma8ny704" path="res://ui/run_stats.tscn" id="5_4c57u"]
 [ext_resource type="PackedScene" uid="uid://6hujiykilkub" path="res://ui/main_menu/main_menu.tscn" id="5_5vw27"]
 [ext_resource type="Shader" uid="uid://b5ms62rb6wusb" path="res://effects/crt.gdshader" id="5_kek77"]
 [ext_resource type="PackedScene" uid="uid://dj42a65c2lch8" path="res://ui/pause_menu.tscn" id="6_kek77"]
@@ -81,6 +82,8 @@ theme_override_constants/outline_size = 5
 theme_override_font_sizes/font_size = 20
 text = "Click anywhere to continue  ·  R to restart"
 horizontal_alignment = 1
+
+[node name="RunStats" parent="Hud" unique_id=1427459660 instance=ExtResource("5_4c57u")]
 
 [node name="PostProcessing" type="CanvasLayer" parent="." unique_id=419432033]
 layer = 0

@@ -36,6 +36,7 @@ var _victims: Dictionary[int, bool] = {}
 @onready var _pause_menu: PauseMenu = $Menus/PauseMenu
 @onready var _loading_screen: LoadingScreen = $Menus/LoadingScreen
 @onready var _victim_count: Label = $Hud/VictimCount
+@onready var _run_stats: RunStats = $Hud/RunStats
 @onready var _victory_panel: Control = $Hud/Victory
 @onready var _victory_title: Label = $Hud/Victory/Content/Title
 @onready var _victory_hint: Label = $Hud/Victory/Content/Hint
@@ -178,11 +179,16 @@ func _load_level(definition: LevelDefinition) -> void:
 	_loading = false
 	_loading_screen.close()
 	_playing = true
-	_ball_debug.call("bind_ball", _current_player)
+	_bind_hud()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	for node in level.find_children("*", "", true, false):
 		_register_victim(node)
 	_refresh_objective()
+
+
+func _bind_hud() -> void:
+	_ball_debug.call("bind_ball", _current_player)
+	_run_stats.start(_current_player as RigidBody3D)
 
 
 func _register_victim(node: Node) -> void:
@@ -222,6 +228,7 @@ func _refresh_objective() -> void:
 	var destination := next.title if next != null else "Main Menu"
 	_victory_hint.text = "Left-click to continue to %s  ·  R to replay" % destination
 	_victory_hint.modulate.a = 0.0
+	_run_stats.stop()
 	_victory_title.position.y = -_victory_panel.size.y * 0.65
 	_victory_panel.show()
 	_victory_slide = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
@@ -344,6 +351,7 @@ func _unload_level() -> void:
 	_victory = false
 	_victory_panel.hide()
 	_victim_count.hide()
+	_run_stats.stop()
 	_ball_debug.call("bind_ball", null)
 	if is_instance_valid(_current_level):
 		if _current_level.get_parent():
