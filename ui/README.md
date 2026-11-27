@@ -13,6 +13,7 @@ loading, tree pausing, mouse capture, and when each overlay is shown.
 | `ui/main_menu/main_menu_backdrop.tscn` | Menu-only 3D platform, sky, lighting, and orbiting camera. |
 | `ui/pause_menu.tscn` | Hidden-by-default pause overlay with Resume/Restart/Main Menu. |
 | `ui/loading_screen.tscn` | Hidden-by-default opaque overlay with "Loading..." and a progress bar. |
+| `ui/run_stats.tscn` | Bottom-left HUD readout of ball speed (m/s) and level time. The shell calls `start(ball)` when play begins and `stop()` when victory starts or the level unloads; the clock holds while paused. |
 
 ## Main menu API
 

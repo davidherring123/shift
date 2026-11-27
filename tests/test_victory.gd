@@ -27,6 +27,13 @@ func _run() -> void:
 	if counter.text != "0/2 victims killed":
 		_fail("The HUD should include runtime-spawned victims.")
 		return
+	var stats: RunStats = shell.get_node("Hud/RunStats")
+	if (
+		not (stats.visible and stats.running and stats.elapsed > 0.0)
+		or RunStats.format_time(65.42) != "1:05.42"
+	):
+		_fail("The speed and minutes:seconds.hundredths timer should run during play.")
+		return
 	extra.die()
 	await process_frame
 	if counter.text != "1/2 victims killed" or panel.visible:
@@ -37,6 +44,9 @@ func _run() -> void:
 	await create_timer(0.2).timeout
 	if not panel.visible or ball.victory_orbit or hint.modulate.a > 0.0:
 		_fail("The title should drop before the hint or victory orbit starts.")
+		return
+	if stats.visible or stats.running:
+		_fail("The speed and timer readout should hide when victory shows.")
 		return
 	await create_timer(1.25).timeout
 	var yaw: float = ball.camera_yaw
