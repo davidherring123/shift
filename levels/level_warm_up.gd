@@ -10,13 +10,19 @@ extends RefCounted
 ## moving. Geometry is grouped by the set of shaders it draws with, so instances
 ## that share materials share a frame.
 ##
-## Only geometry the camera can see is drawn, so off-screen materials may still
-## compile later, on their first appearance in play.
+## Only geometry inside a camera's view is drawn, so [method run] draws through a
+## temporary top-down orthographic camera that frames the whole level. Materials
+## the gameplay camera can't see at spawn, such as those a victory orbit reveals,
+## compile here too instead of freezing play on their first appearance.
 
 ## Groups slower than this, in milliseconds, are logged on Web and in debug
 ## builds, naming the meshes and shaders, to show what is expensive to compile.
 const SLOW_GROUP_MSEC := 250
+## Geometry larger than this, in meters, is left out of the overview framing.
+## Full-screen passes use huge custom AABBs and would shrink everything else.
+const MAX_FRAMED_SIZE := 2000.0
 
+var _root: Node
 ## Each entry is an Array of [GeometryInstance3D] that share a shader set.
 var _groups: Array[Array] = []
 var _group_labels := PackedStringArray()
@@ -25,6 +31,7 @@ var _group_labels := PackedStringArray()
 ## Hides every visible [GeometryInstance3D] under [param root] and remembers
 ## them in shader-set groups for [method run].
 func hide_geometry(root: Node) -> void:
+	_root = root
 	_groups.clear()
 	_group_labels.clear()
 	var by_key := {}
@@ -48,11 +55,17 @@ func get_group_count() -> int:
 	return _groups.size()
 
 
-## Reveals one group per drawn frame. [param on_progress], if valid, is called
-## with the finished fraction (0–1] after each group is drawn. Groups whose
-## frame is slow are logged.
+## Reveals one group per drawn frame through the overview camera, then restores
+## the previous camera. [param on_progress], if valid, is called with the
+## finished fraction (0–1] after each group is drawn. Groups whose frame is slow
+## are logged.
 func run(tree: SceneTree, on_progress := Callable()) -> void:
 	var count := _groups.size()
+	var previous: Camera3D = null
+	var overview: Camera3D = null
+	if count > 0 and _root.is_inside_tree():
+		previous = _root.get_viewport().get_camera_3d()
+		overview = _add_overview_camera()
 	for index in count:
 		for geometry: GeometryInstance3D in _groups[index]:
 			if is_instance_valid(geometry):
@@ -64,6 +77,11 @@ func run(tree: SceneTree, on_progress := Callable()) -> void:
 		_log_if_slow(index, Time.get_ticks_msec() - start_msec)
 		if on_progress.is_valid():
 			on_progress.call(float(index + 1) / count)
+	if is_instance_valid(overview):
+		overview.get_parent().remove_child(overview)
+		overview.free()
+	if is_instance_valid(previous) and previous.is_inside_tree():
+		previous.make_current()
 
 
 ## Reveals every remaining hidden group at once, for example when a load is
@@ -73,6 +91,43 @@ func reveal_all() -> void:
 		for geometry: GeometryInstance3D in group:
 			if is_instance_valid(geometry):
 				geometry.visible = true
+
+
+## Adds a current orthographic camera above the level, looking straight down,
+## sized so every grouped mesh is inside its view. Returns null without bounds.
+func _add_overview_camera() -> Camera3D:
+	var bounds := _framed_bounds()
+	if bounds.size == Vector3.ZERO:
+		return null
+	var height := bounds.size.y + 2.0
+	var camera := Camera3D.new()
+	camera.name = "WarmUpOverviewCamera"
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	# The default keep-height aspect frames world Z vertically; landscape screens
+	# show at least as much along X.
+	camera.size = maxf(maxf(bounds.size.x, bounds.size.z), 1.0) * 1.05
+	camera.near = 0.05
+	camera.far = height + 1.0
+	_root.add_child(camera)
+	var center := bounds.get_center()
+	camera.look_at_from_position(center + Vector3.UP * height * 0.5, center, Vector3.FORWARD)
+	camera.make_current()
+	return camera
+
+
+func _framed_bounds() -> AABB:
+	var bounds := AABB()
+	var first := true
+	for group in _groups:
+		for geometry: GeometryInstance3D in group:
+			if not is_instance_valid(geometry) or not geometry.is_inside_tree():
+				continue
+			var box := geometry.global_transform * geometry.get_aabb()
+			if box.get_longest_axis_size() > MAX_FRAMED_SIZE:
+				continue
+			bounds = box if first else bounds.merge(box)
+			first = false
+	return bounds
 
 
 func _log_if_slow(index: int, elapsed_msec: int) -> void:

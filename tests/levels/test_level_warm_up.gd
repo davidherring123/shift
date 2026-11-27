@@ -40,7 +40,35 @@ func _run() -> void:
 	_check(red_a.visible and red_b.visible and flat.visible, "reveal_all restores visibility")
 
 	await _check_empty_level()
+	await _check_overview_camera()
 	quit(failures)
+
+
+## Run draws through a top-down camera framing the whole level, then gives the
+## view back to the gameplay camera.
+func _check_overview_camera() -> void:
+	var level := Node3D.new()
+	root.add_child(level)
+	var gameplay := Camera3D.new()
+	level.add_child(gameplay)
+	gameplay.make_current()
+	_mesh(level, StandardMaterial3D.new()).position = Vector3(-40.0, 0.0, 0.0)
+	_mesh(level, StandardMaterial3D.new()).position = Vector3(40.0, 5.0, 30.0)
+	var warm_up := LevelWarmUp.new()
+	warm_up.hide_geometry(level)
+	# Record the camera while it exists: run frees it afterwards.
+	var seen: Array[Dictionary] = []
+	await warm_up.run(self, func(_ratio: float) -> void: seen.append(_describe(level)))
+	_check(not seen.is_empty() and seen[0].is_overview, "warm-up draws through an overview camera")
+	if not seen.is_empty():
+		_check(seen[0].orthographic, "the overview camera is orthographic")
+		_check(seen[0].size >= 80.0, "the overview camera frames the whole level")
+	_check(level.get_viewport().get_camera_3d() == gameplay, "the gameplay camera is restored")
+	_check(
+		level.find_child("WarmUpOverviewCamera", true, false) == null,
+		"the overview camera is freed",
+	)
+	level.queue_free()
 
 
 func _check_empty_level() -> void:
@@ -48,6 +76,15 @@ func _check_empty_level() -> void:
 	empty.hide_geometry(Node3D.new())
 	await empty.run(self)
 	_check(empty.get_group_count() == 0, "a level without geometry has no groups")
+
+
+func _describe(level: Node3D) -> Dictionary:
+	var camera := level.get_viewport().get_camera_3d()
+	return {
+		is_overview = camera != null and camera.name == "WarmUpOverviewCamera",
+		orthographic = camera != null and camera.projection == Camera3D.PROJECTION_ORTHOGONAL,
+		size = camera.size if camera else 0.0,
+	}
 
 
 func _hidden_parent(parent: Node) -> Node3D:
