@@ -15,17 +15,19 @@ The [gameplay comparison](review/images/gameplay_comparison.jpg) uses the author
 | Cavern root and review instance | Identity in both review scenes |
 | Deck | Center `(0, -0.5, 0)`; top and collision surface Y=0 |
 | Ball and spawn marker | `(0, 1.80669, 2)` |
-| Continuous lake | Y=−10.94331; 198 × 196, centered on XZ origin |
-| Roof underside | Y=53; pendants descend below it |
-| Transformed kit vertex bounds, including pendants | X −90.92…83.03; Y −24.63…81.88; Z −86.98…89.87 |
-| Whole environment mesh bounds, including water and roof | X and Z −99.2…99.2; Y −24.63…81.88 |
+| Continuous lake | Y=−10.94331; 396 × 392, centered on XZ origin |
+| Roof underside | Y=116.94331; 127.88662 above the lake; pendants descend below it |
+| Transformed kit vertex bounds, including pendants | X −181.83…166.06; Y −38.33…174.70; Z −173.95…179.75 |
+| Whole environment mesh bounds, including water and roof | X and Z −198.4…198.4; Y −38.33…174.70 |
 
-The perimeter uses 24 overlapping cliff sections with variable radius, staggered lower faces and interrupted shelves. To verify the enclosure, horizontal rays were intersected with transformed rock triangles at 1° increments around the origin. All 360 hit the rim at both lake height (48.76–64.55 m) and deck height (50.23–68.77 m). At lake height the wall is 55.66 m ahead (−Z), 58.34 m left and 51.51 m right of deck center.
+The rock footprint is 347.89 × 353.70 m (X × Z), twice the previous circular layout's 173.94 × 176.85 m. Each rock vertex was also doubled vertically about the lake plane, so ledges keep their overlap and the roof clearance doubles from 63.94331 m. The lake is one plane extending beyond the rock footprint on every side.
+
+The perimeter uses 24 overlapping cliff sections with variable radius, staggered lower faces and interrupted shelves. Horizontal rays from the center hit transformed rock triangles at all 360 one-degree headings at both lake height (97.52–129.10 m) and deck height (99.76–129.66 m). At lake height the wall is 111.32 m ahead (−Z), 116.68 m left and 103.03 m right of deck center.
 
 ## Rendering and verification
 
 - The six angular modules from the [V2 Fiend kit](https://anoma.ly/labs/fiend/s/f26e7dde-5282-46bd-8e8c-23d45acf705a) share the [world-projected limestone material](materials/limestone.tres) and its 512² maps. The layout uses 7,320 source rock triangles, down from the committed gallery's 11,528, excluding water and roof. Background rock has no collision.
-- Four localized lights shape the rim; only the east light casts shadows. The [opaque water shader](materials/stillwater.gdshader) approximates broken reflections by intersecting the reflected view direction with a ring. It uses neither screen reads nor a reflection viewport. Fog starts at 48 m. Browser frame time was not benchmarked.
+- Four localized lights shape the rim; only the east light casts shadows. The [opaque water shader](materials/stillwater.gdshader) approximates broken reflections by intersecting the reflected view direction with a 124 m radius ring. It uses neither screen reads nor a reflection viewport. Fog starts at 96 m. Browser frame time was not benchmarked.
 - Godot 4.7.2's worktree-scoped MCP validated the standalone cavern, cinematic and gameplay scenes. The gameplay review ran headlessly for 90 physics frames with empty stderr and stopped with exit code 0.
 
 The supplied photo informed the angular geology, dark water and warm light. The circular footprint supersedes its longitudinal composition. The [graybox](review/images/graybox.png) and [limestone study](review/images/limestone_preview.png) are historical V2 development images. The original [environment review](review/cinematic_original.tscn), [test level](../../levels/level_test_cavern/level_test_cavern.tscn) and project default are unchanged.

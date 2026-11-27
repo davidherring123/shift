@@ -11,5 +11,5 @@ fog_mode = 1
 fog_light_color = Color(0.075, 0.081, 0.063, 1)
 fog_light_energy = 0.68
 fog_density = 1.0
-fog_depth_begin = 48.0
-fog_depth_end = 230.0
+fog_depth_begin = 96.0
+fog_depth_end = 460.0

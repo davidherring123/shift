@@ -18,10 +18,10 @@ void fragment(){
   // Project onto the approximate waterline ring to pick up the three near rakes.
   vec2 heading=normalize(ray.xz+vec2(.0001));
   float along=dot(p,heading);
-  float hit=(sqrt(max(along*along+62.*62.-dot(p,p),0.))-along)/max(length(ray.xz),.015);
+   float hit=(sqrt(max(along*along+124.*124.-dot(p,p),0.))-along)/max(length(ray.xz),.015);
  vec3 face=world_point+ray*hit;
-  float reach=min(length(face.xz-vec2(-53.,-26.)),min(length(face.xz-vec2(56.,-25.)),length(face.xz-vec2(-21.,-58.))));
-  float lamp=exp(-reach*.065-abs(face.y-1.)*.086);
+   float reach=min(length(face.xz-vec2(-106.,-52.)),min(length(face.xz-vec2(112.,-50.)),length(face.xz-vec2(-42.,-116.))));
+   float lamp=exp(-reach*.0325-abs(face.y-12.94331)*.043);
   float ledge=.48+.52*smoothstep(-.6,.7,sin(face.y*.65+dot(face.xz,vec2(.12,.17))));
   EMISSION=vec3(.17,.135,.083)*lamp*ledge*(.35+.65*streak)+deep.rgb*(.19+.045*a);
 }

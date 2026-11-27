@@ -22,12 +22,13 @@ size = Vector3(160, 18, 320)
 environment = ExtResource("1_lf444")
 
 [node name="Flood" type="MeshInstance3D" parent="." unique_id=1415560471]
-transform = Transform3D(0.55, 0, 0, 0, 1, 0, 0, 0, 0.4, 0, -10.94331, 0)
+transform = Transform3D(1.1, 0, 0, 0, 1, 0, 0, 0, 0.8, 0, -10.94331, 0)
 material_override = ExtResource("2_ojv31")
 cast_shadow = 0
 mesh = SubResource("PlaneMesh_u3eja")
 
 [node name="Vault" type="Node3D" parent="." unique_id=664173063]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 10.94331, 0)
 
 [node name="Drop0" type="MeshInstance3D" parent="Vault" unique_id=142999756]
 transform = Transform3D(3.2480202, 0.17449749, 0, -0.113406084, 4.9961934, -0.08726203, -0.0019795105, 0.08720887, 4.9992385, -31, 59, -26)
@@ -55,39 +56,40 @@ material_override = ExtResource("3_1eao3")
 mesh = SubResource("BoxMesh_1eao3")
 
 [node name="WestRake" type="OmniLight3D" parent="." unique_id=936979776]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45, 1, -20)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90, 12.94331, -40)
 light_color = Color(1, 0.89, 0.73, 1)
 light_energy = 3.4
 light_specular = 0.16
-omni_range = 54.0
+omni_range = 108.0
 omni_attenuation = 0.7
 
 [node name="EastRake" type="OmniLight3D" parent="." unique_id=537818192]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, 7, -19)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, 24.94331, -38)
 light_color = Color(1, 0.94, 0.81, 1)
 light_energy = 4.2
 light_specular = 0.14
 shadow_enabled = true
-omni_range = 56.0
+omni_range = 112.0
 omni_attenuation = 0.66
 
 [node name="NorthRake" type="OmniLight3D" parent="." unique_id=559078567]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 3, -52)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38, 16.94331, -104)
 light_color = Color(0.82, 0.86, 0.73, 1)
 light_energy = 2.1
 light_specular = 0.14
-omni_range = 54.0
+omni_range = 108.0
 omni_attenuation = 0.78
 
 [node name="Return" type="OmniLight3D" parent="." unique_id=1593967115]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 1, 52)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 12.94331, 104)
 light_color = Color(0.9, 0.84, 0.72, 1)
 light_energy = 1.5
 light_specular = 0.18
-omni_range = 58.0
+omni_range = 116.0
 omni_attenuation = 1.15
 
 [node name="CliffRing" type="Node3D" parent="." unique_id=234115239]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 10.94331, 0)
 
 [node name="Joint00" type="MeshInstance3D" parent="CliffRing" unique_id=871811918]
 transform = Transform3D(7.5766253, 0.6846273, -0.30935797, -0.57432634, 8.888025, 0.11079372, 0.50703305, -0.16278458, 4.748254, -1.5483, -17, 78.5321)
@@ -210,6 +212,7 @@ material_override = ExtResource("3_1eao3")
 mesh = ExtResource("4_oh04h")
 
 [node name="LowerBeds" type="Node3D" parent="." unique_id=158187960]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 10.94331, 0)
 
 [node name="Face00" type="MeshInstance3D" parent="LowerBeds" unique_id=938127855]
 transform = Transform3D(3.802154, -0.369444, 0.50710064, 0.27479318, 5.853289, -0.096970245, -0.7163811, 0.28443092, 2.654213, -1.3717, -15, 71.53422)
@@ -332,6 +335,7 @@ material_override = ExtResource("3_1eao3")
 mesh = ExtResource("8_t4t0a")
 
 [node name="Waterline" type="Node3D" parent="." unique_id=1699648051]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 10.94331, 0)
 
 [node name="Shelf00" type="MeshInstance3D" parent="Waterline" unique_id=47787412]
 transform = Transform3D(2.4230175, 0.25974336, -0.039363015, -0.18150793, 3.4873533, -0.036274992, 0.048483502, 0.07465731, 1.8314079, -5.09132, -13.9, 65.16129)
