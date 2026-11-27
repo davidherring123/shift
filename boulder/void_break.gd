@@ -1,17 +1,15 @@
 extends Node3D
 
-const SLATE := preload("res://assets/props/boulder/textures/slate_boulder.png")
+# Shared so its shader stays compiled between bursts (see stone_impact_vfx.gd).
+const CHUNK_MATERIAL := preload("res://boulder/void_break_material.tres")
 
 
 func burst(point: Vector3, velocity: Vector3, radius: float, duration: float) -> void:
 	global_position = point
-	var material := StandardMaterial3D.new()
-	material.albedo_texture = SLATE
-	material.roughness = 1.0
 	var mesh := SphereMesh.new()
 	mesh.radial_segments = 5
 	mesh.rings = 3
-	mesh.material = material
+	mesh.material = CHUNK_MATERIAL
 	var tween := create_tween().set_parallel()
 	for i in 5:
 		var angle := TAU * float(i) / 5.0

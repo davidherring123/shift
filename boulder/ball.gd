@@ -208,16 +208,42 @@ func _update_magnet_status() -> void:
 			status.modulate = Color.WHITE
 
 
-## Draws both ball visuals behind the loading screen to warm up WebGL shaders,
-## then restores the magnet visuals.
-func warm_up_visuals() -> void:
+## Draws both ball visuals, one stone impact, and one void break behind the
+## loading screen to warm up WebGL shaders, then frees the effects and restores
+## the magnet visuals. [param on_progress], if valid, is called with the finished
+## fraction (0–1] after each warm-up frame.
+func warm_up_visuals(on_progress := Callable()) -> void:
 	$Mesh.visible = true
 	$BoulderModel.visible = true
+	var effects := _spawn_warm_up_effects()
 	# Process frames also work without a renderer, as in tests.
-	for _frame in 3:
+	const FRAMES := 3
+	for frame in FRAMES:
 		# gdstyle:ignore=quality/await-in-loop
 		await get_tree().process_frame
+		if on_progress.is_valid():
+			on_progress.call(float(frame + 1) / FRAMES)
+	for effect in effects:
+		if is_instance_valid(effect):
+			effect.queue_free()
 	_update_magnet_visuals()
+
+
+## Starts a stone impact and a void break in front of the camera. Their shared
+## materials then compile now instead of on the first hard landing or fall.
+func _spawn_warm_up_effects() -> Array[Node3D]:
+	var forward := -camera.global_basis.z
+	var point := camera.global_position + forward * 2.5
+	var impact := STONE_IMPACT_VFX.new()
+	impact.top_level = true
+	add_child(impact)
+	# Facing the camera, so the fracture mark is drawn too.
+	impact.start(point, -forward, 1.0, 0.0, get_rid())
+	var burst := VOID_BREAK.new()
+	burst.top_level = true
+	add_child(burst)
+	burst.burst(point, Vector3.ZERO, 0.4, VOID_BREAK_DURATION)
+	return [impact, burst]
 
 
 ## Places the ball at an authored spawn and makes reset return there. The shell

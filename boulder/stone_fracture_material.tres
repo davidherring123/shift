@@ -1,0 +1,8 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://dj70dcws26scv"]
+
+[ext_resource type="Texture2D" uid="uid://c4r8pptavhg4j" path="res://boulder/stone_fracture.svg" id="1_bwa54"]
+
+[resource]
+transparency = 1
+albedo_texture = ExtResource("1_bwa54")
+normal_enabled = true

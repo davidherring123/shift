@@ -1,7 +1,11 @@
 extends Node3D
 
-const FRACTURE := preload("res://boulder/stone_fracture.svg")
-const SLATE := preload("res://assets/props/boulder/textures/slate_boulder.png")
+# Shared, authored materials: the web build compiles a shader on its first draw
+# and drops it once no material uses it, so per-impact materials made every hard
+# landing stall. The ball draws one effect behind the loading screen to compile
+# them up front.
+const CHIP_MATERIAL := preload("res://boulder/stone_chip_material.tres")
+const FRACTURE_MATERIAL := preload("res://boulder/stone_fracture_material.tres")
 const CHIP_LIFETIME := 4.0
 
 static var _crater_normal: ImageTexture
@@ -50,10 +54,7 @@ func start(
 	var mesh := SphereMesh.new()
 	mesh.radial_segments = 5
 	mesh.rings = 2
-	var material := StandardMaterial3D.new()
-	material.albedo_texture = SLATE
-	material.roughness = 0.94
-	mesh.material = material
+	mesh.material = CHIP_MATERIAL
 	for i in range(roundi(lerpf(3.0, 7.0, strength))):
 		var chip := MeshInstance3D.new()
 		chip.mesh = mesh
@@ -76,12 +77,10 @@ func _add_mark(width: float) -> void:
 		mark.name = "Fracture"
 		var plane := PlaneMesh.new()
 		plane.size = Vector2.ONE * width
-		var material := StandardMaterial3D.new()
-		material.albedo_texture = FRACTURE
-		material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-		material.roughness = 1.0
-		material.normal_enabled = true
-		material.normal_texture = _crater_normal
+		# The crater normal is generated, so the shared material gets it at runtime.
+		var material: StandardMaterial3D = FRACTURE_MATERIAL
+		if material.normal_texture == null:
+			material.normal_texture = _crater_normal
 		plane.material = material
 		mark.mesh = plane
 		mark.position.y = 0.012
@@ -90,7 +89,7 @@ func _add_mark(width: float) -> void:
 		return
 	var decal := Decal.new()
 	decal.name = "Fracture"
-	decal.texture_albedo = FRACTURE
+	decal.texture_albedo = FRACTURE_MATERIAL.albedo_texture
 	decal.texture_normal = _crater_normal
 	decal.size = Vector3(width, 0.24, width)
 	decal.normal_fade = 0.45

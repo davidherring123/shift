@@ -46,3 +46,9 @@ custom_minimum_size = Vector2(360, 12)
 layout_mode = 2
 value = 40.0
 show_percentage = false
+
+[node name="StatusLabel" type="Label" parent="Center/Content" unique_id=865767360]
+modulate = Color(1, 1, 1, 0.7)
+layout_mode = 2
+text = "Preparing shaders..."
+horizontal_alignment = 1

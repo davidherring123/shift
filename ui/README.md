@@ -12,7 +12,7 @@ loading, tree pausing, mouse capture, and when each overlay is shown.
 | `ui/main_menu/main_menu.tscn` | Full-rect Control with scene-authored panel pages and catalog-driven level rows, pinned lower-left. |
 | `ui/main_menu/main_menu_backdrop.tscn` | Menu-only 3D platform, sky, lighting, and orbiting camera. |
 | `ui/pause_menu.tscn` | Hidden-by-default pause overlay with Resume/Restart/Main Menu. |
-| `ui/loading_screen.tscn` | Hidden-by-default opaque overlay with "Loading..." and a progress bar. |
+| `ui/loading_screen.tscn` | Hidden-by-default opaque overlay with "Loading...", a progress bar, and a phase status line. |
 | `ui/run_stats.tscn` | Bottom-left HUD readout of ball speed (m/s) and level time. The shell calls `start(ball)` when play begins and `stop()` when victory starts or the level unloads; the clock holds while paused. |
 
 ## Main menu API
@@ -120,15 +120,19 @@ panel style.
 ## Loading screen API
 
 `ui/loading_screen.tscn` authors an opaque background and a centered column with a
-`TitleLabel` and a `ProgressBar` styled by the theme's `ProgressBar` entries. The
-root starts hidden; to preview it, enable **Visible** and reset it before saving.
-`ui/loading_screen.gd` (`class_name LoadingScreen`) only manages visibility and the
-bar:
+`TitleLabel`, a `ProgressBar` styled by the theme's `ProgressBar` entries, and a
+dimmed `StatusLabel` for the current phase. The root starts hidden; to preview
+it, enable **Visible** and reset it before saving. `ui/loading_screen.gd`
+(`class_name LoadingScreen`) only manages visibility, the bar, and the status:
 
-- `open()` shows it with an empty bar; `close()` hides it.
-- `set_progress(ratio)` sets the 0–1 load ratio the bar fills toward.
-- `@export var min_display_time = 1.5` keeps the screen up at least that many
-  seconds so fast loads do not flash; the bar fills no faster than this.
+- `open()` shows it with an empty bar and no status; `close()` hides it.
+- `begin_phase(start, end, status)` gives the next phase the `start`–`end` slice
+  of the bar and shows `status`. `set_progress(ratio)` sets 0–1 progress within
+  that phase. The bar never moves backwards.
+- `present()` awaits one drawn frame, so the bar is on screen before the caller
+  blocks the main thread.
+- `@export var min_display_time = 0.4` keeps the screen up at least that many
+  seconds on Web so fast loads do not flash; native runs do not wait.
   `wait_for_min_display_time()` awaits the remainder.
 
 ## Gameplay shell wiring
@@ -147,12 +151,28 @@ still returns from the level list because no level is playing then. The menus
 never pause, load, or capture the mouse themselves.
 
 `LoadingScreen` is the last child of `Menus`, so it draws over everything. When a
-level is selected or restarted, the shell opens it, requests the definition's
-`scene_path` with `ResourceLoader.load_threaded_request`, and feeds
-`load_threaded_get_status` progress to the bar each frame. After loading it waits
-out the minimum display time before mounting the level, so physics does not run
-behind the screen. It closes the screen
-once the level and player are mounted, or returns to the main menu on failure.
+level is selected or restarted, the shell runs four phases, presenting a frame
+before each so the bar never freezes on a stale value:
+
+| Phase | Bar | Work |
+| --- | --- | --- |
+| Load | 0–60% | `ResourceLoader.load_threaded_request` on `scene_path`, polling progress each frame. Restarting the same level reuses the scene the shell keeps from the last load, so its materials and compiled shaders are not rebuilt. |
+| Instantiate | 60–70% | `PackedScene.instantiate()`. |
+| Mount | 70–80% | Pause the tree, add the level to its host, place the player, show HUD/post-processing. |
+| Warm-up | 80–95% | `LevelWarmUp` (`levels/level_warm_up.gd`) hides the level's geometry, then reveals one shader-set group per frame through a temporary top-down orthographic camera framing the whole level, so WebGL compiles a few shaders per frame instead of the whole level in one long frame, including materials the gameplay camera can't see at spawn. The hidden victory banner is shown under the loading screen meanwhile, so its text compiles too. |
+| Ball warm-up | 95–100% | The ball's `warm_up_visuals()` draws its alternate visuals. |
+
+The minimum display time is waited out after loading and before mounting. The
+tree stays paused from mounting until warm-up ends, so physics and level scripts
+do not run behind the screen. The shell closes the screen once warm-up
+ends, or returns to the main menu on failure. On Web and in debug builds it
+prints one `[load] <level>: load …ms, wait …ms, instantiate …ms, mount …ms,
+warmup (N groups) …ms, total …ms` line per load, plus a `[warmup]` line for
+each warm-up group slower than 250 ms naming its meshes and shaders, for
+profiling from the browser console. During play, `HitchLog` (`ui/debug/hitch_log.gd`)
+prints a `[hitch] frame took …ms, starting …s after <event>` line for any frame of
+250 ms or more, naming the latest event the shell noted (level start, ball
+impact, victim died, victory shown, victory orbit started).
 
 ## Composition
 

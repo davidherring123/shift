@@ -12,6 +12,11 @@ extends Node3D
 const PLAYER_SCENE := preload("res://boulder/ball.tscn")
 const MAIN_MENU_BACKDROP_SCENE := preload("res://ui/main_menu/main_menu_backdrop.tscn")
 const PIXEL_LEVEL_PATH := "res://levels/level_1/level_1.tscn"
+# Loading-bar share of each load phase; shader warm-up fills the rest.
+const LOAD_PHASE_END := 0.6
+const INSTANTIATE_PHASE_END := 0.7
+const MOUNT_PHASE_END := 0.8
+const LEVEL_WARM_UP_END := 0.95
 
 var _current_definition: LevelDefinition
 var _current_level: LevelRoot
@@ -23,6 +28,11 @@ var _victory := false
 var _victory_slide: Tween
 var _victory_pulse: Tween
 var _victims: Dictionary[int, bool] = {}
+# The last loaded level scene stays referenced, so its materials (and the shaders
+# WebGL compiled for them) survive a restart instead of compiling again.
+var _cached_scene_path := ""
+var _cached_scene: PackedScene
+var _hitch_log := HitchLog.new()
 
 @onready var _backdrop_host: Node3D = $MenuBackdropHost
 @onready var _level_host: Node3D = $LevelHost
@@ -55,6 +65,13 @@ func _ready() -> void:
 	get_tree().node_added.connect(_register_victim)
 	get_tree().node_removed.connect(_remove_live_victim)
 	_show_main_menu()
+
+
+func _process(_delta: float) -> void:
+	if _playing:
+		_hitch_log.frame()
+	else:
+		_hitch_log.reset()
 
 
 func _input(event: InputEvent) -> void:
@@ -141,49 +158,111 @@ func _load_level(definition: LevelDefinition) -> void:
 	_loading = true
 	_unload_level()
 	_clear_menu_backdrop()
+	var timings := LoadTimings.new()
 	_loading_screen.open()
-	var packed := await _load_scene_threaded(definition.scene_path)
+	_loading_screen.begin_phase(0.0, LOAD_PHASE_END, "Loading level...")
+	# Without web threads the request below can block, so draw the screen first.
+	await _loading_screen.present()
+	var packed := await _load_level_scene(definition.scene_path)
+	timings.lap("load")
 	await _loading_screen.wait_for_min_display_time()
+	timings.lap("wait")
 	if packed == null:
 		_fail_level_load("Could not load level scene: %s" % definition.scene_path)
 		return
-	var scene := packed.instantiate()
-	var level := scene as LevelRoot
+	var level := await _instantiate_level(packed, definition.scene_path)
+	timings.lap("instantiate")
 	if level == null:
-		scene.queue_free()
-		_fail_level_load("Level root must use LevelRoot: %s" % definition.scene_path)
 		return
 	_current_definition = definition
-	var pixel_render := level.scene_file_path == PIXEL_LEVEL_PATH
-	_pixel_display.visible = pixel_render
-	var host: Node = _pixel_viewport if pixel_render else _level_host
-	host.add_child(level)
-	if pixel_render:
-		_add_world_pixel_pass(level)
-	_current_level = level
-	_current_player = _ensure_player(level)
-	if _current_player == null:
-		_unload_level()
-		_fail_level_load("Level has no player or spawn point: %s" % definition.scene_path)
+	if not await _mount_level(level):
 		return
-	# Compile first-use shaders while the opaque loading screen hides the level.
-	# The HUD and post-processing draw below it, so show them now to warm up
-	# their shaders too.
-	_hud.visible = true
-	_post_processing.visible = not pixel_render
-	if _current_player.has_method("warm_up_visuals"):
-		await _current_player.call("warm_up_visuals")
-		if not is_instance_valid(_current_player):
-			_loading = false
-			return
+	timings.lap("mount")
+	var warm_up_groups := await _warm_up_level()
+	if warm_up_groups < 0:
+		return
+	timings.lap("warmup (%d groups)" % warm_up_groups)
+	timings.report(definition.id)
 	_loading = false
 	_loading_screen.close()
+	_hitch_log.note("level start")
+	if _current_player.has_signal(&"landed"):
+		_current_player.connect(&"landed", _on_player_landed)
 	_playing = true
 	_bind_hud()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	for node in level.find_children("*", "", true, false):
 		_register_victim(node)
 	_refresh_objective()
+
+
+## Instances the level scene, or fails the load and returns null if its root is
+## not a [LevelRoot].
+func _instantiate_level(packed: PackedScene, path: String) -> LevelRoot:
+	_loading_screen.begin_phase(LOAD_PHASE_END, INSTANTIATE_PHASE_END, "Building level...")
+	await _loading_screen.present()
+	var scene := packed.instantiate()
+	var level := scene as LevelRoot
+	if level == null:
+		scene.queue_free()
+		_fail_level_load("Level root must use LevelRoot: %s" % path)
+	return level
+
+
+## Adds the level to its host and places the player. Fails the load and returns
+## false if the level has no player or spawn point.
+func _mount_level(level: LevelRoot) -> bool:
+	_loading_screen.begin_phase(INSTANTIATE_PHASE_END, MOUNT_PHASE_END, "Building level...")
+	await _loading_screen.present()
+	var pixel_render := level.scene_file_path == PIXEL_LEVEL_PATH
+	_pixel_display.visible = pixel_render
+	var host: Node = _pixel_viewport if pixel_render else _level_host
+	# Hold physics and level scripts still behind the loading screen; the shell,
+	# the loading screen, and the warm-up keep running.
+	get_tree().paused = true
+	host.add_child(level)
+	if pixel_render:
+		_add_world_pixel_pass(level)
+	_current_level = level
+	_current_player = _ensure_player(level)
+	if _current_player == null:
+		var path := level.scene_file_path
+		_unload_level()
+		_fail_level_load("Level has no player or spawn point: %s" % path)
+		return false
+	# The HUD and post-processing draw below the loading screen, so show them now
+	# to warm up their shaders too.
+	_hud.visible = true
+	_post_processing.visible = not pixel_render
+	return true
+
+
+## Compiles first-use shaders while the opaque loading screen hides the level.
+## The level's geometry is hidden and then revealed a group per frame (see
+## [LevelWarmUp]), so no single frame compiles the whole level. The first frame
+## draws with the level hidden, so the bar shows this phase before compiling
+## starts. Then the ball warms up its alternate visuals. Returns the number of
+## warm-up groups, or -1 if the player was freed meanwhile.
+func _warm_up_level() -> int:
+	_loading_screen.begin_phase(MOUNT_PHASE_END, LEVEL_WARM_UP_END, "Preparing shaders...")
+	var warm_up := LevelWarmUp.new()
+	warm_up.hide_geometry(_current_level)
+	# The victory banner first appears mid-play; draw it now, under the loading
+	# screen, so its text and outline don't compile when the last victim dies.
+	_victory_panel.show()
+	await _loading_screen.present()
+	await warm_up.run(get_tree(), _loading_screen.set_progress)
+	_victory_panel.hide()
+	if is_instance_valid(_current_player):
+		_loading_screen.begin_phase(LEVEL_WARM_UP_END, 1.0, "Preparing shaders...")
+		if _current_player.has_method("warm_up_visuals"):
+			await _current_player.call("warm_up_visuals", _loading_screen.set_progress)
+	get_tree().paused = false
+	if is_instance_valid(_current_player):
+		return warm_up.get_group_count()
+	warm_up.reveal_all()
+	_loading = false
+	return -1
 
 
 func _bind_hud() -> void:
@@ -209,7 +288,12 @@ func _remove_live_victim(node: Node) -> void:
 		_refresh_objective.call_deferred()
 
 
+func _on_player_landed(_point: Vector3, _normal: Vector3, impulse: float) -> void:
+	_hitch_log.note("impact (impulse %.1f)" % impulse)
+
+
 func _on_victim_died(_killer: Node3D, id: int) -> void:
+	_hitch_log.note("victim died")
 	if _victims.has(id):
 		_victims[id] = true
 		_refresh_objective.call_deferred()
@@ -231,6 +315,7 @@ func _refresh_objective() -> void:
 	_run_stats.stop()
 	_victory_title.position.y = -_victory_panel.size.y * 0.65
 	_victory_panel.show()
+	_hitch_log.note("victory shown")
 	_victory_slide = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_victory_slide.set_pause_mode(Tween.TWEEN_PAUSE_STOP)
 	_victory_slide.tween_property(_victory_title, "position:y", 0.0, 1.05)
@@ -242,6 +327,7 @@ func _finish_victory_intro() -> void:
 	_victory_slide = null
 	_victory = true
 	_current_player.call("begin_victory_orbit")
+	_hitch_log.note("victory orbit started")
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	_victory_pulse = create_tween().set_loops().set_trans(Tween.TRANS_SINE)
 	_victory_pulse.tween_property(_victory_hint, "modulate:a", 0.75, 0.8)
@@ -279,6 +365,14 @@ func _add_world_pixel_pass(level: Node3D) -> void:
 	level.add_child(pixel_pass)
 
 
+## Returns the level scene, reusing the last one when restarting the same level.
+func _load_level_scene(path: String) -> PackedScene:
+	if path != _cached_scene_path or _cached_scene == null:
+		_cached_scene_path = path
+		_cached_scene = await _load_scene_threaded(path)
+	return _cached_scene
+
+
 ## Loads a scene on a background thread, feeding progress to the loading screen
 ## once per frame. Returns null if the request fails.
 func _load_scene_threaded(path: String) -> PackedScene:
@@ -300,6 +394,7 @@ func _load_scene_threaded(path: String) -> PackedScene:
 
 func _fail_level_load(message: String) -> void:
 	push_error(message)
+	get_tree().paused = false
 	_loading = false
 	_loading_screen.close()
 	_current_definition = null
@@ -363,3 +458,25 @@ func _unload_level() -> void:
 	_playing = false
 	_hud.visible = false
 	_post_processing.visible = false
+
+
+## Times each level-load phase and prints one summary line on web and in debug
+## builds, so web loads (including release uploads) can be profiled from the
+## browser console.
+class LoadTimings:
+	var _start_usec := Time.get_ticks_usec()
+	var _last_usec := _start_usec
+	var _parts := PackedStringArray()
+
+	func lap(phase: String) -> void:
+		var now := Time.get_ticks_usec()
+		_parts.append("%s %dms" % [phase, (now - _last_usec) / 1000])
+		_last_usec = now
+
+	func report(level_id: String) -> void:
+		if not (OS.is_debug_build() or OS.has_feature("web")):
+			return
+		var total_msec := (Time.get_ticks_usec() - _start_usec) / 1000
+		# Load profiling is read from the browser console.
+		# gdstyle:ignore=quality/no-debug-print
+		print("[load] %s: %s, total %dms" % [level_id, ", ".join(_parts), total_msec])
