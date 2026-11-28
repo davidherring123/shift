@@ -12,7 +12,7 @@ in the editor. There is no custom level format or loader to update.
 | `levels/level_root.gd` | `LevelRoot` contract shared by authored levels and the gameplay shell. |
 | `levels/level_definition.gd` | `LevelDefinition` resource: stable `id`, `title`, `description`, `scene_path`. |
 | `levels/level_catalog.gd` | `LevelCatalog` resource: ordered `definitions` plus lookup and validation helpers. |
-| `levels/level_catalog.tres` | The menu catalog, currently ordered `level_0`, `level_1`, `level_2`, `level_test_cavern`. |
+| `levels/level_catalog.tres` | The menu catalog, currently ordered `level_0`, `level_1`, `level_2`, `level_spiral`, `level_test_cavern`. |
 | `levels/<name>/<name>.tscn` | Each authored level's scene in its own folder. |
 | `levels/<name>/<name>.tres` | The level's `LevelDefinition`, alongside its scene. |
 | `levels/level_template.tscn` | Standalone-playable starting point with a `SpawnPoint`, `Objects` container, ball, platform, and lighting. |
@@ -71,6 +71,10 @@ levels/
   level_2/
     level_2.tscn
     level_2.tres
+  level_spiral/
+    level_spiral.tscn
+    level_spiral.tres
+    spiral_environment.tres
   level_test_cavern/
     level_test_cavern.tscn
     level_test_cavern.tres

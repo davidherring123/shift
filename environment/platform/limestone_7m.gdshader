@@ -1,5 +1,10 @@
 shader_type spatial;
 
+// Half the footprint width; the defaults match the 7 m square tile.
+uniform float half_size = 3.5;
+// Flat-topped octagon with flats facing ±X and ±Z, used by octagon platforms.
+uniform bool octagon = false;
+
 varying vec3 local_position;
 varying vec3 local_normal;
 varying vec3 view_x;
@@ -20,8 +25,12 @@ float noise21(vec2 p) {
 // A single limestone surface with a shallow perimeter groove.
 float border_distance(vec2 p) {
 	vec2 shift = vec2(noise21(p * 9.0), noise21(p.yx * 10.0 + 7.0)) - 0.5;
-	vec2 q = p + shift * 0.028;
-	return max(abs(q.x), abs(q.y)) - 3.24;
+	vec2 q = abs(p + shift * 0.028);
+	float extent = max(q.x, q.y);
+	if (octagon) {
+		extent = max(extent, (q.x + q.y) * 0.70710678);
+	}
+	return extent - (half_size - 0.26);
 }
 
 float relief(vec2 p) {
@@ -51,21 +60,24 @@ void vertex() {
 	view_x = MODELVIEW_NORMAL_MATRIX[0];
 	view_y = MODELVIEW_NORMAL_MATRIX[1];
 	view_z = MODELVIEW_NORMAL_MATRIX[2];
-	vec3 p = VERTEX;
-	// A small bevel keeps the silhouette solid; the fracture detail lives in the stone surface.
-	float radius = 0.075 + rock_noise(p * 5.0) * 0.022;
-	vec3 core = vec3(3.5, 0.5, 3.5) - vec3(radius);
-	vec3 nearest = clamp(p, -core, core);
-	VERTEX = nearest + normalize(p - nearest) * radius;
-	// Small, scattered chips interrupt the bevel without making the whole side wavy.
-	vec2 rim = smoothstep(vec2(3.36), vec2(3.50), abs(p.xz));
-	vec2 chips = vec2(
-		rock_noise(vec3(p.z * 7.3, p.y * 5.0, p.x + 11.0)),
-		rock_noise(vec3(p.x * 7.3, p.y * 5.0, p.z - 13.0))
-	);
-	chips = smoothstep(vec2(0.52), vec2(0.83), chips) * rim;
-	VERTEX.xz -= sign(p.xz) * chips * 0.062;
-	VERTEX.y -= smoothstep(0.32, 0.50, p.y) * max(chips.x, chips.y) * 0.026;
+	// Octagon meshes are flat-shaded prisms with no subdivisions to bevel.
+	if (!octagon) {
+		vec3 p = VERTEX;
+		// A small bevel keeps the silhouette solid; the fracture detail lives in the stone surface.
+		float radius = 0.075 + rock_noise(p * 5.0) * 0.022;
+		vec3 core = vec3(half_size, 0.5, half_size) - vec3(radius);
+		vec3 nearest = clamp(p, -core, core);
+		VERTEX = nearest + normalize(p - nearest) * radius;
+		// Small, scattered chips interrupt the bevel without making the whole side wavy.
+		vec2 rim = smoothstep(vec2(half_size - 0.14), vec2(half_size), abs(p.xz));
+		vec2 chips = vec2(
+			rock_noise(vec3(p.z * 7.3, p.y * 5.0, p.x + 11.0)),
+			rock_noise(vec3(p.x * 7.3, p.y * 5.0, p.z - 13.0))
+		);
+		chips = smoothstep(vec2(0.52), vec2(0.83), chips) * rim;
+		VERTEX.xz -= sign(p.xz) * chips * 0.062;
+		VERTEX.y -= smoothstep(0.32, 0.50, p.y) * max(chips.x, chips.y) * 0.026;
+	}
 }
 
 void fragment() {
