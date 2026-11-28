@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://quha41c6wjp8"]
+
+[ext_resource type="Script" uid="uid://ces3e6twuabwj" path="res://environment/platform/octagon_platform.gd" id="1_oqoul"]
+[ext_resource type="Resource" uid="uid://cf3t1vdkwyfcj" path="res://boulder/stone_impact_response.tres" id="2_r3kys"]
+
+[node name="OctagonPlatform" type="StaticBody3D" unique_id=472512084]
+script = ExtResource("1_oqoul")
+impact_response = ExtResource("2_r3kys")
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1313222983]
+layers = 3
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1695977165]
