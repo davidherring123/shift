@@ -81,6 +81,24 @@ frames_per_second = 20.0
 frame_step = 2
 pulse_strength = 0.3
 
+[sub_resource type="Resource" id="Resource_c2l0g"]
+resource_local_to_scene = true
+script = ExtResource("9_kxxg5")
+light_energy = 8.5
+light_range = 32.0
+frames_per_second = 20.0
+frame_step = 2
+pulse_strength = 0.3
+
+[sub_resource type="Resource" id="Resource_nbugl"]
+resource_local_to_scene = true
+script = ExtResource("9_kxxg5")
+light_energy = 8.5
+light_range = 32.0
+frames_per_second = 20.0
+frame_step = 2
+pulse_strength = 0.3
+
 [node name="LevelSpiral" type="Node3D" unique_id=991895023]
 script = ExtResource("1_6fb2r")
 player_path = NodePath("Ball")
@@ -136,6 +154,14 @@ settings = SubResource("Resource_spgm7")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.0226, 30.79914, -12.74695)
 across_flats = 2.0
 
+[node name="PerchLeftDeck" parent="StaticLevel" unique_id=581586199 instance=ExtResource("5_f1fgl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.19417, 30.79914, -9.91852)
+across_flats = 2.0
+
+[node name="PerchRightDeck" parent="StaticLevel" unique_id=1830028960 instance=ExtResource("5_f1fgl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.85103, 30.79914, -15.57538)
+across_flats = 2.0
+
 [node name="StartBrazier" parent="StaticLevel" unique_id=40059626 instance=ExtResource("8_xuvhc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65558, 50, 6.41115)
 settings = SubResource("Resource_xuvhc")
@@ -147,6 +173,14 @@ settings = SubResource("Resource_kxxg5")
 [node name="SecondBrazier" parent="StaticLevel" unique_id=2134024324 instance=ExtResource("8_xuvhc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.48655, 41.15313, -55.03857)
 settings = SubResource("Resource_oiatf")
+
+[node name="PerchLeftBrazier" parent="StaticLevel" unique_id=1696442646 instance=ExtResource("8_xuvhc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.19417, 31.29914, -9.91852)
+settings = SubResource("Resource_c2l0g")
+
+[node name="PerchRightBrazier" parent="StaticLevel" unique_id=1002016722 instance=ExtResource("8_xuvhc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.85103, 31.29914, -15.57538)
+settings = SubResource("Resource_nbugl")
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1956669730]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 51.5, 0)
