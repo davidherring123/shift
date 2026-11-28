@@ -7,7 +7,8 @@
 [ext_resource type="Script" uid="uid://b67eape2j54ff" path="res://levels/level_catalog.gd" id="5_532im"]
 [ext_resource type="Resource" uid="uid://dolkoxyp4yynl" path="res://levels/level_spiral/level_spiral.tres" id="5_kt221"]
 [ext_resource type="Resource" uid="uid://bjtqthb4fokyj" path="res://levels/level_test_cavern/level_test_cavern.tres" id="6_kt221"]
+[ext_resource type="Resource" uid="uid://b6p4c244710dk" path="res://levels/level_speedway/level_speedway.tres" id="6_vd1n6"]
 
 [resource]
 script = ExtResource("5_532im")
-definitions = Array[ExtResource("1_wbvic")]([ExtResource("2_1lcab"), ExtResource("3_wbvic"), ExtResource("4_1lcab"), ExtResource("5_kt221"), ExtResource("6_kt221")])
+definitions = Array[ExtResource("1_wbvic")]([ExtResource("2_1lcab"), ExtResource("3_wbvic"), ExtResource("4_1lcab"), ExtResource("5_kt221"), ExtResource("6_vd1n6"), ExtResource("6_kt221")])
