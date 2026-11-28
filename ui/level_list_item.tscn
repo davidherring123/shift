@@ -42,3 +42,4 @@ use_parent_material = true
 layout_mode = 2
 theme_type_variation = &"ItemTitleLabel"
 text = "Level title"
+uppercase = true

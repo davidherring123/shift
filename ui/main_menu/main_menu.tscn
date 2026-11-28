@@ -61,7 +61,7 @@ custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"PrimaryButton"
-text = "Play"
+text = "PLAY"
 
 [node name="QuitButton" type="Button" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/MainPage" unique_id=812208018]
 material = ExtResource("5_3c04x")
@@ -69,7 +69,7 @@ custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"QuietButton"
-text = "Quit"
+text = "QUIT"
 
 [node name="MainFooter" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/MainPage" unique_id=498380877]
 layout_mode = 2
@@ -77,6 +77,7 @@ theme_type_variation = &"FooterLabel"
 text = "Enter / A to select"
 horizontal_alignment = 1
 autowrap_mode = 3
+uppercase = true
 
 [node name="LevelPage" type="VBoxContainer" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body" parent_id_path=PackedInt32Array(292870939, 262398431) index="1" unique_id=619288731]
 visible = false
@@ -98,6 +99,7 @@ layout_mode = 2
 theme_type_variation = &"MutedLabel"
 text = "No levels are available yet."
 autowrap_mode = 3
+uppercase = true
 
 [node name="BackButton" type="Button" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/LevelPage" unique_id=489420494]
 material = ExtResource("5_3c04x")
@@ -105,7 +107,7 @@ custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"QuietButton"
-text = "Back"
+text = "BACK"
 
 [node name="LevelFooter" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/LevelPage" unique_id=555587230]
 layout_mode = 2
@@ -113,6 +115,7 @@ theme_type_variation = &"FooterLabel"
 text = "Esc / B to go back"
 horizontal_alignment = 1
 autowrap_mode = 3
+uppercase = true
 
 [node name="SideSpacer" type="Control" parent="Margin/LayoutLower/BottomRow" unique_id=211168192]
 layout_mode = 2

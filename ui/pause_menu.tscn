@@ -54,7 +54,7 @@ custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"PrimaryButton"
-text = "Resume"
+text = "RESUME"
 
 [node name="RestartButton" type="Button" parent="Margin/Center/MenuPanel/Margin/Content/Body" parent_id_path=PackedInt32Array(292870939, 262398431) index="1" unique_id=825483209]
 material = ExtResource("4_avurv")
@@ -62,7 +62,7 @@ custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"QuietButton"
-text = "Restart Level"
+text = "RESTART LEVEL"
 
 [node name="MainMenuButton" type="Button" parent="Margin/Center/MenuPanel/Margin/Content/Body" parent_id_path=PackedInt32Array(292870939, 262398431) index="2" unique_id=420719347]
 material = ExtResource("4_avurv")
@@ -70,7 +70,7 @@ custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"QuietButton"
-text = "Main Menu"
+text = "MAIN MENU"
 
 [node name="Footer" type="Label" parent="Margin/Center/MenuPanel/Margin/Content/Body" parent_id_path=PackedInt32Array(292870939, 262398431) index="3" unique_id=1251958650]
 layout_mode = 2
@@ -78,5 +78,6 @@ theme_type_variation = &"FooterLabel"
 text = "Esc / B to resume"
 horizontal_alignment = 1
 autowrap_mode = 3
+uppercase = true
 
 [editable path="Margin/Center/MenuPanel"]
