@@ -1,6 +1,8 @@
 # Physics design
 
-- **Firelight clarity:** brazier lights use volumetric fog energy 0.05 to avoid an orange haze, attenuation 0.65 for stronger ground illumination away from the source, and a softer amber `(1, 0.65, 0.32)` to preserve surface detail.
+- **Firelight clarity:** brazier lights use attenuation 0.65 for stronger ground illumination away from the source, and a softer amber `(1, 0.65, 0.32)` to preserve surface detail.
+
+- **No volumetric fog:** the cavern environment keeps volumetric fog off because the web build's Compatibility renderer does not support it; the cavern's look comes from regular depth fog instead. Lights still carry `light_volumetric_fog_energy` values, but they have no effect while volumetric fog is off.
 
 - **Brazier light tuning:** `BrazierSettings.light_energy` sets the pulse's base brightness, and `light_range` sets its reach. The shared brazier preset uses energy 7.5 and range 6 m for stronger pools of firelight. Changes preview in the editor through the tool script. The large selection outline includes the light volume, so reducing range also reduces illumination reach. Settings are local to scene instances.
 
