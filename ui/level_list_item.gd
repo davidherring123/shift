@@ -8,15 +8,22 @@ signal level_chosen(definition: LevelDefinition)
 
 var definition: LevelDefinition
 var index: int = 0
+var _hovered := false
 
 @onready var _index_label: Label = $Margin/Row/Index
 @onready var _title_label: Label = $Margin/Row/Text/Title
 @onready var _description_label: Label = $Margin/Row/Text/Description
+@onready var _content: Control = $Margin
 
 
 func _ready() -> void:
 	pressed.connect(_on_pressed)
+	mouse_entered.connect(_set_hovered.bind(true))
+	mouse_exited.connect(_set_hovered.bind(false))
+	focus_entered.connect(_update_highlight)
+	focus_exited.connect(_update_highlight)
 	_apply()
+	_update_highlight()
 
 
 ## Sets the row content. Safe to call before or after the node enters the tree.
@@ -39,6 +46,18 @@ func _apply() -> void:
 	_description_label.text = definition.description
 	_description_label.visible = not definition.description.is_empty()
 	tooltip_text = definition.description
+
+
+func _set_hovered(value: bool) -> void:
+	_hovered = value
+	_update_highlight()
+
+
+## Draws the row's labels black while it is hovered or focused, so the shared
+## knockout material cuts them out of the white highlight like button text.
+func _update_highlight() -> void:
+	var highlighted := not disabled and (_hovered or has_focus())
+	_content.modulate = Color.BLACK if highlighted else Color.WHITE
 
 
 func _on_pressed() -> void:

@@ -5,7 +5,8 @@ loading, tree pausing, mouse capture, and when each overlay is shown.
 
 | Path | Purpose |
 | --- | --- |
-| `ui/shift_theme.tres` | Dark shared Theme: buttons, labels, panel, spacings, type variations. |
+| `ui/shift_theme.tres` | Shared VHS Theme: Home Video pixel font, square text-only buttons, labels, panel, spacings, type variations. |
+| `ui/knockout_text.gdshader`, `ui/knockout_text_material.tres` | Button material: on hover/focus the button fills white and its black text is cut out to show the screen behind it. |
 | `ui/main_menu/menu_panel.tscn` | Reusable padded panel with title, subtitle, divider, and body column. |
 | `ui/main_menu/menu_panel_style.tres` | Translucent panel style used only by the main menu so the 3D backdrop shows through. |
 | `ui/level_list_item.tscn` | Focusable catalog row: index, title, description, chevron. |
@@ -173,6 +174,23 @@ profiling from the browser console. During play, `HitchLog` (`ui/debug/hitch_log
 prints a `[hitch] frame took …ms, starting …s after <event>` line for any frame of
 250 ms or more, naming the latest event the shell noted (level start, ball
 impact, victim died, victory shown, victory orbit started).
+
+## Buttons and font
+
+The theme's default font is `assets/fonts/HomeVideo` (Home Video by GGBotNet, CC0;
+a 20 px monospaced pixel font, imported without antialiasing, hinting, or
+subpixel positioning). Keep font sizes at multiples of 20 so glyphs stay on whole
+pixels.
+
+Every button is plain white text with no box. Hover, focus, and pressed fill
+the button with square white and draw the text pure black; each button's
+`material` is `knockout_text_material.tres`, which swaps pure-black pixels for
+the screen behind the button, so the text reads as see-through. Without the
+material the text falls back to black on white. `PrimaryButton`, `QuietButton`,
+and `LevelItemButton` are kept as variations but inherit the base `Button` look.
+New buttons need the material set in their scene. `LevelListItem` carries the
+material with `use_parent_material` on its labels and modulates its `Margin` to
+black while hovered or focused, so the row's labels are cut out the same way.
 
 ## Composition
 

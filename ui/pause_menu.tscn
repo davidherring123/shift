@@ -3,6 +3,7 @@
 [ext_resource type="Theme" uid="uid://cn8wtju33nwd2" path="res://ui/shift_theme.tres" id="1_ejwgg"]
 [ext_resource type="Script" uid="uid://b1lo78k525efs" path="res://ui/pause_menu.gd" id="2_fob5h"]
 [ext_resource type="PackedScene" uid="uid://bhwy2oqj05mrr" path="res://ui/main_menu/menu_panel.tscn" id="3_fob5h"]
+[ext_resource type="Material" uid="uid://mpvjsqp63lmf" path="res://ui/knockout_text_material.tres" id="4_avurv"]
 
 [node name="PauseMenu" type="Control" unique_id=979073813]
 process_mode = 3
@@ -52,6 +53,7 @@ text = "PAUSED"
 text = "The ball can wait."
 
 [node name="ResumeButton" type="Button" parent="Margin/Center/MenuPanel/Margin/Content/Body" parent_id_path=PackedInt32Array(292870939, 262398431) index="0" unique_id=734711955]
+material = ExtResource("4_avurv")
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -59,6 +61,7 @@ theme_type_variation = &"PrimaryButton"
 text = "Resume"
 
 [node name="RestartButton" type="Button" parent="Margin/Center/MenuPanel/Margin/Content/Body" parent_id_path=PackedInt32Array(292870939, 262398431) index="1" unique_id=825483209]
+material = ExtResource("4_avurv")
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -66,6 +69,7 @@ theme_type_variation = &"QuietButton"
 text = "Restart Level"
 
 [node name="MainMenuButton" type="Button" parent="Margin/Center/MenuPanel/Margin/Content/Body" parent_id_path=PackedInt32Array(292870939, 262398431) index="2" unique_id=420719347]
+material = ExtResource("4_avurv")
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
