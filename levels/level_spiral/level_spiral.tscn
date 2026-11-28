@@ -12,49 +12,49 @@
 [ext_resource type="PackedScene" uid="uid://c5ufd3cn6mcq6" path="res://boulder/ball.tscn" id="10_oiatf"]
 [ext_resource type="PackedScene" uid="uid://b6aj6eaagpt02" path="res://characters/victim/victim.tscn" id="11_c2l0g"]
 
-[sub_resource type="Resource" id="Resource_nbugl"]
+[sub_resource type="Resource" id="Resource_2naup"]
 resource_local_to_scene = true
 script = ExtResource("7_spgm7")
 incline_degrees = 15.0
 width = 6.0
 length = 14.0
 
-[sub_resource type="Resource" id="Resource_1a0d4"]
+[sub_resource type="Resource" id="Resource_mqfu7"]
 resource_local_to_scene = true
 script = ExtResource("7_spgm7")
 incline_degrees = 20.0
 width = 6.0
 length = 14.0
 
-[sub_resource type="Resource" id="Resource_xb1ah"]
+[sub_resource type="Resource" id="Resource_ckdwp"]
 resource_local_to_scene = true
 script = ExtResource("7_spgm7")
 incline_degrees = 28.0
 width = 6.0
 length = 21.0
 
-[sub_resource type="Resource" id="Resource_2naup"]
+[sub_resource type="Resource" id="Resource_f1fgl"]
 resource_local_to_scene = true
 script = ExtResource("7_spgm7")
 incline_degrees = 14.0
 width = 6.0
 length = 3.0
 
-[sub_resource type="Resource" id="Resource_mqfu7"]
+[sub_resource type="Resource" id="Resource_bbuw8"]
 resource_local_to_scene = true
 script = ExtResource("7_spgm7")
 incline_degrees = 10.0
 width = 6.0
 length = 3.0
 
-[sub_resource type="Resource" id="Resource_ckdwp"]
+[sub_resource type="Resource" id="Resource_spgm7"]
 resource_local_to_scene = true
 script = ExtResource("7_spgm7")
 incline_degrees = 24.0
 width = 6.0
 length = 4.0
 
-[sub_resource type="Resource" id="Resource_r1e06"]
+[sub_resource type="Resource" id="Resource_xuvhc"]
 resource_local_to_scene = true
 script = ExtResource("9_kxxg5")
 light_energy = 8.5
@@ -63,7 +63,7 @@ frames_per_second = 20.0
 frame_step = 2
 pulse_strength = 0.3
 
-[sub_resource type="Resource" id="Resource_ccdwu"]
+[sub_resource type="Resource" id="Resource_kxxg5"]
 resource_local_to_scene = true
 script = ExtResource("9_kxxg5")
 light_energy = 8.5
@@ -72,7 +72,7 @@ frames_per_second = 20.0
 frame_step = 2
 pulse_strength = 0.3
 
-[sub_resource type="Resource" id="Resource_43adp"]
+[sub_resource type="Resource" id="Resource_oiatf"]
 resource_local_to_scene = true
 script = ExtResource("9_kxxg5")
 light_energy = 8.5
@@ -98,52 +98,55 @@ environment = ExtResource("3_mqfu7")
 
 [node name="StartDeck" parent="StaticLevel" unique_id=472512084 instance=ExtResource("5_f1fgl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 49.5, 0)
+across_flats = 14.48528
 
 [node name="Slope1" parent="StaticLevel" unique_id=1366643647 instance=ExtResource("6_bbuw8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50, -3.5)
-settings = SubResource("Resource_nbugl")
-
-[node name="FirstDeck" parent="StaticLevel" unique_id=333875742 instance=ExtResource("5_f1fgl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 45.74871, -21)
-
-[node name="Slope2" parent="StaticLevel" unique_id=1022752092 instance=ExtResource("6_bbuw8")]
-transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 2.474874, 46.24871, -23.474874)
-settings = SubResource("Resource_1a0d4")
-
-[node name="SecondDeck" parent="StaticLevel" unique_id=215711052 instance=ExtResource("5_f1fgl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.849242, 40.65313, -35.849243)
-
-[node name="Slope3" parent="StaticLevel" unique_id=2104362 instance=ExtResource("6_bbuw8")]
-transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 17.324116, 41.15313, -33.37437)
-settings = SubResource("Resource_xb1ah")
-
-[node name="Dip" parent="StaticLevel" unique_id=1323006546 instance=ExtResource("6_bbuw8")]
-transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 32.17336, 29.98723, -18.52513)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 50, -7.24264)
 settings = SubResource("Resource_2naup")
 
-[node name="Rise" parent="StaticLevel" unique_id=325458296 instance=ExtResource("6_bbuw8")]
-transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 36.416, 29.76822, -14.28249)
+[node name="FirstDeck" parent="StaticLevel" unique_id=333875742 instance=ExtResource("5_f1fgl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 45.74871, -28.48528)
+across_flats = 14.48528
+
+[node name="Slope2" parent="StaticLevel" unique_id=1022752092 instance=ExtResource("6_bbuw8")]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 5.12132, 46.24871, -33.6066)
 settings = SubResource("Resource_mqfu7")
 
-[node name="Kicker" parent="StaticLevel" unique_id=2004351439 instance=ExtResource("6_bbuw8")]
-transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 39.24443, 31.54914, -11.45406)
+[node name="SecondDeck" parent="StaticLevel" unique_id=215711052 instance=ExtResource("5_f1fgl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.14214, 40.65313, -48.62742)
+across_flats = 14.48528
+
+[node name="Slope3" parent="StaticLevel" unique_id=2104362 instance=ExtResource("6_bbuw8")]
+transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 25.26346, 41.15313, -43.5061)
 settings = SubResource("Resource_ckdwp")
 
+[node name="Dip" parent="StaticLevel" unique_id=1323006546 instance=ExtResource("6_bbuw8")]
+transform = Transform3D(-0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, -0.70710677, 40.1127, 29.98723, -28.65685)
+settings = SubResource("Resource_f1fgl")
+
+[node name="Rise" parent="StaticLevel" unique_id=325458296 instance=ExtResource("6_bbuw8")]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 44.35534, 29.76822, -24.41421)
+settings = SubResource("Resource_bbuw8")
+
+[node name="Kicker" parent="StaticLevel" unique_id=2004351439 instance=ExtResource("6_bbuw8")]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 47.18377, 31.54914, -21.58578)
+settings = SubResource("Resource_spgm7")
+
 [node name="PerchDeck" parent="StaticLevel" unique_id=2015427744 instance=ExtResource("5_f1fgl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.08326, 30.79914, -2.61523)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.0226, 30.79914, -12.74695)
 across_flats = 2.0
 
 [node name="StartBrazier" parent="StaticLevel" unique_id=40059626 instance=ExtResource("8_xuvhc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1098, 50, 2.6793)
-settings = SubResource("Resource_r1e06")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65558, 50, 6.41115)
+settings = SubResource("Resource_xuvhc")
 
 [node name="FirstBrazier" parent="StaticLevel" unique_id=1556187346 instance=ExtResource("8_xuvhc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6793, 46.24871, -22.1098)
-settings = SubResource("Resource_ccdwu")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.41115, 46.24871, -31.14087)
+settings = SubResource("Resource_kxxg5")
 
 [node name="SecondBrazier" parent="StaticLevel" unique_id=2134024324 instance=ExtResource("8_xuvhc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.7394, 41.15313, -38.5285)
-settings = SubResource("Resource_43adp")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.48655, 41.15313, -55.03857)
+settings = SubResource("Resource_oiatf")
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1956669730]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 51.5, 0)
@@ -154,10 +157,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 51.5, 0)
 [node name="Victims" type="Node3D" parent="." unique_id=731014782]
 
 [node name="FirstVictim" parent="Victims" unique_id=2133358418 instance=ExtResource("11_c2l0g")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 46.24871, -21)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 46.24871, -28.48528)
 
 [node name="SecondVictim" parent="Victims" unique_id=1086757008 instance=ExtResource("11_c2l0g")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.849242, 41.15313, -35.849243)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.14214, 41.15313, -48.62742)
 
 [node name="PerchVictim" parent="Victims" unique_id=366778398 instance=ExtResource("11_c2l0g")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.08326, 31.29914, -2.61523)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.0226, 31.29914, -12.74695)
