@@ -29,14 +29,6 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 14
 
-[node name="Index" type="Label" parent="Margin/Row" unique_id=1441190272]
-use_parent_material = true
-custom_minimum_size = Vector2(28, 0)
-layout_mode = 2
-theme_type_variation = &"IndexLabel"
-text = "00"
-vertical_alignment = 1
-
 [node name="Text" type="VBoxContainer" parent="Margin/Row" unique_id=730624336]
 use_parent_material = true
 layout_mode = 2
@@ -50,12 +42,3 @@ use_parent_material = true
 layout_mode = 2
 theme_type_variation = &"ItemTitleLabel"
 text = "Level title"
-
-[node name="Chevron" type="Label" parent="Margin/Row" unique_id=1875342320]
-use_parent_material = true
-custom_minimum_size = Vector2(20, 0)
-layout_mode = 2
-theme_type_variation = &"MutedLabel"
-text = "›"
-horizontal_alignment = 2
-vertical_alignment = 1

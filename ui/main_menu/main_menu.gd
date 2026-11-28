@@ -36,7 +36,7 @@ const DEFAULT_CATALOG := preload("res://levels/level_catalog.tres")
 ## width is the maximum, so wider windows keep the designed size.
 @export_range(200, 800, 1) var panel_min_width: int = 280
 ## Vertical space reserved for panel chrome above and below the level scroll:
-## title, section heading, Back button, footer, and separations.
+## title, Back button, footer, and separations.
 @export_range(0, 600, 1) var level_page_chrome_height: float = 270.0
 ## Shortest level list height on small windows.
 @export_range(80, 600, 1) var scroll_min_height: float = 120.0

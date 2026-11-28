@@ -10,7 +10,6 @@ var definition: LevelDefinition
 var index: int = 0
 var _hovered := false
 
-@onready var _index_label: Label = $Margin/Row/Index
 @onready var _title_label: Label = $Margin/Row/Text/Title
 @onready var _content: Control = $Margin
 
@@ -38,7 +37,6 @@ func _apply() -> void:
 		disabled = true
 		_title_label.text = "Missing level"
 		return
-	_index_label.text = "%02d" % (index + 1)
 	_title_label.text = definition.title if not definition.title.is_empty() else definition.id
 
 

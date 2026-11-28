@@ -9,7 +9,7 @@ loading, tree pausing, mouse capture, and when each overlay is shown.
 | `ui/knockout_text.gdshader`, `ui/knockout_text_material.tres` | Button material: on hover/focus the button fills white and its black text is cut out to show the screen behind it. |
 | `ui/main_menu/menu_panel.tscn` | Reusable padded panel with title, divider, and body column. |
 | `ui/main_menu/menu_panel_style.tres` | Translucent panel style used only by the main menu so the 3D backdrop shows through. |
-| `ui/level_list_item.tscn` | Focusable catalog row: index, title, chevron. Level descriptions are not shown. |
+| `ui/level_list_item.tscn` | Focusable catalog row showing the level title only. |
 | `ui/main_menu/main_menu.tscn` | Full-rect Control with scene-authored panel pages and catalog-driven level rows, pinned lower-left. |
 | `ui/main_menu/main_menu_backdrop.tscn` | Menu-only 3D platform, sky, lighting, and orbiting camera. |
 | `ui/pause_menu.tscn` | Hidden-by-default pause overlay with Resume/Restart/Main Menu. |
