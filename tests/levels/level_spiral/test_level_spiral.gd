@@ -48,7 +48,7 @@ func _run() -> void:
 	]:
 		var victim := level.get_node("Victims/" + pair[0]) as Node3D
 		var deck := course.get_node(pair[1]) as OctagonPlatform
-		var top := deck.global_position.y + deck.thickness * 0.5
+		var top := deck.global_position.y + deck.settings.thickness * 0.5
 		_check(is_equal_approx(victim.global_position.y, top), "%s stands on %s" % pair)
 	level.free()
 	quit(1 if failures else 0)
@@ -61,9 +61,12 @@ func _low_edge(slope: Node) -> Vector3:
 # The point must be on the deck's top surface, at the middle of one of its flats.
 func _check_on_flat(deck: OctagonPlatform, point: Vector3, label: String) -> void:
 	var local := point - deck.global_position
-	_check(is_equal_approx(local.y, deck.thickness * 0.5), label + " meets the deck top")
+	_check(is_equal_approx(local.y, deck.settings.thickness * 0.5), label + " meets the deck top")
 	var flat := Vector2(local.x, local.z)
-	_check(is_equal_approx(flat.length(), deck.across_flats * 0.5), label + " is on a flat")
+	_check(
+		is_equal_approx(flat.length(), deck.settings.across_flats * 0.5),
+		label + " is on a flat",
+	)
 	var sector := fposmod(flat.angle(), PI / 4.0)
 	var centered := is_zero_approx(sector) or is_equal_approx(sector, PI / 4.0)
 	_check(centered, label + " is centered on the flat")
