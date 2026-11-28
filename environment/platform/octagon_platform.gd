@@ -6,16 +6,22 @@ extends ImpactSurface
 
 const LIMESTONE := preload("res://environment/platform/limestone_7m.gdshader")
 
-## Distance between opposite flats, in meters.
-@export_range(0.5, 50.0, 0.1, "suffix:m") var across_flats: float = 7.0:
+## Length of each of the eight sides, in meters. Match it to the width of a slope
+## that leaves through a flat.
+@export_range(0.2, 20.0, 0.01, "suffix:m") var side_length: float = 3.0:
 	set(value):
-		across_flats = maxf(value, 0.5)
+		side_length = maxf(value, 0.2)
 		_rebuild.call_deferred()
 
 @export_range(0.1, 10.0, 0.1, "suffix:m") var thickness: float = 1.0:
 	set(value):
 		thickness = maxf(value, 0.1)
 		_rebuild.call_deferred()
+
+## Distance between opposite flats, in meters, derived from `side_length`.
+var across_flats: float:
+	get:
+		return side_length / tan(PI / 8.0)
 
 
 func _ready() -> void:

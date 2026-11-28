@@ -18,7 +18,7 @@ func _check(ok: bool, message: String) -> void:
 
 func _run() -> void:
 	var platform := SCENE.instantiate() as OctagonPlatform
-	platform.across_flats = 2.5
+	platform.side_length = 2.5 * tan(PI / 8.0)
 	root.add_child(platform)
 	await process_frame
 	var shape := platform.get_node("CollisionShape3D").shape as ConvexPolygonShape3D
