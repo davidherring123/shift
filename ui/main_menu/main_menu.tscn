@@ -47,14 +47,10 @@ custom_minimum_size = Vector2(480, 0)
 layout_mode = 2
 theme_override_styles/panel = ExtResource("4_3c04x")
 title = "SHIFT"
-subtitle = "Momentum, magnets, and one very determined ball."
 panel_width = 480
 
 [node name="Title" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Header" parent_id_path=PackedInt32Array(292870939, 1130774102) index="0" unique_id=2133686250]
 text = "SHIFT"
-
-[node name="Subtitle" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Header" parent_id_path=PackedInt32Array(292870939, 1130774102) index="1" unique_id=40557236]
-text = "Momentum, magnets, and one very determined ball."
 
 [node name="MainPage" type="VBoxContainer" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body" parent_id_path=PackedInt32Array(292870939, 262398431) index="0" unique_id=1262904134]
 layout_mode = 2

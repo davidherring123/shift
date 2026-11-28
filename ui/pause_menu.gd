@@ -19,13 +19,6 @@ signal main_menu_requested
 		if _panel:
 			_panel.title = value
 
-## Optional supporting line below the title.
-@export_multiline var subtitle: String = "The ball can wait.":
-	set(value):
-		subtitle = value
-		if _panel:
-			_panel.subtitle = value
-
 @onready var _panel: MenuPanel = $Margin/Center/MenuPanel
 @onready var _resume_button: Button = (
 	_panel.get_content().get_node("ResumeButton") as Button
@@ -40,7 +33,6 @@ signal main_menu_requested
 
 func _ready() -> void:
 	_panel.title = title
-	_panel.subtitle = subtitle
 	_resume_button.pressed.connect(func() -> void: resume_requested.emit())
 	_restart_button.pressed.connect(func() -> void: restart_level_requested.emit())
 	_main_menu_button.pressed.connect(func() -> void: main_menu_requested.emit())

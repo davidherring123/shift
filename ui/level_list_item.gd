@@ -12,7 +12,6 @@ var _hovered := false
 
 @onready var _index_label: Label = $Margin/Row/Index
 @onready var _title_label: Label = $Margin/Row/Text/Title
-@onready var _description_label: Label = $Margin/Row/Text/Description
 @onready var _content: Control = $Margin
 
 
@@ -38,14 +37,9 @@ func _apply() -> void:
 	if definition == null:
 		disabled = true
 		_title_label.text = "Missing level"
-		_description_label.text = ""
-		_description_label.visible = false
 		return
 	_index_label.text = "%02d" % (index + 1)
 	_title_label.text = definition.title if not definition.title.is_empty() else definition.id
-	_description_label.text = definition.description
-	_description_label.visible = not definition.description.is_empty()
-	tooltip_text = definition.description
 
 
 func _set_hovered(value: bool) -> void:

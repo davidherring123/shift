@@ -43,14 +43,10 @@ mouse_filter = 2
 custom_minimum_size = Vector2(420, 0)
 layout_mode = 2
 title = "PAUSED"
-subtitle = "The ball can wait."
 panel_width = 420
 
 [node name="Title" parent="Margin/Center/MenuPanel/Margin/Content/Header" parent_id_path=PackedInt32Array(292870939, 1130774102) index="0" unique_id=2133686250]
 text = "PAUSED"
-
-[node name="Subtitle" parent="Margin/Center/MenuPanel/Margin/Content/Header" parent_id_path=PackedInt32Array(292870939, 1130774102) index="1" unique_id=40557236]
-text = "The ball can wait."
 
 [node name="ResumeButton" type="Button" parent="Margin/Center/MenuPanel/Margin/Content/Body" parent_id_path=PackedInt32Array(292870939, 262398431) index="0" unique_id=734711955]
 material = ExtResource("4_avurv")

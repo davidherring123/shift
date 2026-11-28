@@ -25,11 +25,6 @@ layout_mode = 2
 theme_type_variation = &"TitleLabel"
 text = "MENU"
 
-[node name="Subtitle" type="Label" parent="Margin/Content/Header" unique_id=40557236]
-layout_mode = 2
-theme_type_variation = &"SubtitleLabel"
-autowrap_mode = 3
-
 [node name="Divider" type="ColorRect" parent="Margin/Content" unique_id=1746844692]
 custom_minimum_size = Vector2(0, 1)
 layout_mode = 2

@@ -7,9 +7,9 @@ loading, tree pausing, mouse capture, and when each overlay is shown.
 | --- | --- |
 | `ui/shift_theme.tres` | Shared VHS Theme: Home Video pixel font, square text-only buttons, labels, panel, spacings, type variations. |
 | `ui/knockout_text.gdshader`, `ui/knockout_text_material.tres` | Button material: on hover/focus the button fills white and its black text is cut out to show the screen behind it. |
-| `ui/main_menu/menu_panel.tscn` | Reusable padded panel with title, subtitle, divider, and body column. |
+| `ui/main_menu/menu_panel.tscn` | Reusable padded panel with title, divider, and body column. |
 | `ui/main_menu/menu_panel_style.tres` | Translucent panel style used only by the main menu so the 3D backdrop shows through. |
-| `ui/level_list_item.tscn` | Focusable catalog row: index, title, description, chevron. |
+| `ui/level_list_item.tscn` | Focusable catalog row: index, title, chevron. Level descriptions are not shown. |
 | `ui/main_menu/main_menu.tscn` | Full-rect Control with scene-authored panel pages and catalog-driven level rows, pinned lower-left. |
 | `ui/main_menu/main_menu_backdrop.tscn` | Menu-only 3D platform, sky, lighting, and orbiting camera. |
 | `ui/pause_menu.tscn` | Hidden-by-default pause overlay with Resume/Restart/Main Menu. |
@@ -48,7 +48,7 @@ and removes that scene with the menu.
 
 Open `ui/main_menu/main_menu.tscn` and switch to the 2D view. The translucent
 `MenuPanel` is a linked instance of `menu_panel.tscn` with **Editable Children**
-enabled, so the panel title, subtitle, pages, buttons, labels, sizing, and spacing
+enabled, so the panel title, pages, buttons, labels, sizing, and spacing
 are visible and editable without running the project. `MainPage` and `LevelPage`
 are ordinary children of the panel's `Body` column; only catalog rows
 (`level_list_item.tscn`) are created at runtime by `refresh_levels()`.
@@ -59,10 +59,9 @@ are ordinary children of the panel's `Body` column; only catalog rows
   saving. `EmptyState` is the authored no-levels label; make it visible to preview
   the empty list. Runtime `refresh_levels()` keeps that label and toggles it
   instead of creating replacement labels.
-- **Panel chrome:** edit `MenuPanel`'s `title` and `subtitle` exports, and keep the
-  scene-authored `Title`/`Subtitle` label text in sync. `menu_panel.gd` reapplies
-  the exports in `_ready`, so the labels show correctly in the editor before the
-  script runs.
+- **Panel chrome:** edit `MenuPanel`'s `title` export, and keep the
+  scene-authored `Title` label text in sync. `menu_panel.gd` reapplies the export
+  in `_ready`, so the label shows correctly in the editor before the script runs.
 - **Panel width:** scale the panel with `MenuPanel.custom_minimum_size.x` and
   `panel_width`. At runtime `MainMenu` treats that authored width as the maximum
   and shrinks toward `panel_min_width` when the window is narrow.
@@ -99,8 +98,8 @@ tree is paused. `ui/pause_menu.gd` (`class_name PauseMenu`) only wires behavior.
 - `signal main_menu_requested` — Main Menu.
 - `open_menu()` shows it and focuses Resume; `close_menu()` hides it and releases
   focus; `focus_default()` is public for shell reconnect.
-- `@export var title` and `subtitle` override the panel headings and are reapplied
-  in `_ready()`, matching the main menu's panel convention.
+- `@export var title` overrides the panel heading and is reapplied in
+  `_ready()`, matching the main menu's panel convention.
 
 The menu does not pause the tree, capture the mouse, reload the level, or hide
 itself. Connect the signals and perform those actions in the shell.
@@ -110,11 +109,11 @@ itself. Connect the signals and perform those actions in the shell.
 Open `ui/pause_menu.tscn`. The root is hidden so the gameplay shell controls when
 it appears; to preview it, select `PauseMenu` and enable **Visible** in the
 Inspector, then reset it before saving. The `MenuPanel` is a linked instance with
-**Editable Children**, so the title, subtitle, buttons, and footer are visible and
+**Editable Children**, so the title, buttons, and footer are visible and
 editable in the 2D view. Button text, sizing, spacing, and theme variations are
-authored; `pause_menu.gd` only connects their signals, applies the title/subtitle
-exports, and manages focus and visibility. Keep the scene-authored `Title` and
-`Subtitle` label text in sync with the exports for a correct editor preview. The
+authored; `pause_menu.gd` only connects their signals, applies the title
+export, and manages focus and visibility. Keep the scene-authored `Title` label
+text in sync with the export for a correct editor preview. The
 panel uses the opaque shared theme; the main menu alone overrides the translucent
 panel style.
 
