@@ -23,6 +23,14 @@ func _ready() -> void:
 	_rebuild()
 
 
+# Generated geometry is rebuilt on load, so keep it out of saved scenes.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_EDITOR_PRE_SAVE:
+		_clear_generated()
+	elif what == NOTIFICATION_EDITOR_POST_SAVE:
+		_rebuild()
+
+
 ## Corner positions on one face, counter-clockwise seen from above.
 func get_corners(y: float) -> PackedVector3Array:
 	var radius := settings.across_flats * 0.5 / cos(PI / 8.0)
@@ -49,6 +57,16 @@ func _rebuild() -> void:
 	var shape := ConvexPolygonShape3D.new()
 	shape.points = top + bottom
 	collision.shape = shape
+
+
+func _clear_generated() -> void:
+	var visual := get_node_or_null("Mesh") as MeshInstance3D
+	if visual != null:
+		visual.mesh = null
+		visual.material_override = null
+	var collision := get_node_or_null("CollisionShape3D") as CollisionShape3D
+	if collision != null:
+		collision.shape = null
 
 
 func _build_mesh(top: PackedVector3Array, bottom: PackedVector3Array) -> ArrayMesh:

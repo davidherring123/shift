@@ -11,21 +11,15 @@ incline_degrees = 20.0
 width = 6.0
 length = 14.0
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_dn4o6"]
-size = Vector3(6, 1, 14.898489)
-
 [node name="LimestoneSlope" type="StaticBody3D" unique_id=1366643647]
 script = ExtResource("1_wrqgv")
 settings = SubResource("Resource_7it3a")
 impact_response = ExtResource("3_qgoi3")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=575966021]
-transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202015, 0, -0.34202015, 0.9396926, 0, -3.017638, -6.82899)
-shape = SubResource("BoxShape3D_dn4o6")
 
 [node name="Tiles" type="Node3D" parent="." unique_id=1609630462]
 
 [node name="HighEdge" type="Marker3D" parent="." unique_id=162384509]
 
 [node name="LowEdge" type="Marker3D" parent="." unique_id=319979450]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.0955834, -14)

@@ -26,6 +26,14 @@ func _ready() -> void:
 	_rebuild()
 
 
+# Generated geometry is rebuilt on load, so keep it out of saved scenes.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_EDITOR_PRE_SAVE:
+		_clear_generated()
+	elif what == NOTIFICATION_EDITOR_POST_SAVE:
+		_rebuild()
+
+
 ## Surface normal of the incline in local space.
 func get_surface_normal() -> Vector3:
 	var incline := deg_to_rad(settings.incline_degrees)
@@ -46,6 +54,17 @@ func _rebuild() -> void:
 	var low_edge := get_node_or_null("LowEdge") as Marker3D
 	if low_edge != null:
 		low_edge.position = Vector3(0.0, -get_drop(), -settings.length)
+
+
+# Tiles are added without an owner, so they are never saved and need no clearing.
+func _clear_generated() -> void:
+	var collision := get_node_or_null("CollisionShape3D") as CollisionShape3D
+	if collision != null:
+		collision.shape = null
+		collision.transform = Transform3D.IDENTITY
+	var low_edge := get_node_or_null("LowEdge") as Marker3D
+	if low_edge != null:
+		low_edge.position = Vector3.ZERO
 
 
 func _build_collider(collision: CollisionShape3D) -> void:
