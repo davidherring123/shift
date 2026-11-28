@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://b18428vq8v27v" path="res://ui/main_menu/main_menu.gd" id="2_wk0pr"]
 [ext_resource type="PackedScene" uid="uid://bhwy2oqj05mrr" path="res://ui/main_menu/menu_panel.tscn" id="3_i5wg5"]
 [ext_resource type="StyleBox" uid="uid://dlymsjbyhhf0f" path="res://ui/main_menu/menu_panel_style.tres" id="4_3c04x"]
+[ext_resource type="Material" uid="uid://mpvjsqp63lmf" path="res://ui/knockout_text_material.tres" id="5_3c04x"]
 
 [node name="MainMenu" type="Control" unique_id=1738387567]
 layout_mode = 3
@@ -46,31 +47,29 @@ custom_minimum_size = Vector2(480, 0)
 layout_mode = 2
 theme_override_styles/panel = ExtResource("4_3c04x")
 title = "SHIFT"
-subtitle = "Momentum, magnets, and one very determined ball."
 panel_width = 480
 
 [node name="Title" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Header" parent_id_path=PackedInt32Array(292870939, 1130774102) index="0" unique_id=2133686250]
 text = "SHIFT"
 
-[node name="Subtitle" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Header" parent_id_path=PackedInt32Array(292870939, 1130774102) index="1" unique_id=40557236]
-text = "Momentum, magnets, and one very determined ball."
-
 [node name="MainPage" type="VBoxContainer" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body" parent_id_path=PackedInt32Array(292870939, 262398431) index="0" unique_id=1262904134]
 layout_mode = 2
 
 [node name="PlayButton" type="Button" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/MainPage" unique_id=1349016742]
+material = ExtResource("5_3c04x")
 custom_minimum_size = Vector2(0, 52)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"PrimaryButton"
-text = "Play"
+text = "PLAY"
 
 [node name="QuitButton" type="Button" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/MainPage" unique_id=812208018]
+material = ExtResource("5_3c04x")
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"QuietButton"
-text = "Quit"
+text = "QUIT"
 
 [node name="MainFooter" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/MainPage" unique_id=498380877]
 layout_mode = 2
@@ -78,15 +77,11 @@ theme_type_variation = &"FooterLabel"
 text = "Enter / A to select"
 horizontal_alignment = 1
 autowrap_mode = 3
+uppercase = true
 
 [node name="LevelPage" type="VBoxContainer" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body" parent_id_path=PackedInt32Array(292870939, 262398431) index="1" unique_id=619288731]
 visible = false
 layout_mode = 2
-
-[node name="Section" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/LevelPage" unique_id=1706220267]
-layout_mode = 2
-theme_type_variation = &"SectionLabel"
-text = "SELECT LEVEL"
 
 [node name="LevelScroll" type="ScrollContainer" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/LevelPage" unique_id=1815370899]
 custom_minimum_size = Vector2(0, 280)
@@ -104,13 +99,15 @@ layout_mode = 2
 theme_type_variation = &"MutedLabel"
 text = "No levels are available yet."
 autowrap_mode = 3
+uppercase = true
 
 [node name="BackButton" type="Button" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/LevelPage" unique_id=489420494]
+material = ExtResource("5_3c04x")
 custom_minimum_size = Vector2(0, 44)
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"QuietButton"
-text = "Back"
+text = "BACK"
 
 [node name="LevelFooter" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/LevelPage" unique_id=555587230]
 layout_mode = 2
@@ -118,6 +115,7 @@ theme_type_variation = &"FooterLabel"
 text = "Esc / B to go back"
 horizontal_alignment = 1
 autowrap_mode = 3
+uppercase = true
 
 [node name="SideSpacer" type="Control" parent="Margin/LayoutLower/BottomRow" unique_id=211168192]
 layout_mode = 2

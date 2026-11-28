@@ -40,6 +40,7 @@ layout_mode = 2
 theme_type_variation = &"TitleLabel"
 text = "Loading..."
 horizontal_alignment = 1
+uppercase = true
 
 [node name="ProgressBar" type="ProgressBar" parent="Center/Content" unique_id=1954029938]
 custom_minimum_size = Vector2(360, 12)
@@ -52,3 +53,4 @@ modulate = Color(1, 1, 1, 0.7)
 layout_mode = 2
 text = "Preparing shaders..."
 horizontal_alignment = 1
+uppercase = true
