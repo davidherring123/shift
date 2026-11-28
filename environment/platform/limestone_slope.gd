@@ -15,7 +15,9 @@ const TILE_SIZE := 7.0
 			settings.changed.disconnect(_rebuild)
 		settings = value if value != null else RampSettings.new()
 		settings.changed.connect(_rebuild)
-		_rebuild.call_deferred()
+		# The first build happens in _ready, so the scene load skips it.
+		if is_node_ready():
+			_rebuild.call_deferred()
 
 
 func _ready() -> void:

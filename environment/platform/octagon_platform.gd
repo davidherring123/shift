@@ -11,12 +11,12 @@ const LIMESTONE := preload("res://environment/platform/limestone_7m.gdshader")
 @export_range(0.2, 20.0, 0.01, "suffix:m") var side_length: float = 3.0:
 	set(value):
 		side_length = maxf(value, 0.2)
-		_rebuild.call_deferred()
+		_queue_rebuild()
 
 @export_range(0.1, 10.0, 0.1, "suffix:m") var thickness: float = 1.0:
 	set(value):
 		thickness = maxf(value, 0.1)
-		_rebuild.call_deferred()
+		_queue_rebuild()
 
 ## Distance between opposite flats, in meters, derived from `side_length`.
 var across_flats: float:
@@ -36,6 +36,12 @@ func get_corners(y: float) -> PackedVector3Array:
 		var angle := PI / 8.0 + TAU * i / 8.0
 		corners.append(Vector3(cos(angle) * radius, y, -sin(angle) * radius))
 	return corners
+
+
+# The first build happens in _ready, so property loads before then skip it.
+func _queue_rebuild() -> void:
+	if is_node_ready():
+		_rebuild.call_deferred()
 
 
 func _rebuild() -> void:
