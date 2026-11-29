@@ -30,7 +30,17 @@ func _run() -> void:
 	_check(collider_box.size.is_equal_approx(size), "Collider should match size: %s" % collider_box)
 	_check(mesh_box.size.is_equal_approx(size), "Mesh should match size: %s" % mesh_box)
 	world.free()
+	_check_settings_changes()
 	quit(0 if _failures == 0 else 1)
+
+
+func _check_settings_changes() -> void:
+	var settings := MagneticWallSettings.new()
+	var emitted := [0]
+	settings.changed.connect(func() -> void: emitted[0] += 1)
+	settings.size = Vector3(4.0, 0.5, 0.5)
+	_check(emitted[0] == 1, "Setting size should emit changed once, got %d." % emitted[0])
+	_check(is_equal_approx(settings.edge_radius, 0.25), "Edge radius should clamp to size.")
 
 
 func _shape_aabb(collision: CollisionShape3D) -> AABB:
