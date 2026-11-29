@@ -71,6 +71,8 @@ pulls the ball toward the nearest point of its surface. Edit **Shape Settings**
 **Edge Radius** (at most half the smaller of height and thickness). The mesh and
 collider are generated from these. **Settings** is the usual magnet resource
 (default force 200, range 4 m); attraction falls off from the surface.
+Prefer **Size** over node scale. Scaling also works, but non-uniform height and
+thickness scale stretches the rounded edges, which attraction only approximates.
 
 Walls use plain attraction without rolling adhesion, since the contact
 constraint only supports spherical magnets. The ball can still roll down a

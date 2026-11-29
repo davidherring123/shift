@@ -36,9 +36,14 @@ func _notification(what: int) -> void:
 func get_attraction_force(at_position: Vector3) -> Vector3:
 	if not settings.enabled:
 		return Vector3.ZERO
-	var radius := shape_settings.edge_radius
-	var inner := (shape_settings.size * 0.5 - Vector3.ONE * radius).max(Vector3.ZERO)
-	var local := to_local(at_position)
+	# Measure in meters: fold the node's scale into the shape instead of the frame.
+	# Non-uniform Y/Z scale stretches the mesh's rounded edges, so the field
+	# approximates them with the smaller scaled radius.
+	var frame := global_transform.basis.orthonormalized()
+	var world_scale := global_transform.basis.get_scale().abs()
+	var radius := shape_settings.edge_radius * minf(world_scale.y, world_scale.z)
+	var inner := (shape_settings.size * 0.5 * world_scale - Vector3.ONE * radius).max(Vector3.ZERO)
+	var local := frame.inverse() * (at_position - global_position)
 	var offset := local - local.clamp(-inner, inner)
 	var offset_length := offset.length()
 	var surface_distance := offset_length - radius
@@ -47,7 +52,7 @@ func get_attraction_force(at_position: Vector3) -> Vector3:
 	var falloff := pow(
 		1.0 - maxf(surface_distance, 0.0) / settings.attraction_range, settings.falloff_power
 	)
-	var direction := (global_transform.basis * -offset).normalized()
+	var direction := (frame * -offset).normalized()
 	return direction * settings.force * falloff
 
 

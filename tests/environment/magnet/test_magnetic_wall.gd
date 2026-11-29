@@ -22,6 +22,7 @@ func _run() -> void:
 	_check(wall.get_attraction_force(Vector3(0.0, 0.0, 10.0)).is_zero_approx(), "Far is zero.")
 	var past_end := Vector3(size.x * 0.5 + 1.0, 0.0, 0.0)
 	_check(wall.get_attraction_force(past_end).x < 0.0, "Beyond the end should pull inward.")
+	_check_scaled_wall(world, force)
 	wall.settings = wall.settings.duplicate()
 	wall.settings.enabled = false
 	_check(wall.get_attraction_force(front).is_zero_approx(), "Disabled walls should not pull.")
@@ -32,6 +33,17 @@ func _run() -> void:
 	world.free()
 	_check_settings_changes()
 	quit(0 if _failures == 0 else 1)
+
+
+# A wall scaled by 2 should pull 2 m from its face as an unscaled one does.
+func _check_scaled_wall(world: Node3D, unscaled_force: Vector3) -> void:
+	var scaled := WALL.instantiate() as MagneticWall
+	world.add_child(scaled)
+	scaled.position = Vector3(0.0, 50.0, 0.0)
+	scaled.scale = Vector3(2.0, 2.0, 2.0)
+	var front := scaled.position + Vector3(0.0, 0.0, scaled.shape_settings.size.z + 2.0)
+	var force := scaled.get_attraction_force(front)
+	_check(force.is_equal_approx(unscaled_force), "Scaled wall pull is off: %s" % force)
 
 
 func _check_settings_changes() -> void:
