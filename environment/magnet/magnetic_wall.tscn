@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c6b4nvtkd7t2x"]
+
+[ext_resource type="Script" uid="uid://d4cs4b2alc56d" path="res://environment/magnet/magnetic_wall.gd" id="1_ctpp6"]
+[ext_resource type="Script" uid="uid://k3pt0xkvwanf" path="res://environment/magnet/magnetic_wall_settings.gd" id="2_i3sim"]
+[ext_resource type="Resource" uid="uid://pjn1s1t8o6by" path="res://environment/magnet/default_magnetic_wall_magnet_settings.tres" id="3_ctpp6"]
+
+[sub_resource type="Resource" id="Resource_i3sim"]
+resource_local_to_scene = true
+script = ExtResource("2_i3sim")
+
+[node name="MagneticWall" type="StaticBody3D" unique_id=56983524]
+script = ExtResource("1_ctpp6")
+shape_settings = SubResource("Resource_i3sim")
+settings = ExtResource("3_ctpp6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=221642914]
+
+[node name="Mesh" type="MeshInstance3D" parent="." unique_id=1766986411]

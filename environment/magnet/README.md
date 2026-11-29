@@ -61,6 +61,19 @@ magnet colliders (`CollisionShape3D`). Offset, non-spherical, or non-uniformly
 scaled shapes retain ordinary attraction. Multiple magnet contacts have separate
 states, force budgets, and cooldowns.
 
+## Magnetic walls
+
+`magnetic_wall.tscn` is a static slab with rounded edges along its length that
+pulls the ball toward the nearest point of its surface. Edit **Shape Settings**
+(local to each instance): **Size** (X length, Y height, Z thickness, meters) and
+**Edge Radius** (at most half the smaller of height and thickness). The mesh and
+collider are generated from these. **Settings** is the usual magnet resource
+(default force 200, range 4 m); attraction falls off from the surface.
+
+Walls use plain attraction without rolling adhesion, since the contact
+constraint only supports spherical magnets. The ball can still roll down a
+wall under gravity.
+
 ## Checks
 
 ```sh

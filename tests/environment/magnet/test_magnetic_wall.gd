@@ -1,0 +1,47 @@
+extends SceneTree
+
+const WALL := preload("res://environment/magnet/magnetic_wall.tscn")
+
+var _failures := 0
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	var world := Node3D.new()
+	root.add_child(world)
+	var wall := WALL.instantiate() as MagneticWall
+	world.add_child(wall)
+	var size := wall.shape_settings.size
+	var front := Vector3(0.0, 0.0, size.z * 0.5 + 2.0)
+	var force := wall.get_attraction_force(front)
+	_check(force.z < 0.0, "A point in front of the +Z face should be pulled toward it.")
+	_check(absf(force.x) < 0.001 and absf(force.y) < 0.001, "Face attraction should be normal.")
+	_check(wall.get_attraction_force(Vector3(0.0, 0.0, 10.0)).is_zero_approx(), "Far is zero.")
+	var past_end := Vector3(size.x * 0.5 + 1.0, 0.0, 0.0)
+	_check(wall.get_attraction_force(past_end).x < 0.0, "Beyond the end should pull inward.")
+	wall.settings = wall.settings.duplicate()
+	wall.settings.enabled = false
+	_check(wall.get_attraction_force(front).is_zero_approx(), "Disabled walls should not pull.")
+	var collider_box := _shape_aabb(wall.get_node("CollisionShape3D") as CollisionShape3D)
+	var mesh_box := (wall.get_node("Mesh") as MeshInstance3D).get_aabb()
+	_check(collider_box.size.is_equal_approx(size), "Collider should match size: %s" % collider_box)
+	_check(mesh_box.size.is_equal_approx(size), "Mesh should match size: %s" % mesh_box)
+	world.free()
+	quit(0 if _failures == 0 else 1)
+
+
+func _shape_aabb(collision: CollisionShape3D) -> AABB:
+	var points := (collision.shape as ConvexPolygonShape3D).points
+	var box := AABB(points[0], Vector3.ZERO)
+	for point in points:
+		box = box.expand(point)
+	return box
+
+
+func _check(condition: bool, message: String) -> void:
+	if not condition:
+		_failures += 1
+		push_error(message)
