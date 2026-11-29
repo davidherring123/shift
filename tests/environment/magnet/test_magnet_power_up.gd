@@ -38,6 +38,7 @@ func _run() -> void:
 	_check(ball.magnet_enabled and ball.get_node("Mesh").visible, "Collection should change form.")
 	_check(ball.debug_magnet_force.is_zero_approx(), "Magnetic form without input should not pull.")
 	await _check_holding_and_expiry(ball)
+	await _check_reusable_pickup(world, ball)
 	world.free()
 	quit(0 if _failures == 0 else 1)
 
@@ -57,6 +58,18 @@ func _check_holding_and_expiry(ball: RigidBody3D) -> void:
 	_check(ball.get_node("BoulderModel").visible, "Expiry should restore the stone form.")
 	_check(ball.debug_magnet_force.is_zero_approx(), "Expiry should stop force even while held.")
 	Input.action_release(ATTRACT)
+
+
+func _check_reusable_pickup(world: Node3D, ball: RigidBody3D) -> void:
+	var pickup := POWER_UP.instantiate() as Area3D
+	pickup.settings = MagnetPowerUpSettings.new()
+	pickup.settings.duration = 5.0
+	pickup.settings.consume = false
+	pickup.position = ball.position
+	world.add_child(pickup)
+	await create_timer(0.08).timeout
+	_check(is_instance_valid(pickup), "A non-consumed pickup should stay after collection.")
+	_check(ball.magnet_enabled, "A non-consumed pickup should still grant the power.")
 
 
 func _check(condition: bool, message: String) -> void:
