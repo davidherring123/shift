@@ -1,0 +1,267 @@
+[gd_scene format=3 uid="uid://c83ujm3mvtfom"]
+
+[ext_resource type="Script" uid="uid://d05wl1jxmo44w" path="res://levels/level_root.gd" id="1_2njsi"]
+[ext_resource type="PackedScene" uid="uid://dtna3g2c7w8j6" path="res://environment/cavern/cavern_world_environment.tscn" id="2_btrwt"]
+[ext_resource type="Environment" uid="uid://b8ansk75yvy0i" path="res://levels/level_speedway/speedway_environment.tres" id="3_ta4w5"]
+[ext_resource type="PackedScene" uid="uid://dppmntcss2v15" path="res://environment/cavern/cavern.tscn" id="4_xetn2"]
+[ext_resource type="PackedScene" uid="uid://quha41c6wjp8" path="res://environment/platform/octagon_platform.tscn" id="5_3y4mj"]
+[ext_resource type="Resource" uid="uid://dqsc3dkaj44p3" path="res://levels/level_speedway/speedway_deck_settings.tres" id="6_8ng1l"]
+[ext_resource type="PackedScene" uid="uid://n0686yo7ypmm" path="res://environment/platform/limestone_slope.tscn" id="7_op6ge"]
+[ext_resource type="Script" uid="uid://0nmi3xq52cr0" path="res://environment/ramp/ramp_settings.gd" id="8_ytedy"]
+[ext_resource type="PackedScene" uid="uid://billo7jxeyby6" path="res://environment/platform/banked_turn.tscn" id="9_pv4b3"]
+[ext_resource type="Script" uid="uid://bbi880wro6jau" path="res://environment/platform/banked_turn_settings.gd" id="10_qq75m"]
+[ext_resource type="PackedScene" uid="uid://2i0liaiub6sk" path="res://environment/platform/square_platform.tscn" id="11_xi7fw"]
+[ext_resource type="Resource" uid="uid://c17lco5byitkq" path="res://levels/level_speedway/speedway_end_settings.tres" id="12_ygld8"]
+[ext_resource type="Resource" uid="uid://2jw8kf0nnmm2" path="res://levels/level_speedway/speedway_perch_settings.tres" id="13_wy302"]
+[ext_resource type="PackedScene" uid="uid://6m5g34362py0" path="res://environment/brazier/brazier.tscn" id="14_2yv0a"]
+[ext_resource type="Script" uid="uid://t8n1lcj0rse2" path="res://environment/brazier/brazier_settings.gd" id="15_2jjvh"]
+[ext_resource type="Resource" uid="uid://bamedoxjs4cnh" path="res://levels/level_speedway/speedway_side_brazier_settings.tres" id="16_2mv2c"]
+[ext_resource type="PackedScene" uid="uid://c5ufd3cn6mcq6" path="res://boulder/ball.tscn" id="17_nvbs3"]
+[ext_resource type="PackedScene" uid="uid://b6aj6eaagpt02" path="res://characters/victim/victim.tscn" id="18_5yjgr"]
+
+[sub_resource type="Resource" id="Resource_agqj3"]
+resource_local_to_scene = true
+script = ExtResource("8_ytedy")
+incline_degrees = 15.0
+width = 6.0
+length = 30.0
+
+[sub_resource type="Resource" id="Resource_btrwt"]
+resource_local_to_scene = true
+script = ExtResource("10_qq75m")
+radius = 26.0
+exit_width = 4.0
+exit_incline = 18.0
+bend_incline = 8.0
+bank_degrees = 45.0
+bank_ease = 0.4
+
+[sub_resource type="Resource" id="Resource_mjcd8"]
+resource_local_to_scene = true
+script = ExtResource("8_ytedy")
+incline_degrees = 18.0
+width = 4.0
+length = 40.0
+
+[sub_resource type="Resource" id="Resource_ta4w5"]
+resource_local_to_scene = true
+script = ExtResource("10_qq75m")
+radius = 30.0
+turn_right = false
+entry_width = 4.0
+exit_width = 2.0
+entry_incline = 18.0
+exit_incline = 26.0
+bend_incline = 8.0
+bank_degrees = 45.0
+bank_ease = 0.4
+
+[sub_resource type="Resource" id="Resource_3y1gb"]
+resource_local_to_scene = true
+script = ExtResource("8_ytedy")
+incline_degrees = 26.0
+width = 2.0
+length = 28.0
+
+[sub_resource type="Resource" id="Resource_8kdij"]
+resource_local_to_scene = true
+script = ExtResource("15_2jjvh")
+light_energy = 8.5
+light_range = 32.0
+frames_per_second = 20.0
+frame_step = 2
+pulse_strength = 0.3
+
+[sub_resource type="Resource" id="Resource_dal8d"]
+resource_local_to_scene = true
+script = ExtResource("15_2jjvh")
+light_energy = 8.5
+light_range = 32.0
+frames_per_second = 20.0
+frame_step = 2
+pulse_strength = 0.3
+
+[node name="LevelSpeedway" type="Node3D" unique_id=1056811539]
+script = ExtResource("1_2njsi")
+player_path = NodePath("Ball")
+spawn_point_path = NodePath("SpawnPoint")
+objects_path = NodePath("StaticLevel")
+
+[node name="Environment" type="Node3D" parent="." unique_id=418020716]
+
+[node name="WorldEnvironment" parent="Environment" unique_id=1734932184 instance=ExtResource("2_btrwt")]
+environment = ExtResource("3_ta4w5")
+
+[node name="Cavern" parent="Environment" unique_id=1586637102 instance=ExtResource("4_xetn2")]
+
+[node name="StaticLevel" type="Node3D" parent="." unique_id=1808309340]
+
+[node name="StartDeck" parent="StaticLevel" unique_id=472512084 instance=ExtResource("5_3y4mj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80, 80, 60)
+settings = ExtResource("6_8ng1l")
+
+[node name="Slope1" parent="StaticLevel" unique_id=1366643647 instance=ExtResource("7_op6ge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80, 80.5, 52.75736)
+settings = SubResource("Resource_agqj3")
+
+[node name="Turn1" parent="StaticLevel" unique_id=1289859830 instance=ExtResource("9_pv4b3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80, 72.46152, 22.75736)
+settings = SubResource("Resource_btrwt")
+
+[node name="Slope2" parent="StaticLevel" unique_id=1412655858 instance=ExtResource("7_op6ge")]
+transform = Transform3D(-0.50000006, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.50000006, -23.52197, 54.09819, -9.85024)
+settings = SubResource("Resource_mjcd8")
+
+[node name="Turn2" parent="StaticLevel" unique_id=2136946957 instance=ExtResource("9_pv4b3")]
+transform = Transform3D(-0.50000006, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.50000006, 11.11905, 41.1014, 10.14976)
+settings = SubResource("Resource_ta4w5")
+
+[node name="Slope3" parent="StaticLevel" unique_id=34919521 instance=ExtResource("7_op6ge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.28601, 15.4903, -27.4744)
+settings = SubResource("Resource_3y1gb")
+
+[node name="EndSquare" parent="StaticLevel" unique_id=626242833 instance=ExtResource("11_xi7fw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.28601, 1.33379, -57.4744)
+settings = ExtResource("12_ygld8")
+
+[node name="Perches" type="Node3D" parent="StaticLevel" unique_id=1718779073]
+
+[node name="BendPerch1" parent="StaticLevel/Perches" unique_id=572364071 instance=ExtResource("5_3y4mj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.5003, 61.66657, -6.95134)
+settings = ExtResource("13_wy302")
+
+[node name="BendBrazier1" parent="StaticLevel/Perches" unique_id=40059626 instance=ExtResource("14_2yv0a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.5003, 62.16657, -6.95134)
+settings = SubResource("Resource_8kdij")
+
+[node name="BendPerch2" parent="StaticLevel/Perches" unique_id=6518360 instance=ExtResource("5_3y4mj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.09404, 27.54708, 9.33632)
+settings = ExtResource("13_wy302")
+
+[node name="BendBrazier2" parent="StaticLevel/Perches" unique_id=2037058115 instance=ExtResource("14_2yv0a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.09404, 28.04708, 9.33632)
+settings = SubResource("Resource_dal8d")
+
+[node name="Slope1Left1Perch" parent="StaticLevel/Perches" unique_id=505795147 instance=ExtResource("5_3y4mj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86.5, 76.99038, 45.25736)
+settings = ExtResource("13_wy302")
+
+[node name="Slope1Left1Brazier" parent="StaticLevel/Perches" unique_id=1823886276 instance=ExtResource("14_2yv0a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86.5, 77.49038, 45.25736)
+settings = ExtResource("16_2mv2c")
+
+[node name="Slope1Right1Perch" parent="StaticLevel/Perches" unique_id=1485701121 instance=ExtResource("5_3y4mj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -73.5, 76.99038, 45.25736)
+settings = ExtResource("13_wy302")
+
+[node name="Slope1Right1Brazier" parent="StaticLevel/Perches" unique_id=1276442633 instance=ExtResource("14_2yv0a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -73.5, 77.49038, 45.25736)
+settings = ExtResource("16_2mv2c")
+
+[node name="Slope1Left2Perch" parent="StaticLevel/Perches" unique_id=1645105050 instance=ExtResource("5_3y4mj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86.5, 72.97114, 30.25736)
+settings = ExtResource("13_wy302")
+
+[node name="Slope1Left2Brazier" parent="StaticLevel/Perches" unique_id=490805897 instance=ExtResource("14_2yv0a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86.5, 73.47114, 30.25736)
+settings = ExtResource("16_2mv2c")
+
+[node name="Slope1Right2Perch" parent="StaticLevel/Perches" unique_id=2011797350 instance=ExtResource("5_3y4mj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -73.5, 72.97114, 30.25736)
+settings = ExtResource("13_wy302")
+
+[node name="Slope1Right2Brazier" parent="StaticLevel/Perches" unique_id=1516283490 instance=ExtResource("14_2yv0a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -73.5, 73.47114, 30.25736)
+settings = ExtResource("16_2mv2c")
+
+[node name="Slope2Left1Perch" parent="StaticLevel/Perches" unique_id=1632435630 instance=ExtResource("5_3y4mj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.99846, 50.43205, -11.28005)
+settings = ExtResource("13_wy302")
+
+[node name="Slope2Left1Brazier" parent="StaticLevel/Perches" unique_id=1036726957 instance=ExtResource("14_2yv0a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.99846, 50.93205, -11.28005)
+settings = ExtResource("16_2mv2c")
+
+[node name="Slope2Right1Perch" parent="StaticLevel/Perches" unique_id=1737236962 instance=ExtResource("5_3y4mj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.49846, 50.43205, -1.75377)
+settings = ExtResource("13_wy302")
+
+[node name="Slope2Right1Brazier" parent="StaticLevel/Perches" unique_id=385146341 instance=ExtResource("14_2yv0a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.49846, 50.93205, -1.75377)
+settings = ExtResource("16_2mv2c")
+
+[node name="Slope2Left2Perch" parent="StaticLevel/Perches" unique_id=176637855 instance=ExtResource("5_3y4mj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.45146, 46.09979, -4.61338)
+settings = ExtResource("13_wy302")
+
+[node name="Slope2Left2Brazier" parent="StaticLevel/Perches" unique_id=648994692 instance=ExtResource("14_2yv0a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.45146, 46.59979, -4.61338)
+settings = ExtResource("16_2mv2c")
+
+[node name="Slope2Right2Perch" parent="StaticLevel/Perches" unique_id=2033143189 instance=ExtResource("5_3y4mj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.95146, 46.09979, 4.9129)
+settings = ExtResource("13_wy302")
+
+[node name="Slope2Right2Brazier" parent="StaticLevel/Perches" unique_id=862301870 instance=ExtResource("14_2yv0a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.95146, 46.59979, 4.9129)
+settings = ExtResource("16_2mv2c")
+
+[node name="Slope2Left3Perch" parent="StaticLevel/Perches" unique_id=1612377745 instance=ExtResource("5_3y4mj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.09555, 41.76753, 2.05328)
+settings = ExtResource("13_wy302")
+
+[node name="Slope2Left3Brazier" parent="StaticLevel/Perches" unique_id=1960896079 instance=ExtResource("14_2yv0a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.09555, 42.26753, 2.05328)
+settings = ExtResource("16_2mv2c")
+
+[node name="Slope2Right3Perch" parent="StaticLevel/Perches" unique_id=868025119 instance=ExtResource("5_3y4mj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.59555, 41.76753, 11.57957)
+settings = ExtResource("13_wy302")
+
+[node name="Slope2Right3Brazier" parent="StaticLevel/Perches" unique_id=1981595318 instance=ExtResource("14_2yv0a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.59555, 42.26753, 11.57957)
+settings = ExtResource("16_2mv2c")
+
+[node name="Slope3Left1Perch" parent="StaticLevel/Perches" unique_id=273392568 instance=ExtResource("5_3y4mj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.78601, 10.57616, -34.4744)
+settings = ExtResource("13_wy302")
+
+[node name="Slope3Left1Brazier" parent="StaticLevel/Perches" unique_id=2061781365 instance=ExtResource("14_2yv0a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.78601, 11.07616, -34.4744)
+settings = ExtResource("16_2mv2c")
+
+[node name="Slope3Right1Perch" parent="StaticLevel/Perches" unique_id=463224242 instance=ExtResource("5_3y4mj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.78601, 10.57616, -34.4744)
+settings = ExtResource("13_wy302")
+
+[node name="Slope3Right1Brazier" parent="StaticLevel/Perches" unique_id=517803747 instance=ExtResource("14_2yv0a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.78601, 11.07616, -34.4744)
+settings = ExtResource("16_2mv2c")
+
+[node name="Slope3Left2Perch" parent="StaticLevel/Perches" unique_id=1402794606 instance=ExtResource("5_3y4mj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.78601, 3.74791, -48.4744)
+settings = ExtResource("13_wy302")
+
+[node name="Slope3Left2Brazier" parent="StaticLevel/Perches" unique_id=264451152 instance=ExtResource("14_2yv0a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 71.78601, 4.24791, -48.4744)
+settings = ExtResource("16_2mv2c")
+
+[node name="Slope3Right2Perch" parent="StaticLevel/Perches" unique_id=836915592 instance=ExtResource("5_3y4mj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.78601, 3.74791, -48.4744)
+settings = ExtResource("13_wy302")
+
+[node name="Slope3Right2Brazier" parent="StaticLevel/Perches" unique_id=455759214 instance=ExtResource("14_2yv0a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80.78601, 4.24791, -48.4744)
+settings = ExtResource("16_2mv2c")
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1497253489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80, 82, 60)
+
+[node name="Ball" parent="." unique_id=348468945 instance=ExtResource("17_nvbs3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80, 82, 60)
+
+[node name="Victims" type="Node3D" parent="." unique_id=207196158]
+
+[node name="EndVictim" parent="Victims" unique_id=2133358418 instance=ExtResource("18_5yjgr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.28601, 1.83379, -57.4744)
+use_shoulder_accent = true
