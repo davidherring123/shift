@@ -4,7 +4,9 @@ Roll through the cyan **MAGNET** pickup in the magnet or rope demo. It grants
 magnetic form for 15 seconds by default. Hold left-click to attract and adhere;
 release it to let go while the countdown continues. Instance `magnet_power_up.tscn`
 in another level and tune **Settings → Duration** (use **Make Unique** for a
-single pickup). Restart the level to restore consumed pickups.
+single pickup). Restart the level to restore consumed pickups. Turn off
+**Settings → Consume** for a pickup that stays in place and re-grants the power
+each time the ball rolls into it, such as the one at the Swingset spawn.
 
 `boulder/ball.tscn` contains a `MotionState` node using `BallStateMachine`.
 The ball supplies input-derived movement requests; this node owns movement
