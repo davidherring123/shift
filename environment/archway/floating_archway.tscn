@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://7rbqqa4yt4nq"]
+
+[ext_resource type="PackedScene" uid="uid://quha41c6wjp8" path="res://environment/platform/octagon_platform.tscn" id="1_yfpeb"]
+[ext_resource type="Resource" uid="uid://bl7uwqty5s8h4" path="res://environment/archway/archway_pad_settings.tres" id="2_7fbfq"]
+[ext_resource type="Resource" uid="uid://bchxcw8emkspo" path="res://environment/archway/archway_pillar_settings.tres" id="3_ofxea"]
+[ext_resource type="Resource" uid="uid://dav6dn2py1ipw" path="res://environment/archway/archway_beam_settings.tres" id="4_mdf4u"]
+[ext_resource type="PackedScene" uid="uid://b2qyyf4jl5b42" path="res://environment/rope/rope.tscn" id="5_1rmn8"]
+[ext_resource type="PackedScene" uid="uid://wd5k2dvigpd6" path="res://environment/rope/rope_attachment.tscn" id="6_077vg"]
+[ext_resource type="PackedScene" uid="uid://wup801eamg5n" path="res://environment/magnet/hanging_magnet.tscn" id="7_2gjsp"]
+[ext_resource type="Resource" uid="uid://6gpqp5ypka6" path="res://environment/archway/archway_magnet_settings.tres" id="8_agc62"]
+
+[node name="FloatingArchway" type="Node3D" unique_id=124571377]
+
+[node name="LeftPad" parent="." unique_id=472512084 instance=ExtResource("1_yfpeb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, -0.5, 0)
+settings = ExtResource("2_7fbfq")
+
+[node name="RightPad" parent="." unique_id=514173995 instance=ExtResource("1_yfpeb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, -0.5, 0)
+settings = ExtResource("2_7fbfq")
+
+[node name="LeftPillar" parent="." unique_id=900836859 instance=ExtResource("1_yfpeb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 6.05, 0)
+settings = ExtResource("3_ofxea")
+
+[node name="RightPillar" parent="." unique_id=836306896 instance=ExtResource("1_yfpeb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 6.05, 0)
+settings = ExtResource("3_ofxea")
+
+[node name="Beam" parent="." unique_id=1101404096 instance=ExtResource("1_yfpeb")]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 12.1, 0)
+settings = ExtResource("4_mdf4u")
+
+[node name="Rope" parent="." unique_id=1395736086 instance=ExtResource("5_1rmn8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.45, 0)
+
+[node name="Attachment" parent="Rope" unique_id=2097632092 instance=ExtResource("6_077vg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -8, 0)
+socket = Vector3(0, 1, 0)
+
+[node name="Magnet" parent="Rope/Attachment" unique_id=1848580884 instance=ExtResource("7_2gjsp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+settings = ExtResource("8_agc62")
