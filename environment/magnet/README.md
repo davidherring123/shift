@@ -76,7 +76,10 @@ thickness scale stretches the rounded edges, which attraction only approximates.
 
 Walls use plain attraction without rolling adhesion, since the contact
 constraint only supports spherical magnets. The ball can still roll down a
-wall under gravity.
+wall under gravity, but touching a wall (magnet on or off) removes
+**Shape Settings → Contact Gravity Reduction** percent of its gravity
+(default 50%, 0 disables it, 100 cancels gravity). When it touches several
+walls, the largest reduction applies.
 
 ## Checks
 

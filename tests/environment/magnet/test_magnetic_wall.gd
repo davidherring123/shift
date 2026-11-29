@@ -32,6 +32,7 @@ func _run() -> void:
 	_check(mesh_box.size.is_equal_approx(size), "Mesh should match size: %s" % mesh_box)
 	world.free()
 	_check_settings_changes()
+	await _check_contact_gravity()
 	quit(0 if _failures == 0 else 1)
 
 
@@ -53,6 +54,37 @@ func _check_settings_changes() -> void:
 	settings.size = Vector3(4.0, 0.5, 0.5)
 	_check(emitted[0] == 1, "Setting size should emit changed once, got %d." % emitted[0])
 	_check(is_equal_approx(settings.edge_radius, 0.25), "Edge radius should clamp to size.")
+
+
+# A ball resting on a wall laid flat should lose the configured share of its weight.
+func _check_contact_gravity() -> void:
+	var world := Node3D.new()
+	root.add_child(world)
+	var wall := WALL.instantiate() as MagneticWall
+	wall.rotation.x = -PI * 0.5
+	world.add_child(wall)
+	_check(is_equal_approx(wall.get_contact_gravity_scale(), 0.5), "Default should keep 50%.")
+	var ball := load("res://boulder/ball.tscn").instantiate() as RigidBody3D
+	world.add_child(ball)
+	var collision := ball.get_node("CollisionShape3D") as CollisionShape3D
+	var radius := (collision.shape as SphereShape3D).radius
+	ball.global_position = Vector3(0.0, wall.shape_settings.size.z * 0.5 + radius, 0.0)
+	for i in 30:
+		# gdstyle:ignore=quality/await-in-loop
+		await physics_frame
+	var weight := ball.get_gravity().length() * ball.gravity_scale * ball.mass
+	var relief: Vector3 = ball.get("debug_gravity_relief")
+	_check(
+		is_equal_approx(relief.y, weight * 0.5) and relief.y > 0.0,
+		"Touching should lift half the weight, got %s of %.2f N." % [relief, weight],
+	)
+	ball.global_position = Vector3(0.0, 40.0, 0.0)
+	for i in 3:
+		# gdstyle:ignore=quality/await-in-loop
+		await physics_frame
+	relief = ball.get("debug_gravity_relief")
+	_check(relief.is_zero_approx(), "Away from the wall, gravity should be full: %s" % relief)
+	world.free()
 
 
 func _shape_aabb(collision: CollisionShape3D) -> AABB:

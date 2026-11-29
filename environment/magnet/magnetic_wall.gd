@@ -56,6 +56,11 @@ func get_attraction_force(at_position: Vector3) -> Vector3:
 	return direction * settings.force * falloff
 
 
+## Fraction of gravity the ball keeps while touching this wall.
+func get_contact_gravity_scale() -> float:
+	return 1.0 - clampf(shape_settings.contact_gravity_reduction, 0.0, 100.0) / 100.0
+
+
 ## Rounded-rectangle outline in the Y/Z plane, counter-clockwise seen from +X.
 func get_profile() -> PackedVector2Array:
 	var half_y := shape_settings.size.y * 0.5
