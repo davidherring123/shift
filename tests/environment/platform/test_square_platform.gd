@@ -30,6 +30,12 @@ func _run() -> void:
 	var bounds := visual.transform * visual.mesh.get_aabb()
 	_check(bounds.size.is_equal_approx(shape.size), "Visual matches the collider")
 	_check(is_equal_approx(bounds.end.y, 0.5), "Top sits at half the thickness")
+	platform.settings.length = 10.0
+	await process_frame
+	shape = platform.get_node("CollisionShape3D").shape as BoxShape3D
+	_check(shape.size.is_equal_approx(Vector3(4.0, 1.0, 10.0)), "Length sets the Z extent")
+	bounds = visual.transform * visual.mesh.get_aabb()
+	_check(bounds.size.is_equal_approx(shape.size), "Visual matches a rectangular collider")
 	platform.free()
 	other.free()
 	quit(1 if failures else 0)
