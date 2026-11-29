@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://n0686yo7ypmm"]
+
+[ext_resource type="Script" uid="uid://cco0u472u2su2" path="res://environment/platform/limestone_slope.gd" id="1_wrqgv"]
+[ext_resource type="Script" uid="uid://0nmi3xq52cr0" path="res://environment/ramp/ramp_settings.gd" id="2_qgoi3"]
+[ext_resource type="Resource" uid="uid://cf3t1vdkwyfcj" path="res://boulder/stone_impact_response.tres" id="3_qgoi3"]
+
+[sub_resource type="Resource" id="Resource_7it3a"]
+resource_local_to_scene = true
+script = ExtResource("2_qgoi3")
+incline_degrees = 20.0
+width = 6.0
+length = 14.0
+
+[node name="LimestoneSlope" type="StaticBody3D" unique_id=1366643647]
+script = ExtResource("1_wrqgv")
+settings = SubResource("Resource_7it3a")
+impact_response = ExtResource("3_qgoi3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=575966021]
+
+[node name="Tiles" type="Node3D" parent="." unique_id=1609630462]
+
+[node name="HighEdge" type="Marker3D" parent="." unique_id=162384509]
+
+[node name="LowEdge" type="Marker3D" parent="." unique_id=319979450]

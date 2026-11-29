@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://2i0liaiub6sk"]
+
+[ext_resource type="Script" uid="uid://dgo66ra4l3m0q" path="res://environment/platform/square_platform.gd" id="1_75shn"]
+[ext_resource type="Script" uid="uid://d3rrh1mohwngo" path="res://environment/platform/square_settings.gd" id="2_ikh5d"]
+[ext_resource type="Resource" uid="uid://cf3t1vdkwyfcj" path="res://boulder/stone_impact_response.tres" id="3_hxu0h"]
+[ext_resource type="PackedScene" path="res://environment/platform/limestone_7m_visual.tscn" id="4_0kgxq"]
+
+[sub_resource type="Resource" id="Resource_i71hs"]
+resource_local_to_scene = true
+script = ExtResource("2_ikh5d")
+
+[node name="SquarePlatform" type="StaticBody3D" unique_id=626242833]
+script = ExtResource("1_75shn")
+settings = SubResource("Resource_i71hs")
+impact_response = ExtResource("3_hxu0h")
+
+[node name="Mesh" parent="." unique_id=1943975808 instance=ExtResource("4_0kgxq")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=738365949]
