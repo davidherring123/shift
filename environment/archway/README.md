@@ -12,5 +12,7 @@ the floor level, centered between the pillars.
   beneath it and get pulled up.
 
 Magnet force and range come from `archway_magnet_settings.tres` (range 10 m, smaller
-than the 25 m default so archways about 15 m apart do not fight). Use **Make Unique**
-on the Magnet's Settings to tune a single archway.
+than the 25 m default). Ranges overlap when magnets are less than 20 m apart, so a
+ball between closer archways is pulled by both; in the Swingset level, about 15 m
+apart, the next magnet starts pulling before the ball leaves the previous one.
+Use **Make Unique** on the Magnet's Settings to tune a single archway.
