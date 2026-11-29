@@ -7,7 +7,7 @@ the floor level, centered between the pillars.
 - Pads: about 2 m across, 1 m thick, top face at y 0, at x = +/-6.
 - Pillars: about 1.21 m across, 12.1 m tall (y 0 to 12.1).
 - Beam: 13.2 m long along X, underside at y about 11.5.
-- Rope: 8 m, pinned under the beam. The magnet (radius 1) hangs with its bottom
+- Rope: 8 m (`archway_rope_settings.tres`), pinned under the beam. The magnet (radius 1) hangs with its bottom
   about 1.5 m above the floor level, so place the archway so the ball can roll
   beneath it and get pulled up.
 
