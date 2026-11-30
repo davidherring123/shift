@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="LevelDefinition" format=3 uid="uid://bfyyxmtn7dxst"]
+
+[ext_resource type="Resource" uid="uid://dolkoxyp4yynl" path="res://levels/level_spiral/level_spiral.tres" id="1_m8c7l"]
+[ext_resource type="Script" uid="uid://n5jcgiluegnv" path="res://levels/level_definition.gd" id="2_y7c0h"]
+
+[resource]
+script = ExtResource("2_y7c0h")
+id = "level_infinity"
+title = "Infinity"
+description = "and beyond"
+scene_path = "res://levels/level_infinity/level_infinity.tscn"
+next_level = ExtResource("1_m8c7l")

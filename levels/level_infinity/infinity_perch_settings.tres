@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="OctagonSettings" format=3 uid="uid://b6ipgc812cdjd"]
+
+[ext_resource type="Script" uid="uid://0n70hehxrt2t" path="res://environment/platform/octagon_settings.gd" id="1_i0mfa"]
+
+[resource]
+script = ExtResource("1_i0mfa")
+side_length = 0.82843
