@@ -28,6 +28,8 @@ var _victory := false
 var _victory_slide: Tween
 var _victory_pulse: Tween
 var _victims: Dictionary[int, bool] = {}
+# Summed ball speed at each kill this run, for the smash-speed score.
+var _smash_speed_total := 0.0
 # The last loaded level scene stays referenced, so its materials (and the shaders
 # WebGL compiled for them) survive a restart instead of compiling again.
 var _cached_scene_path := ""
@@ -49,6 +51,7 @@ var _hitch_log := HitchLog.new()
 @onready var _run_stats: RunStats = $Hud/RunStats
 @onready var _victory_panel: Control = $Hud/Victory
 @onready var _victory_title: Label = $Hud/Victory/Content/Title
+@onready var _victory_score: VictoryScore = $Hud/Victory/Content/Score
 @onready var _victory_hint: Label = $Hud/Victory/Content/Hint
 
 
@@ -278,7 +281,7 @@ func _register_victim(node: Node) -> void:
 	if _victims.has(id):
 		return
 	_victims[id] = victim.dead
-	victim.died.connect(_on_victim_died.bind(id), CONNECT_ONE_SHOT)
+	victim.died.connect(_on_victim_died.bind(victim, id), CONNECT_ONE_SHOT)
 	_refresh_objective.call_deferred()
 
 
@@ -292,10 +295,11 @@ func _on_player_landed(_point: Vector3, _normal: Vector3, impulse: float) -> voi
 	_hitch_log.note("impact (impulse %.1f)" % impulse)
 
 
-func _on_victim_died(_killer: Node3D, id: int) -> void:
+func _on_victim_died(_killer: Node3D, victim: Victim, id: int) -> void:
 	_hitch_log.note("victim died")
 	if _victims.has(id):
 		_victims[id] = true
+		_smash_speed_total += victim.hit_speed
 		_refresh_objective.call_deferred()
 
 
@@ -313,14 +317,31 @@ func _refresh_objective() -> void:
 	_victory_hint.text = "Left-click to continue to %s  ·  R to replay" % destination
 	_victory_hint.modulate.a = 0.0
 	_run_stats.stop()
+	_show_score()
 	_victory_title.position.y = -_victory_panel.size.y * 0.65
 	_victory_panel.show()
 	_hitch_log.note("victory shown")
 	_victory_slide = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	_victory_slide.set_pause_mode(Tween.TWEEN_PAUSE_STOP)
 	_victory_slide.tween_property(_victory_title, "position:y", 0.0, 1.05)
-	_victory_slide.tween_property(_victory_hint, "modulate:a", 1.0, 0.30)
+	_victory_slide.tween_property(_victory_score, "modulate:a", 1.0, 0.30)
+	_victory_slide.parallel().tween_property(_victory_hint, "modulate:a", 1.0, 0.30)
 	_victory_slide.finished.connect(_finish_victory_intro)
+
+
+## Scores the finished run, records the session best, and fills in the hidden
+## score table, which fades in after the title drops.
+func _show_score() -> void:
+	var score := RunScore.calculate(
+		_run_stats.top_speed,
+		_smash_speed_total,
+		_run_stats.elapsed,
+		_current_definition.par_time,
+	)
+	var previous_best := HighScores.get_best(_current_definition.id)
+	HighScores.record(_current_definition.id, score.total)
+	_victory_score.show_score(score, previous_best)
+	_victory_score.modulate.a = 0.0
 
 
 func _finish_victory_intro() -> void:
@@ -443,6 +464,7 @@ func _unload_level() -> void:
 		_victory_pulse.kill()
 		_victory_pulse = null
 	_victims.clear()
+	_smash_speed_total = 0.0
 	_victory = false
 	_victory_panel.hide()
 	_victim_count.hide()
