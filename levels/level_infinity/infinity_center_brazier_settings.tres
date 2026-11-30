@@ -6,7 +6,7 @@
 resource_local_to_scene = true
 script = ExtResource("1_h0w4x")
 light_energy = 8.5
-light_range = 18.0
+light_range = 26.0
 frames_per_second = 20.0
 frame_step = 2
 pulse_strength = 0.3

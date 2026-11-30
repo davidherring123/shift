@@ -4,10 +4,10 @@
 
 [resource]
 script = ExtResource("1_6t843")
-radius = 10.42339
+radius = 25.49233
 sweep_degrees = 270.0
 entry_incline = 0.0
 exit_incline = 0.0
 bend_incline = 0.0
 bank_degrees = 45.0
-bank_ease = 0.22
+bank_ease = 0.1

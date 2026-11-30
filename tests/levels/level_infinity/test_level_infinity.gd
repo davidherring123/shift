@@ -1,7 +1,8 @@
 extends SceneTree
 ## Run: scripts/test.sh tests/levels/level_infinity/test_level_infinity.gd
-## Checks that both loops leave and rejoin the deck flush at its edge centers,
-## and that each victim pad touches its loop's inner edge, level with it.
+## Checks that the runways run straight out from the deck's edge centers, that
+## both loops leave and rejoin runway ends flush, and that each victim pad
+## touches its loop's inner edge, level with it.
 
 const LEVEL := preload("res://levels/level_infinity/level_infinity.tscn")
 # Authored positions are rounded to 0.01 mm.
@@ -29,8 +30,17 @@ func _run() -> void:
 	var deck := course.get_node("StartDeck") as SquarePlatform
 	# Each loop leaves one edge heading out and comes back through the next edge
 	# clockwise, heading in.
-	_check_loop(deck, course.get_node("TurnNorth"), Vector3.FORWARD, Vector3.RIGHT)
-	_check_loop(deck, course.get_node("TurnSouth"), Vector3.BACK, Vector3.LEFT)
+	var sides := {
+		"RunwayNorth": Vector3.FORWARD,
+		"RunwayEast": Vector3.RIGHT,
+		"RunwaySouth": Vector3.BACK,
+		"RunwayWest": Vector3.LEFT,
+	}
+	for runway_name: String in sides:
+		_check_runway(deck, course.get_node(runway_name), sides[runway_name])
+	var runway := (course.get_node("RunwayNorth") as SquarePlatform).settings
+	_check_loop(deck, course.get_node("TurnNorth"), Vector3.FORWARD, Vector3.RIGHT, runway)
+	_check_loop(deck, course.get_node("TurnSouth"), Vector3.BACK, Vector3.LEFT, runway)
 	var pads := {
 		"NorthPad1": ["TurnNorth", 0.25, "NorthVictim1"],
 		"NorthPad2": ["TurnNorth", 0.75, "NorthVictim2"],
@@ -47,16 +57,36 @@ func _run() -> void:
 	quit(1 if failures else 0)
 
 
-func _check_loop(deck: SquarePlatform, turn: BankedTurn, out: Vector3, back: Vector3) -> void:
-	var settings := turn.settings
+# A runway spans from the deck's edge center straight out along `out`, as wide
+# as the track and level with the deck top.
+func _check_runway(deck: SquarePlatform, runway: SquarePlatform, out: Vector3) -> void:
 	var half := deck.settings.size * 0.5
+	var middle := deck.global_position + out * (half + runway.settings.depth * 0.5)
+	_check(_near(runway.global_position, middle), runway.name + " leaves its deck edge center")
+	var along := (runway.global_basis * Vector3.BACK).abs()
+	_check(along.distance_to(out.abs()) < TOLERANCE, runway.name + " runs straight out")
+	_check(
+		is_equal_approx(runway.settings.thickness, deck.settings.thickness),
+		runway.name + " is flush",
+	)
+
+
+func _check_loop(
+	deck: SquarePlatform, turn: BankedTurn, out: Vector3, back: Vector3, runway: SquareSettings
+) -> void:
+	var settings := turn.settings
+	var half := deck.settings.size * 0.5 + runway.depth
 	var top := deck.global_position + Vector3.UP * deck.settings.thickness * 0.5
 	var entry := top + out * half
-	_check(_near(turn.global_position, entry), turn.name + " starts at its deck edge center")
+	_check(_near(turn.global_position, entry), turn.name + " starts at its runway's end")
 	_check(_heading(turn.global_basis).distance_to(out) < TOLERANCE, turn.name + " heads out")
 	var exit := turn.get_node("Exit") as Node3D
-	_check(_near(exit.global_position, top + back * half), turn.name + " ends at the next edge")
+	_check(_near(exit.global_position, top + back * half), turn.name + " ends at the next runway")
 	_check(_heading(exit.global_basis).distance_to(-back) < TOLERANCE, turn.name + " heads in")
+	_check(
+		is_equal_approx(settings.entry_width, runway.size),
+		turn.name + " matches the runway width",
+	)
 	var flat := settings.entry_incline + settings.exit_incline + settings.bend_incline
 	_check(is_zero_approx(flat), turn.name + " stays level")
 

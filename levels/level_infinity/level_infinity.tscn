@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://2i0liaiub6sk" path="res://environment/platform/square_platform.tscn" id="5_n0y10"]
 [ext_resource type="Resource" uid="uid://b2i6ffspeb4j1" path="res://levels/level_infinity/infinity_deck_settings.tres" id="6_18iv1"]
 [ext_resource type="PackedScene" uid="uid://billo7jxeyby6" path="res://environment/platform/banked_turn.tscn" id="7_apd82"]
+[ext_resource type="Resource" uid="uid://dhiwxmnqmtemp" path="res://levels/level_infinity/infinity_runway_settings.tres" id="7_ogskt"]
 [ext_resource type="Resource" uid="uid://c2rlhhe6l03e" path="res://levels/level_infinity/infinity_turn_settings.tres" id="8_kfr0h"]
 [ext_resource type="PackedScene" uid="uid://quha41c6wjp8" path="res://environment/platform/octagon_platform.tscn" id="9_q411r"]
 [ext_resource type="Resource" uid="uid://dqeo33aibutw6" path="res://levels/level_infinity/infinity_victim_pad_settings.tres" id="10_ees53"]
@@ -36,30 +37,46 @@ environment = ExtResource("3_ogskt")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, 0)
 settings = ExtResource("6_18iv1")
 
+[node name="RunwayNorth" parent="StaticLevel" unique_id=2008433871 instance=ExtResource("5_n0y10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, -11.5)
+settings = ExtResource("7_ogskt")
+
+[node name="RunwayEast" parent="StaticLevel" unique_id=1375216894 instance=ExtResource("5_n0y10")]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 11.5, 30, 0)
+settings = ExtResource("7_ogskt")
+
+[node name="RunwaySouth" parent="StaticLevel" unique_id=1852569337 instance=ExtResource("5_n0y10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, 11.5)
+settings = ExtResource("7_ogskt")
+
+[node name="RunwayWest" parent="StaticLevel" unique_id=1840567955 instance=ExtResource("5_n0y10")]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, -11.5, 30, 0)
+settings = ExtResource("7_ogskt")
+
 [node name="TurnNorth" parent="StaticLevel" unique_id=1289859830 instance=ExtResource("7_apd82")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30.5, -4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30.5, -19)
 settings = ExtResource("8_kfr0h")
 
 [node name="TurnSouth" parent="StaticLevel" unique_id=387652211 instance=ExtResource("7_apd82")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 30.5, 4)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 30.5, 19)
 settings = ExtResource("8_kfr0h")
 
 [node name="Pads" type="Node3D" parent="StaticLevel" unique_id=1788796446]
 
 [node name="NorthPad1" parent="StaticLevel/Pads" unique_id=472512084 instance=ExtResource("9_q411r")]
-transform = Transform3D(0.66312295, 0, -0.7485105, 0, 1, 0, 0.7485105, 0, 0.66312295, 7.22724, 29.41848, -15.0008)
+transform = Transform3D(0.49999955, 0, -0.8660257, 0, 1, 0, 0.8660257, 0, 0.49999955, 15.37589, 29.41848, -43.49073)
 settings = ExtResource("10_ees53")
 
 [node name="NorthPad2" parent="StaticLevel/Pads" unique_id=224341989 instance=ExtResource("9_q411r")]
-transform = Transform3D(-0.7485109, 0, 0.6631225, 0, 1, 0, -0.6631225, 0, -0.7485109, 15.0008, 29.41848, -7.22724)
+transform = Transform3D(-0.8660255, 0, 0.49999982, 0, 1, 0, -0.49999982, 0, -0.8660255, 43.49072, 29.41848, -15.3759)
 settings = ExtResource("10_ees53")
 
 [node name="SouthPad1" parent="StaticLevel/Pads" unique_id=814024283 instance=ExtResource("9_q411r")]
-transform = Transform3D(-0.6631225, 0, 0.7485109, 0, 1, 0, -0.7485109, 0, -0.6631225, -7.22724, 29.41848, 15.0008)
+transform = Transform3D(-0.49999985, 0, 0.8660255, 0, 1, 0, -0.8660255, 0, -0.49999985, -15.37589, 29.41848, 43.49074)
 settings = ExtResource("10_ees53")
 
 [node name="SouthPad2" parent="StaticLevel/Pads" unique_id=1784365440 instance=ExtResource("9_q411r")]
-transform = Transform3D(0.7485107, 0, -0.6631227, 0, 1, 0, 0.6631227, 0, 0.7485107, -15.0008, 29.41848, 7.22724)
+transform = Transform3D(0.86602527, 0, -0.50000024, 0, 1, 0, 0.50000024, 0, 0.86602527, -43.49072, 29.41848, 15.3759)
 settings = ExtResource("10_ees53")
 
 [node name="Perches" type="Node3D" parent="StaticLevel" unique_id=1581222759]
@@ -73,19 +90,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.25, 30.5, 3.25)
 settings = ExtResource("12_1ldpc")
 
 [node name="NorthPerch" parent="StaticLevel/Perches" unique_id=1356861121 instance=ExtResource("9_q411r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.88378, 30, -10.88378)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.67557, 30, -25.67558)
 settings = ExtResource("13_70se8")
 
 [node name="NorthBrazier" parent="StaticLevel/Perches" unique_id=330849828 instance=ExtResource("11_6v78a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.88378, 30.5, -10.88378)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.67557, 30.5, -25.67558)
 settings = ExtResource("14_htiv5")
 
 [node name="SouthPerch" parent="StaticLevel/Perches" unique_id=1291248666 instance=ExtResource("9_q411r")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.88378, 30, 10.88378)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.67557, 30, 25.67558)
 settings = ExtResource("13_70se8")
 
 [node name="SouthBrazier" parent="StaticLevel/Perches" unique_id=1012332341 instance=ExtResource("11_6v78a")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.88378, 30.5, 10.88378)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.67557, 30.5, 25.67558)
 settings = ExtResource("14_htiv5")
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1617381334]
@@ -97,17 +114,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 32, 0)
 [node name="Victims" type="Node3D" parent="." unique_id=828733724]
 
 [node name="NorthVictim1" parent="Victims" unique_id=2133358418 instance=ExtResource("16_saxdp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.29887, 29.91848, -16.04872)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.67589, 29.91848, -44.70317)
 use_shoulder_accent = true
 
 [node name="NorthVictim2" parent="Victims" unique_id=2142378737 instance=ExtResource("16_saxdp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.04872, 29.91848, -6.29887)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.70316, 29.91848, -14.6759)
 use_shoulder_accent = true
 
 [node name="SouthVictim1" parent="Victims" unique_id=71058830 instance=ExtResource("16_saxdp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.29887, 29.91848, 16.04872)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.67589, 29.91848, 44.70317)
 use_shoulder_accent = true
 
 [node name="SouthVictim2" parent="Victims" unique_id=1595799307 instance=ExtResource("16_saxdp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.04872, 29.91848, 6.29887)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.70316, 29.91848, 14.6759)
 use_shoulder_accent = true
