@@ -203,7 +203,7 @@ func _update_magnet_status() -> void:
 	var status := get_tree().get_first_node_in_group(&"magnet_status") as Label
 	if status:
 		if magnet_enabled:
-			status.text = "MAGNET: %ds  •  Hold left-click to attract" % ceili(magnet_time_left)
+			status.text = "MAGNET: %ds\nHold left-click to attract" % ceili(magnet_time_left)
 			status.modulate = Color(0.4, 0.9, 1.0)
 		else:
 			status.text = "MAGNET: OFF"
