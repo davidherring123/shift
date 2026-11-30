@@ -11,6 +11,8 @@ var index: int = 0
 var _hovered := false
 
 @onready var _title_label: Label = $Margin/Row/Text/Title
+@onready var _high_score_label: Label = $Margin/Row/HighScore
+@onready var _no_score_label: Label = $Margin/Row/NoScore
 @onready var _content: Control = $Margin
 
 
@@ -36,8 +38,19 @@ func _apply() -> void:
 	if definition == null:
 		disabled = true
 		_title_label.text = "Missing level"
+		refresh_score()
 		return
 	_title_label.text = definition.title if not definition.title.is_empty() else definition.id
+	refresh_score()
+
+
+## Shows this level's best session score, or a dash when it has none yet.
+func refresh_score() -> void:
+	var best := -1 if definition == null else HighScores.get_best(definition.id)
+	_high_score_label.visible = best >= 0
+	_no_score_label.visible = definition != null and best < 0
+	if best >= 0:
+		_high_score_label.text = str(best)
 
 
 func _set_hovered(value: bool) -> void:

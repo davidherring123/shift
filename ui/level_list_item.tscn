@@ -43,3 +43,19 @@ layout_mode = 2
 theme_type_variation = &"ItemTitleLabel"
 text = "Level title"
 uppercase = true
+
+[node name="HighScore" type="Label" parent="Margin/Row" unique_id=1467113386]
+visible = false
+use_parent_material = true
+layout_mode = 2
+theme_type_variation = &"ItemTitleLabel"
+text = "0"
+horizontal_alignment = 2
+uppercase = true
+
+[node name="NoScore" type="Label" parent="Margin/Row" unique_id=1827942279]
+use_parent_material = true
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "—"
+horizontal_alignment = 2
