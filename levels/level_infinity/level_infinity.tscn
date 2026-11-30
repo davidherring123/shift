@@ -10,7 +10,6 @@
 [ext_resource type="Resource" uid="uid://dhiwxmnqmtemp" path="res://levels/level_infinity/infinity_runway_settings.tres" id="7_ogskt"]
 [ext_resource type="Resource" uid="uid://c2rlhhe6l03e" path="res://levels/level_infinity/infinity_turn_settings.tres" id="8_kfr0h"]
 [ext_resource type="PackedScene" uid="uid://quha41c6wjp8" path="res://environment/platform/octagon_platform.tscn" id="9_q411r"]
-[ext_resource type="Resource" uid="uid://dqeo33aibutw6" path="res://levels/level_infinity/infinity_victim_pad_settings.tres" id="10_ees53"]
 [ext_resource type="PackedScene" uid="uid://6m5g34362py0" path="res://environment/brazier/brazier.tscn" id="11_6v78a"]
 [ext_resource type="Resource" uid="uid://c5gv3utchlpa0" path="res://levels/level_infinity/infinity_corner_brazier_settings.tres" id="12_1ldpc"]
 [ext_resource type="Resource" uid="uid://b6ipgc812cdjd" path="res://levels/level_infinity/infinity_perch_settings.tres" id="13_70se8"]
@@ -61,24 +60,6 @@ settings = ExtResource("8_kfr0h")
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 30.5, 19)
 settings = ExtResource("8_kfr0h")
 
-[node name="Pads" type="Node3D" parent="StaticLevel" unique_id=1788796446]
-
-[node name="NorthPad1" parent="StaticLevel/Pads" unique_id=472512084 instance=ExtResource("9_q411r")]
-transform = Transform3D(0.49999955, 0, -0.8660257, 0, 1, 0, 0.8660257, 0, 0.49999955, 15.37589, 29.41848, -43.49073)
-settings = ExtResource("10_ees53")
-
-[node name="NorthPad2" parent="StaticLevel/Pads" unique_id=224341989 instance=ExtResource("9_q411r")]
-transform = Transform3D(-0.8660255, 0, 0.49999982, 0, 1, 0, -0.49999982, 0, -0.8660255, 43.49072, 29.41848, -15.3759)
-settings = ExtResource("10_ees53")
-
-[node name="SouthPad1" parent="StaticLevel/Pads" unique_id=814024283 instance=ExtResource("9_q411r")]
-transform = Transform3D(-0.49999985, 0, 0.8660255, 0, 1, 0, -0.8660255, 0, -0.49999985, -15.37589, 29.41848, 43.49074)
-settings = ExtResource("10_ees53")
-
-[node name="SouthPad2" parent="StaticLevel/Pads" unique_id=1784365440 instance=ExtResource("9_q411r")]
-transform = Transform3D(0.86602527, 0, -0.50000024, 0, 1, 0, 0.50000024, 0, 0.86602527, -43.49072, 29.41848, 15.3759)
-settings = ExtResource("10_ees53")
-
 [node name="Perches" type="Node3D" parent="StaticLevel" unique_id=1581222759]
 
 [node name="NorthEastBrazier" parent="StaticLevel/Perches" unique_id=40059626 instance=ExtResource("11_6v78a")]
@@ -114,17 +95,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 32, 0)
 [node name="Victims" type="Node3D" parent="." unique_id=828733724]
 
 [node name="NorthVictim1" parent="Victims" unique_id=2133358418 instance=ExtResource("16_saxdp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.67589, 29.91848, -44.70317)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.91414, 30.5, -47.7546)
 use_shoulder_accent = true
 
 [node name="NorthVictim2" parent="Victims" unique_id=2142378737 instance=ExtResource("16_saxdp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.70316, 29.91848, -14.6759)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.75459, 30.5, -12.91416)
 use_shoulder_accent = true
 
 [node name="SouthVictim1" parent="Victims" unique_id=71058830 instance=ExtResource("16_saxdp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.67589, 29.91848, 44.70317)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.91414, 30.5, 47.7546)
 use_shoulder_accent = true
 
 [node name="SouthVictim2" parent="Victims" unique_id=1595799307 instance=ExtResource("16_saxdp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.70316, 29.91848, 14.6759)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.75459, 30.5, 12.91416)
 use_shoulder_accent = true

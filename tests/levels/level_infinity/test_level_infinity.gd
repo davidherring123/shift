@@ -1,14 +1,12 @@
 extends SceneTree
 ## Run: scripts/test.sh tests/levels/level_infinity/test_level_infinity.gd
 ## Checks that the runways run straight out from the deck's edge centers, that
-## both loops leave and rejoin runway ends flush, and that each victim pad
-## touches its loop's inner edge, level with it.
+## both loops leave and rejoin runway ends flush, and that the victims stand on
+## the loops' centerlines a quarter and three quarters of the way around.
 
 const LEVEL := preload("res://levels/level_infinity/level_infinity.tscn")
 # Authored positions are rounded to 0.01 mm.
 const TOLERANCE := 0.001
-# How far each victim stands in from its pad's track-side flat.
-const VICTIM_INSET := 0.6
 
 var failures := 0
 
@@ -41,18 +39,16 @@ func _run() -> void:
 	var runway := (course.get_node("RunwayNorth") as SquarePlatform).settings
 	_check_loop(deck, course.get_node("TurnNorth"), Vector3.FORWARD, Vector3.RIGHT, runway)
 	_check_loop(deck, course.get_node("TurnSouth"), Vector3.BACK, Vector3.LEFT, runway)
-	var pads := {
-		"NorthPad1": ["TurnNorth", 0.25, "NorthVictim1"],
-		"NorthPad2": ["TurnNorth", 0.75, "NorthVictim2"],
-		"SouthPad1": ["TurnSouth", 0.25, "SouthVictim1"],
-		"SouthPad2": ["TurnSouth", 0.75, "SouthVictim2"],
+	var victims := {
+		"NorthVictim1": ["TurnNorth", 0.25],
+		"NorthVictim2": ["TurnNorth", 0.75],
+		"SouthVictim1": ["TurnSouth", 0.25],
+		"SouthVictim2": ["TurnSouth", 0.75],
 	}
-	for pad_name: String in pads:
-		var entry: Array = pads[pad_name]
-		var pad := course.get_node("Pads/" + pad_name) as OctagonPlatform
-		var turn := course.get_node(entry[0]) as BankedTurn
-		var victim := level.get_node("Victims/" + entry[2]) as Node3D
-		_check_pad(pad, turn, entry[1], victim)
+	for victim_name: String in victims:
+		var entry: Array = victims[victim_name]
+		var victim := level.get_node("Victims/" + victim_name) as Node3D
+		_check_victim(victim, course.get_node(entry[0]), entry[1])
 	level.free()
 	quit(1 if failures else 0)
 
@@ -91,28 +87,11 @@ func _check_loop(
 	_check(is_zero_approx(flat), turn.name + " stays level")
 
 
-# The pad's flat faces the track and touches its inner edge at `t`, with its top
-# level with that edge, and the victim stands on the pad near that flat.
-func _check_pad(pad: OctagonPlatform, turn: BankedTurn, t: float, victim: Node3D) -> void:
+# The victim stands on the turn's centerline at `t` of the way around.
+func _check_victim(victim: Node3D, turn: BankedTurn, t: float) -> void:
 	var frames := turn.get_frames()
-	var index := roundi(t * (frames.size() - 1))
-	var frame := frames[index]
-	var edge := turn.global_transform * _inner_edge(turn, frame, float(index) / (frames.size() - 1))
-	var inward := turn.global_basis * Vector3(frame.basis.x.x, 0.0, frame.basis.x.z).normalized()
-	var pad_top := pad.global_position + Vector3.UP * pad.settings.thickness * 0.5
-	var touch := pad_top - inward * pad.settings.across_flats * 0.5
-	_check(_near(touch, edge), "%s touches %s's inner edge" % [pad.name, turn.name])
-	var facing := pad.global_basis * Vector3.LEFT
-	_check(facing.distance_to(-inward) < TOLERANCE, pad.name + " turns a flat to the track")
-	# Close to the track, so a ball hugging the inner edge clips the victim.
-	var stand := touch + inward * VICTIM_INSET
-	_check(_near(victim.global_position, stand), victim.name + " stands at the edge of " + pad.name)
-
-
-# The inside edge of a right turn's cross-section is its last point.
-func _inner_edge(turn: BankedTurn, frame: Transform3D, t: float) -> Vector3:
-	var lanes := 24
-	return turn.get_section(frame, t, lanes)[0][lanes]
+	var spot := turn.global_transform * frames[roundi(t * (frames.size() - 1))].origin
+	_check(_near(victim.global_position, spot), "%s stands on %s" % [victim.name, turn.name])
 
 
 func _heading(basis: Basis) -> Vector3:
