@@ -95,12 +95,23 @@ func check_fast_ball_kills() -> void:
 	var level := make_level()
 	var victim := make_victim(level)
 	var deaths: Array[Node3D] = []
-	victim.died.connect(func(killer: Node3D) -> void: deaths.append(killer))
+	var death_speeds: Array[float] = []
 	var ball := BALL_SCENE.instantiate() as RigidBody3D
+	victim.died.connect(
+		func(killer: Node3D) -> void:
+			deaths.append(killer)
+			death_speeds.append(ball.linear_velocity.length())
+	)
 	launch(level, ball, 8.0)
 	await frames(90)
 	check(victim.dead, "A fast ball (8 m/s) should kill the victim")
 	check(deaths.size() == 1 and deaths[0] == ball, "died should fire once with the ball")
+	check(
+		victim.hit_speed > 0.0
+		and death_speeds.size() == 1
+		and is_equal_approx(victim.hit_speed, death_speeds[0]),
+		"hit_speed should match the ball's speed at the kill",
+	)
 	check(victim.ragdoll != null, "Death should build the ragdoll")
 	if victim.ragdoll == null:
 		level.free()
