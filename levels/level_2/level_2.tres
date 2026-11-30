@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="LevelDefinition" format=3 uid="uid://dtw17ewk08741"]
 
-[ext_resource type="Resource" uid="uid://dolkoxyp4yynl" path="res://levels/level_spiral/level_spiral.tres" id="1_pcvlr"]
+[ext_resource type="Resource" uid="uid://bfyyxmtn7dxst" path="res://levels/level_infinity/level_infinity.tres" id="1_pcvlr"]
 [ext_resource type="Script" uid="uid://n5jcgiluegnv" path="res://levels/level_definition.gd" id="2_visqf"]
 
 [resource]
