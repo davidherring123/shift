@@ -29,6 +29,7 @@ func step(
 	ball.debug_drive_force = Vector3.ZERO
 	ball.debug_torque = Vector3.ZERO
 	ball.debug_magnet_force = Vector3.ZERO
+	ball.debug_gravity_relief = Vector3.ZERO
 	if resetting:
 		transition_to(State.RESETTING)
 	else:
@@ -36,8 +37,10 @@ func step(
 	match state:
 		State.NORMAL:
 			_apply_drive(drive_force, drive_torque)
+			_apply_wall_gravity_relief()
 		State.MAGNETIC:
 			_apply_drive(drive_force, drive_torque)
+			_apply_wall_gravity_relief()
 			_apply_magnetic_forces(delta)
 		State.RESETTING:
 			pass
@@ -61,6 +64,20 @@ func _apply_drive(force: Vector3, torque: Vector3) -> void:
 		ball.apply_central_force(force)
 	if not torque.is_zero_approx():
 		ball.apply_torque(torque)
+
+
+# Touching magnetic walls lightens the ball. Overlapping walls use the largest
+# reduction rather than stacking.
+func _apply_wall_gravity_relief() -> void:
+	var kept := 1.0
+	for body: Node3D in ball.get_colliding_bodies():
+		if body is MagneticWall:
+			kept = minf(kept, body.get_contact_gravity_scale())
+	if kept >= 1.0:
+		return
+	var relief := -ball.get_gravity() * ball.gravity_scale * ball.mass * (1.0 - kept)
+	ball.debug_gravity_relief = relief
+	ball.apply_central_force(relief)
 
 
 func _apply_magnetic_forces(delta: float) -> void:

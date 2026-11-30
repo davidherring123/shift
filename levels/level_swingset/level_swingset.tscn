@@ -1,0 +1,194 @@
+[gd_scene format=3 uid="uid://cuyirvfxyvf8w"]
+
+[ext_resource type="Script" uid="uid://d05wl1jxmo44w" path="res://levels/level_root.gd" id="1_i1gwl"]
+[ext_resource type="PackedScene" uid="uid://dtna3g2c7w8j6" path="res://environment/cavern/cavern_world_environment.tscn" id="2_jqv5b"]
+[ext_resource type="Environment" uid="uid://c3swgnv8r1k4p" path="res://levels/level_swingset/swingset_environment.tres" id="3_gpxf0"]
+[ext_resource type="PackedScene" uid="uid://dppmntcss2v15" path="res://environment/cavern/cavern.tscn" id="4_arx41"]
+[ext_resource type="PackedScene" uid="uid://quha41c6wjp8" path="res://environment/platform/octagon_platform.tscn" id="5_shbbn"]
+[ext_resource type="Resource" uid="uid://bolcqpfh8lv25" path="res://levels/level_swingset/swingset_start_deck_settings.tres" id="6_yb7nt"]
+[ext_resource type="PackedScene" uid="uid://6m5g34362py0" path="res://environment/brazier/brazier.tscn" id="7_aklcy"]
+[ext_resource type="Script" uid="uid://t8n1lcj0rse2" path="res://environment/brazier/brazier_settings.gd" id="8_uw04p"]
+[ext_resource type="PackedScene" uid="uid://dhkcqfmqe1bbf" path="res://environment/magnet/magnet_power_up.tscn" id="9_xcycq"]
+[ext_resource type="Resource" uid="uid://do1f7vrrlyey2" path="res://levels/level_swingset/swingset_magnet_power_up_settings.tres" id="10_0qn32"]
+[ext_resource type="PackedScene" uid="uid://n0686yo7ypmm" path="res://environment/platform/limestone_slope.tscn" id="11_odba6"]
+[ext_resource type="Script" uid="uid://0nmi3xq52cr0" path="res://environment/ramp/ramp_settings.gd" id="12_6sva0"]
+[ext_resource type="PackedScene" uid="uid://2i0liaiub6sk" path="res://environment/platform/square_platform.tscn" id="13_incu6"]
+[ext_resource type="Resource" uid="uid://ccpv6u8q0imr6" path="res://levels/level_swingset/swingset_runway_settings.tres" id="14_0ld8n"]
+[ext_resource type="PackedScene" uid="uid://7rbqqa4yt4nq" path="res://environment/archway/floating_archway.tscn" id="15_0jh35"]
+[ext_resource type="Resource" uid="uid://n2yt4p8aw8ll" path="res://levels/level_swingset/swingset_swing_deck_settings.tres" id="16_s7a68"]
+[ext_resource type="PackedScene" uid="uid://c6b4nvtkd7t2x" path="res://environment/magnet/magnetic_wall.tscn" id="17_260no"]
+[ext_resource type="Script" uid="uid://k3pt0xkvwanf" path="res://environment/magnet/magnetic_wall_settings.gd" id="18_d2dn3"]
+[ext_resource type="PackedScene" uid="uid://c5ufd3cn6mcq6" path="res://boulder/ball.tscn" id="19_ng0f7"]
+[ext_resource type="PackedScene" uid="uid://b6aj6eaagpt02" path="res://characters/victim/victim.tscn" id="20_jg2p4"]
+
+[sub_resource type="Resource" id="Resource_jqv5b"]
+resource_local_to_scene = true
+script = ExtResource("8_uw04p")
+light_energy = 8.5
+light_range = 32.0
+frames_per_second = 20.0
+frame_step = 2
+pulse_strength = 0.3
+
+[sub_resource type="Resource" id="Resource_gpxf0"]
+resource_local_to_scene = true
+script = ExtResource("8_uw04p")
+light_energy = 8.5
+light_range = 32.0
+frames_per_second = 20.0
+frame_step = 2
+pulse_strength = 0.3
+
+[sub_resource type="Resource" id="Resource_arx41"]
+resource_local_to_scene = true
+script = ExtResource("12_6sva0")
+incline_degrees = 15.0
+width = 6.0
+length = 20.0
+
+[sub_resource type="Resource" id="Resource_shbbn"]
+resource_local_to_scene = true
+script = ExtResource("8_uw04p")
+light_energy = 8.5
+light_range = 32.0
+frames_per_second = 20.0
+frame_step = 2
+pulse_strength = 0.3
+
+[sub_resource type="Resource" id="Resource_yb7nt"]
+resource_local_to_scene = true
+script = ExtResource("12_6sva0")
+incline_degrees = 12.0
+width = 6.0
+length = 16.0
+
+[sub_resource type="Resource" id="Resource_aklcy"]
+resource_local_to_scene = true
+script = ExtResource("18_d2dn3")
+
+[sub_resource type="Resource" id="Resource_uw04p"]
+resource_local_to_scene = true
+script = ExtResource("12_6sva0")
+incline_degrees = 12.0
+width = 6.0
+length = 21.0
+
+[sub_resource type="Resource" id="Resource_xcycq"]
+resource_local_to_scene = true
+script = ExtResource("18_d2dn3")
+
+[sub_resource type="Resource" id="Resource_0qn32"]
+resource_local_to_scene = true
+script = ExtResource("8_uw04p")
+light_energy = 8.5
+light_range = 32.0
+frames_per_second = 20.0
+frame_step = 2
+pulse_strength = 0.3
+
+[sub_resource type="Resource" id="Resource_odba6"]
+resource_local_to_scene = true
+script = ExtResource("8_uw04p")
+light_energy = 8.5
+light_range = 32.0
+frames_per_second = 20.0
+frame_step = 2
+pulse_strength = 0.3
+
+[node name="LevelSwingset" type="Node3D" unique_id=433476636]
+script = ExtResource("1_i1gwl")
+player_path = NodePath("Ball")
+spawn_point_path = NodePath("SpawnPoint")
+objects_path = NodePath("StaticLevel")
+
+[node name="Environment" type="Node3D" parent="." unique_id=286802369]
+
+[node name="WorldEnvironment" parent="Environment" unique_id=1734932184 instance=ExtResource("2_jqv5b")]
+environment = ExtResource("3_gpxf0")
+
+[node name="Cavern" parent="Environment" unique_id=1586637102 instance=ExtResource("4_arx41")]
+
+[node name="StaticLevel" type="Node3D" parent="." unique_id=2089184200]
+
+[node name="StartDeck" parent="StaticLevel" unique_id=472512084 instance=ExtResource("5_shbbn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 39.5, 0)
+settings = ExtResource("6_yb7nt")
+
+[node name="StartBrazierLeft" parent="StaticLevel" unique_id=40059626 instance=ExtResource("7_aklcy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 40, 3)
+settings = SubResource("Resource_jqv5b")
+
+[node name="StartBrazierRight" parent="StaticLevel" unique_id=1345810615 instance=ExtResource("7_aklcy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 40, 3)
+settings = SubResource("Resource_gpxf0")
+
+[node name="MagnetPickup" parent="StaticLevel" unique_id=160438809 instance=ExtResource("9_xcycq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 41.5, -1.5)
+settings = ExtResource("10_0qn32")
+
+[node name="Ramp1" parent="StaticLevel" unique_id=1366643647 instance=ExtResource("11_odba6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 40, -7.243)
+settings = SubResource("Resource_arx41")
+
+[node name="Runway" parent="StaticLevel" unique_id=626242833 instance=ExtResource("13_incu6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 34.141, -34.243)
+settings = ExtResource("14_0ld8n")
+
+[node name="Arch1" parent="StaticLevel" unique_id=124571377 instance=ExtResource("15_0jh35")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 37.798473, -51.86062)
+
+[node name="SwingDeck" parent="StaticLevel" unique_id=714661885 instance=ExtResource("5_shbbn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 37.5, -77)
+settings = ExtResource("16_s7a68")
+
+[node name="SwingBrazier" parent="StaticLevel" unique_id=966146055 instance=ExtResource("7_aklcy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.035674095, 38, -81.12396)
+settings = SubResource("Resource_shbbn")
+
+[node name="Ramp2" parent="StaticLevel" unique_id=1707304581 instance=ExtResource("11_odba6")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.828, 38, -77)
+settings = SubResource("Resource_yb7nt")
+
+[node name="Wall1" parent="StaticLevel" unique_id=56983524 instance=ExtResource("17_260no")]
+transform = Transform3D(0.9781476, 0.2079117, 0, -0.2079117, 0.9781476, 0, 0, 0, 1, 27.83, 34.1, -73.5)
+shape_settings = SubResource("Resource_aklcy")
+
+[node name="FloorB" parent="StaticLevel" unique_id=340587157 instance=ExtResource("11_odba6")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 34.828, 28.257484, -77)
+settings = SubResource("Resource_uw04p")
+
+[node name="Wall2" parent="StaticLevel" unique_id=478591270 instance=ExtResource("17_260no")]
+transform = Transform3D(0.9781476, 0.2079117, 0, -0.2079117, 0.9781476, 0, 0, 0, 1, 62.789337, 24.030691, -80.22673)
+shape_settings = SubResource("Resource_xcycq")
+
+[node name="EndDeck" parent="StaticLevel" unique_id=843939817 instance=ExtResource("5_shbbn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.947495, 19.741577, -77)
+settings = ExtResource("6_yb7nt")
+
+[node name="EndBrazierLeft" parent="StaticLevel" unique_id=1263786843 instance=ExtResource("7_aklcy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.337845, 20.397823, -73)
+settings = SubResource("Resource_0qn32")
+
+[node name="EndBrazierRight" parent="StaticLevel" unique_id=343217640 instance=ExtResource("7_aklcy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.947495, 20.241577, -81)
+settings = SubResource("Resource_odba6")
+
+[node name="SpawnPoint" type="Marker3D" parent="." unique_id=1561510068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 42, 2.5)
+
+[node name="Ball" parent="." unique_id=348468945 instance=ExtResource("19_ng0f7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 42, 2.5)
+
+[node name="Victims" type="Node3D" parent="." unique_id=1016179863]
+
+[node name="SwingDeckVictim" parent="Victims" unique_id=2133358418 instance=ExtResource("20_jg2p4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 38, -77)
+use_shoulder_accent = true
+
+[node name="FloorBVictim" parent="Victims" unique_id=2009703169 instance=ExtResource("20_jg2p4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.83, 26.784485, -77)
+use_shoulder_accent = true
+
+[node name="EndVictim" parent="Victims" unique_id=1789865718 instance=ExtResource("20_jg2p4")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 78.877495, 20.241577, -77)
+use_shoulder_accent = true

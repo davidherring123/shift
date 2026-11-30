@@ -10,5 +10,5 @@ func _ready() -> void:
 func _on_body_entered(body: Node3D) -> void:
 	if is_queued_for_deletion() or settings == null or not body.is_in_group(&"ball"):
 		return
-	if body.call(&"grant_magnet_power", settings.duration):
+	if body.call(&"grant_magnet_power", settings.duration) and settings.consume:
 		queue_free()

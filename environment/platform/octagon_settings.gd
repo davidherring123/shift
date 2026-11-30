@@ -10,7 +10,7 @@ extends Resource
 		side_length = maxf(value, 0.2)
 		emit_changed()
 
-@export_range(0.1, 10.0, 0.1, "suffix:m") var thickness: float = 1.0:
+@export_range(0.1, 10.0, 0.1, "or_greater", "suffix:m") var thickness: float = 1.0:
 	set(value):
 		thickness = maxf(value, 0.1)
 		emit_changed()

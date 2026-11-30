@@ -1,7 +1,7 @@
 @tool
 class_name SquarePlatform
 extends ImpactSurface
-## Limestone square sized by `SquareSettings`. It scales the 7 m limestone tile
+## Limestone square (or rectangle) sized by `SquareSettings`. It scales the 7 m limestone tile
 ## visual, so it keeps the tile's bevel and border, under a matching box collider.
 ## The top surface sits at local Y = settings.thickness / 2.
 
@@ -37,10 +37,11 @@ func _rebuild() -> void:
 	var collision := get_node_or_null("CollisionShape3D") as CollisionShape3D
 	if visual == null or collision == null:
 		return
-	var across := settings.size / TILE_SIZE
-	visual.scale = Vector3(across, settings.thickness, across)
+	visual.scale = Vector3(
+		settings.size / TILE_SIZE, settings.thickness, settings.depth / TILE_SIZE
+	)
 	var box := BoxShape3D.new()
-	box.size = Vector3(settings.size, settings.thickness, settings.size)
+	box.size = Vector3(settings.size, settings.thickness, settings.depth)
 	collision.shape = box
 
 
