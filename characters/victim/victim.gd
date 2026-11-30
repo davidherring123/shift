@@ -11,6 +11,8 @@ const SHOULDER_ACCENT := preload("res://characters/victim/shoulder_accent.gdshad
 @export var boulder_hit_response: ImpactResponse
 
 var dead: bool = false
+## Speed of the lethal body when it killed the victim; 0 if it wasn't a rigid body.
+var hit_speed: float = 0.0
 ## Created on death when settings.use_ragdoll is on.
 var ragdoll: VictimRagdoll
 
@@ -56,6 +58,8 @@ func die(killer: Node3D = null) -> void:
 	if dead:
 		return
 	dead = true
+	if is_instance_valid(killer) and killer is RigidBody3D:
+		hit_speed = (killer as RigidBody3D).linear_velocity.length()
 	if is_instance_valid(killer) and killer.has_method(&"play_character_impact"):
 		var point := hitbox.to_global(Vector3.UP * 0.9)
 		killer.call(&"play_character_impact", point, boulder_hit_response)

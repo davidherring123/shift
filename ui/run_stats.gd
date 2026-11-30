@@ -4,10 +4,13 @@ extends Control
 ##
 ## The shell binds the ball, starts the clock when play begins, and stops and
 ## hides the readout when victory starts. The clock advances in [method _process],
-## so it holds still while the tree is paused.
+## so it holds still while the tree is paused. [member elapsed] and
+## [member top_speed] stay readable after [method stop].
 
 var elapsed := 0.0
 var running := false
+## Highest ball speed seen since [method start], in m/s.
+var top_speed := 0.0
 var _ball: RigidBody3D
 
 @onready var _speed: Label = $Rows/Speed
@@ -25,6 +28,7 @@ func _process(delta: float) -> void:
 func start(ball: RigidBody3D) -> void:
 	_ball = ball
 	elapsed = 0.0
+	top_speed = 0.0
 	running = true
 	_refresh()
 	show()
@@ -39,6 +43,7 @@ func stop() -> void:
 
 func _refresh() -> void:
 	var speed := _ball.linear_velocity.length() if is_instance_valid(_ball) else 0.0
+	top_speed = maxf(top_speed, speed)
 	_speed.text = "%.1f m/s" % speed
 	_time.text = format_time(elapsed)
 
