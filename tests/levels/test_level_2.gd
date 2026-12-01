@@ -1,12 +1,11 @@
 extends SceneTree
-## Headless gameplay check for the authored Level 2 course.
-## Run: Godot --headless --path . --script tests/levels/test_level_2.gd
+## Headless gameplay check for the authored Level 2 course. Level 2 is an
+## uncataloged F6 demo, but the shell can still load it directly.
+## Run: scripts/test.sh tests/levels/test_level_2.gd
 
 const CATALOG := preload("res://levels/level_catalog.tres")
-const LEVEL_ONE := preload("res://levels/level_1/level_1.tres")
 const LEVEL_TWO := preload("res://levels/level_2/level_2.tres")
 const INFINITY := preload("res://levels/level_infinity/level_infinity.tres")
-const TEST_CAVERN := preload("res://levels/level_test_cavern/level_test_cavern.tres")
 const MAIN := preload("res://main.tscn")
 const RUN_TIMEOUT := 12.0
 const MISS_TIMEOUT := 12.0
@@ -29,7 +28,7 @@ func check(condition: bool, message: String) -> void:
 
 
 func run() -> void:
-	_check_catalog_and_chain()
+	_check_chain()
 	await _check_authored_geometry()
 	await _check_gameplay()
 	# Emit the headless regression result for the command-line runner.
@@ -38,28 +37,15 @@ func run() -> void:
 	quit(0 if failures.is_empty() else 1)
 
 
-func _check_catalog_and_chain() -> void:
-	for problem in CATALOG.validate():
-		check(false, problem)
-	var definition: LevelDefinition = CATALOG.get_definition("level_2")
-	check(definition != null, "Level 2 should be registered in the catalog")
-	if definition == null:
-		return
-	check(definition.scene_path == LEVEL_TWO.scene_path, "Level 2 should use its authored scene")
-	check(LEVEL_ONE.next_level != null and LEVEL_ONE.next_level.id == "level_2",
-		"Level 1 should continue into Level 2")
+func _check_chain() -> void:
+	check(LEVEL_TWO.is_valid(), "Level 2's definition should be valid")
+	check(not CATALOG.has_definition(LEVEL_TWO.id), "Level 2 should be hidden from the menu")
 	check(LEVEL_TWO.next_level != null and LEVEL_TWO.next_level.id == INFINITY.id,
 		"Level 2 should continue into Infinity")
-	var ids := CATALOG.get_ids()
-	var level_two_index := ids.find("level_2")
-	var cavern_index := ids.find(TEST_CAVERN.id)
-	check(level_two_index == 2, "Level 2 should appear third in the menu catalog")
-	check(level_two_index >= 0 and level_two_index < cavern_index,
-		"Level 2 should appear before the Test Cavern")
 
 
 func _check_authored_geometry() -> void:
-	var packed := CATALOG.get_scene("level_2")
+	var packed := load(LEVEL_TWO.scene_path) as PackedScene
 	check(packed != null, "Level 2 scene should load")
 	if packed == null:
 		return
@@ -99,7 +85,7 @@ func _check_gameplay() -> void:
 	for row: LevelListItem in menu.find_children("*", "LevelListItem", true, false):
 		if row.definition != null:
 			menu_ids.append(row.definition.id)
-	check(menu_ids.has("level_2"), "The main menu should list Level 2")
+	check(not menu_ids.has(LEVEL_TWO.id), "The main menu should not list Level 2")
 	menu.close_menu()
 	await shell._load_level(LEVEL_TWO)
 	var level := shell._current_level as LevelRoot
