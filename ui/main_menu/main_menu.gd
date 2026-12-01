@@ -17,6 +17,8 @@ signal level_selected(definition: LevelDefinition)
 ## Emitted when the player chooses Quit. The menu also quits by default; set
 ## [member quit_application] to false when the shell wants to handle quitting.
 signal quit_requested
+## The reveal press belongs to the menu, including while the shell's TV is off.
+signal reveal_skipped
 
 const LEVEL_ITEM_SCENE := preload("res://ui/level_list_item.tscn")
 const DEFAULT_CATALOG := preload("res://levels/level_catalog.tres")
@@ -98,6 +100,7 @@ func _input(event: InputEvent) -> void:
 	if event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton:
 		# Skip the wait; this press only reveals the menu, it doesn't activate it.
 		get_viewport().set_input_as_handled()
+		reveal_skipped.emit()
 		_reveal(SKIP_FADE_SECONDS)
 
 

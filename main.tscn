@@ -1,5 +1,9 @@
 [gd_scene format=3 uid="uid://cqk50ta5mjs46"]
 
+[ext_resource type="AudioStreamMP3" uid="uid://boays87w7ows6" path="res://assets/sounds/title/title_ominous_ambiance.mp3" id="title_audio"]
+[ext_resource type="AudioStreamWAV" uid="uid://1kad8h4sqxbi" path="res://assets/sounds/title/short_static_tick.wav" id="power_audio"]
+[ext_resource type="AudioStreamWAV" uid="uid://clkn2uru4fxy0" path="res://assets/sounds/title/vhs_cassette_shortened.wav" id="cassette_audio"]
+[ext_resource type="AudioStreamWAV" uid="uid://ph12f8h6e7pq" path="res://assets/sounds/title/vhs_static_loop.wav" id="static_bed"]
 [ext_resource type="Script" uid="uid://dh6ettyb137wi" path="res://main.gd" id="1_7mycd"]
 [ext_resource type="PackedScene" uid="uid://bw4r1dnxkg52e" path="res://ui/debug/ball_debug.tscn" id="2_h2yge"]
 [ext_resource type="Theme" uid="uid://cn8wtju33nwd2" path="res://ui/shift_theme.tres" id="4_5vw27"]
@@ -20,6 +24,14 @@ script = ExtResource("1_7mycd")
 
 [node name="MenuBackdropHost" type="Node3D" parent="." unique_id=1436500335]
 process_mode = 3
+
+[node name="TitleAmbience" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("title_audio")
+playback_type = 1
+
+[node name="TitleStatic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("static_bed")
+playback_type = 1
 
 [node name="LevelHost" type="Node3D" parent="." unique_id=794335711]
 process_mode = 1
@@ -157,6 +169,13 @@ mouse_filter = 2
 script = ExtResource("12_ycdy4")
 delay = 0.15
 duration = 0.45
+
+[node name="StaticTick" type="AudioStreamPlayer" parent="MenuCRT/PowerOn"]
+stream = ExtResource("power_audio")
+
+[node name="Cassette" type="AudioStreamPlayer" parent="MenuCRT/PowerOn"]
+stream = ExtResource("cassette_audio")
+playback_type = 1
 
 [node name="MenuOSD" type="CanvasLayer" parent="." unique_id=930277730]
 layer = 25

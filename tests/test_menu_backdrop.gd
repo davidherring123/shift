@@ -27,34 +27,124 @@ func _run() -> void:
 	current_scene = shell
 	await process_frame
 	_check_intro(shell._menu_backdrop)
-
-	# Pause -> Main Menu: the tree is paused when the player leaves.
-	_leave_menu(shell)
-	paused = true
+	var ambience := shell.get_node("TitleAmbience") as AudioStreamPlayer
+	await _check_early_exit(shell, ambience)
+	shell._pause()
 	shell._return_to_main_menu()
+	var tick := shell.get_node("MenuCRT/PowerOn/StaticTick") as AudioStreamPlayer
+	await _check_insertion_handoff(shell)
 	await _settle()
 	check(not paused, "Returning from pause should unpause the tree")
 	_check_aftermath(shell._menu_backdrop, "after pausing")
 	await _check_menu_reveal(shell)
+	await _check_title_mix(shell, ambience)
+	check(not tick.playing, "The switch should finish without looping on the menu")
 
 	# Victory on a level with no next level returns to the menu.
-	_leave_menu(shell)
-	shell._current_definition = LAST_LEVEL
+	shell._on_level_selected(LAST_LEVEL)
+	check(not ambience.playing and not shell._title_static.playing, "Loading must cut both loops")
+	while shell._loading:
+		# gdstyle:ignore=quality/await-in-loop
+		await process_frame
 	shell._victory = true
 	shell._continue_after_victory()
 	await _settle()
 	_check_aftermath(shell._menu_backdrop, "after victory")
+	await _check_muted_insertion(shell, tick)
 
 	# A failed load falls back to the menu.
-	_leave_menu(shell)
 	shell._fail_level_load("Simulated load failure (expected in this test)")
 	await _settle()
 	_check_aftermath(shell._menu_backdrop, "after a failed load")
+	await _check_skip(shell)
+	_leave_menu(shell)
 
 	# Emit the headless regression result for the command-line runner.
 	# gdstyle:ignore=quality/no-debug-print
 	print("Menu backdrop checks: failures=%d" % failures.size())
 	quit(0 if failures.is_empty() else 1)
+
+
+func _check_muted_insertion(shell: Node, tick: AudioStreamPlayer) -> void:
+	# A suspended browser audio context must not trap the player on a black screen.
+	shell.get_node("MenuCRT/PowerOn/Cassette").stop()
+	await create_timer(shell._menu_crt_power_on.insertion_length() + 0.1).timeout
+	check(tick.playing, "Power-on should proceed without a cassette completion callback")
+
+	_leave_menu(shell)
+	check(not tick.playing, "Leaving during power-on should cancel the static tail")
+
+
+func _check_title_mix(shell: Node, ambience: AudioStreamPlayer) -> void:
+	var bed := shell.get_node("TitleStatic") as AudioStreamPlayer
+	await create_timer(0.15).timeout
+	var early_gain := ambience.volume_linear
+	check(ambience.playing and bed.playing and early_gain > 0.0, "Both loops should fade in")
+	var relative_db := bed.volume_db - ambience.volume_db
+	await create_timer(shell.MENU_FADE_IN).timeout
+	check(ambience.volume_linear > early_gain, "Title audio should fade up")
+	check(
+		relative_db < 0.0 and is_equal_approx(relative_db, bed.volume_db - ambience.volume_db),
+		"The quieter static bed should follow the music fade"
+	)
+	bed.seek(bed.stream.get_length() - 0.15)
+	ambience.seek(ambience.stream.get_length() - 0.15)
+	await create_timer(0.5).timeout
+	check(bed.playing and bed.get_playback_position() < 1.0, "Static should wrap independently")
+	check(
+		ambience.playing and ambience.get_playback_position() < 1.0,
+		"The track should wrap to its opening on the menu"
+	)
+
+
+func _check_insertion_handoff(shell: Node) -> void:
+	var power: ColorRect = shell._menu_crt_power_on
+	var cassette := power.get_node("Cassette") as AudioStreamPlayer
+	var tick := power.get_node("StaticTick") as AudioStreamPlayer
+	check(cassette.playing and not tick.playing, "Return should start a fresh cassette insertion")
+	await create_timer(power.insertion_length() - 0.15).timeout
+	check(
+		power.visible and power.material.get_shader_parameter(&"progress") == 0.0
+		and not tick.playing and not shell._title_ambience.playing,
+		"The TV must stay off until the cassette has been inserted"
+	)
+	await create_timer(0.25).timeout
+	check(tick.playing and not cassette.playing, "Static should follow the full cassette edit")
+	check(not shell._title_ambience.playing and not shell._title_static.playing, "Wait for picture")
+
+
+func _check_skip(shell: Node) -> void:
+	var menu: MainMenu = shell._main_menu
+	var power: ColorRect = shell._menu_crt_power_on
+	var press := InputEventKey.new()
+	press.keycode = KEY_ENTER
+	press.pressed = true
+	menu._input(press)
+	check(menu.visible and not power.visible and not shell._loading, "Skip should only reveal")
+	check(not power.get_node("Cassette").playing and shell._title_ambience.playing, "Skip to music")
+	check(shell._title_static.playing, "Skipping to the menu should start the static bed too")
+	await create_timer(power.insertion_length() + 0.1).timeout
+	check(not power.get_node("StaticTick").playing, "Skipped insertion must not trigger static")
+
+
+func _check_early_exit(shell: Node, ambience: AudioStreamPlayer) -> void:
+	var tick := shell.get_node("MenuCRT/PowerOn/StaticTick") as AudioStreamPlayer
+	var cassette := shell.get_node("MenuCRT/PowerOn/Cassette") as AudioStreamPlayer
+	check(cassette.playing and not tick.playing and not ambience.playing, "Cassette should lead")
+	check((ambience.stream as AudioStreamMP3).loop, "The title track should loop")
+	check(ambience.playback_type == AudioServer.PLAYBACK_TYPE_STREAM, "Stream the long title track")
+	shell.get_node("Menus/MainMenu").close_menu()
+	shell._on_level_selected(LAST_LEVEL)
+	check(not cassette.playing, "Loading must cut an in-flight cassette immediately")
+	while shell._loading:
+		# gdstyle:ignore=quality/await-in-loop
+		await process_frame
+	await create_timer(cassette.stream.get_length() + shell._crt_power_on_length()).timeout
+	check(shell._playing and not ambience.playing, "Early exit must cancel the title cue")
+	shell._pause()
+	check(paused and not ambience.playing and not tick.playing, "Pause must not start title audio")
+	shell._resume()
+	check(not paused and not ambience.playing, "Resume must not start title audio")
 
 
 ## Clears the menu the way loading a level does.
