@@ -51,7 +51,7 @@ var _hitch_log := HitchLog.new()
 @onready var _hud: CanvasLayer = $Hud
 @onready var _magnet_status: Label = $Hud/MagnetStatus
 @onready var _ball_debug: Control = $Hud/BallDebug
-@onready var _world_crt: MeshInstance3D = $WorldCRT
+@onready var _world_crt: ColorRect = $WorldPicture/WorldCRT
 @onready var _menu_crt_power_on: ColorRect = $MenuCRT/PowerOn
 @onready var _title_ambience: AudioStreamPlayer = $TitleAmbience
 @onready var _title_static: AudioStreamPlayer = $TitleStatic
@@ -73,8 +73,6 @@ var _hitch_log := HitchLog.new()
 func _ready() -> void:
 	# Keep the shell responsive to Escape while the level host is paused.
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	# Clip-space quad: its local bounds don't describe its position on screen.
-	RenderingServer.instance_set_ignore_culling(_world_crt.get_instance(), true)
 	_magnet_status.add_to_group(&"magnet_status")
 	_main_menu.quit_application = false
 	_main_menu.reveal_skipped.connect(_skip_menu_startup)
@@ -257,7 +255,7 @@ func _mount_level(level: LevelRoot) -> bool:
 	# The HUD and post-processing draw below the loading screen, so show them now
 	# to warm up their shaders too.
 	_hud.visible = true
-	_world_crt.material_override = GAME_CRT
+	_world_crt.material = GAME_CRT
 	_world_crt.show()
 	return true
 
@@ -457,7 +455,7 @@ func _ensure_player(level: LevelRoot) -> Node3D:
 ## Returns true when it created the backdrop, so its intro has just started.
 ## Without `play_intro` the backdrop opens on its aftermath; the TV still powers on.
 func _ensure_menu_backdrop(play_intro: bool = true) -> bool:
-	_world_crt.material_override = MENU_CRT
+	_world_crt.material = MENU_CRT
 	_world_crt.show()
 	if is_instance_valid(_menu_backdrop):
 		return false
