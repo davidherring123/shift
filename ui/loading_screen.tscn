@@ -21,7 +21,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.035, 0.055, 0.075, 1)
+color = Color(0, 0, 0, 1)
 
 [node name="Center" type="CenterContainer" parent="." unique_id=1475652187]
 layout_mode = 0
@@ -37,8 +37,8 @@ theme_override_constants/separation = 18
 
 [node name="LoadingLabel" type="Label" parent="Center/Content" unique_id=570351598]
 layout_mode = 2
-theme_type_variation = &"TitleLabel"
-text = "Loading..."
+theme_type_variation = &"OsdRowLabel"
+text = "LOADING..."
 horizontal_alignment = 1
 uppercase = true
 
@@ -51,6 +51,7 @@ show_percentage = false
 [node name="StatusLabel" type="Label" parent="Center/Content" unique_id=865767360]
 modulate = Color(1, 1, 1, 0.7)
 layout_mode = 2
+theme_type_variation = &"OsdLegendLabel"
 text = "Preparing shaders..."
 horizontal_alignment = 1
 uppercase = true

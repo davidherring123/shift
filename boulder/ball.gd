@@ -218,12 +218,11 @@ func _update_magnet_status() -> void:
 	# The shell registers its HUD label in this group; standalone F6 has none.
 	var status := get_tree().get_first_node_in_group(&"magnet_status") as Label
 	if status:
+		# VCR on-screen display style: action, then a colon-first value.
 		if magnet_enabled:
-			status.text = "MAGNET: %ds\nHold left-click to attract" % ceili(magnet_time_left)
-			status.modulate = Color(0.4, 0.9, 1.0)
+			status.text = "MAGNET :%02d\nPULL   :L-CLICK" % ceili(magnet_time_left)
 		else:
-			status.text = "MAGNET: OFF"
-			status.modulate = Color.WHITE
+			status.text = "MAGNET :OFF"
 
 
 ## Draws both ball visuals, one stone impact, and one void break behind the

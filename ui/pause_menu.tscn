@@ -3,7 +3,7 @@
 [ext_resource type="Theme" uid="uid://cn8wtju33nwd2" path="res://ui/shift_theme.tres" id="1_ejwgg"]
 [ext_resource type="Script" uid="uid://b1lo78k525efs" path="res://ui/pause_menu.gd" id="2_fob5h"]
 [ext_resource type="PackedScene" uid="uid://bhwy2oqj05mrr" path="res://ui/main_menu/menu_panel.tscn" id="3_fob5h"]
-[ext_resource type="Material" uid="uid://mpvjsqp63lmf" path="res://ui/knockout_text_material.tres" id="4_avurv"]
+[ext_resource type="StyleBox" uid="uid://dlymsjbyhhf0f" path="res://ui/main_menu/menu_panel_style.tres" id="4_avurv"]
 
 [node name="PauseMenu" type="Control" unique_id=979073813]
 process_mode = 3
@@ -24,7 +24,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-color = Color(0.012, 0.02, 0.028, 0.78)
+color = Color(0, 0, 0, 0.6)
 
 [node name="Margin" type="MarginContainer" parent="." unique_id=172519072]
 layout_mode = 0
@@ -40,43 +40,104 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="MenuPanel" parent="Margin/Center" unique_id=292870939 instance=ExtResource("3_fob5h")]
-custom_minimum_size = Vector2(420, 0)
+custom_minimum_size = Vector2(520, 0)
 layout_mode = 2
+theme_override_styles/panel = ExtResource("4_avurv")
 title = "PAUSED"
-panel_width = 420
+panel_width = 520
+
+[node name="Margin" parent="Margin/Center/MenuPanel" index="0" unique_id=536871376]
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
 
 [node name="Title" parent="Margin/Center/MenuPanel/Margin/Content/Header" parent_id_path=PackedInt32Array(292870939, 1130774102) index="0" unique_id=2133686250]
+theme_type_variation = &"OsdCaptionLabel"
+theme_override_font_sizes/font_size = 40
 text = "PAUSED"
 
+[node name="Divider" parent="Margin/Center/MenuPanel/Margin/Content" parent_id_path=PackedInt32Array(292870939, 1120133890) index="1" unique_id=1746844692]
+visible = false
+
 [node name="ResumeButton" type="Button" parent="Margin/Center/MenuPanel/Margin/Content/Body" parent_id_path=PackedInt32Array(292870939, 262398431) index="0" unique_id=734711955]
-material = ExtResource("4_avurv")
-custom_minimum_size = Vector2(0, 52)
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_type_variation = &"PrimaryButton"
+mouse_default_cursor_shape = 2
+accessibility_name = "Resume"
+theme_type_variation = &"OsdRowButton"
+
+[node name="Row" type="HBoxContainer" parent="Margin/Center/MenuPanel/Margin/Content/Body/ResumeButton" unique_id=1142001760]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Name" type="Label" parent="Margin/Center/MenuPanel/Margin/Content/Body/ResumeButton/Row" unique_id=1450744585]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"OsdRowLabel"
 text = "RESUME"
+vertical_alignment = 1
+text_overrun_behavior = 3
+uppercase = true
 
 [node name="RestartButton" type="Button" parent="Margin/Center/MenuPanel/Margin/Content/Body" parent_id_path=PackedInt32Array(292870939, 262398431) index="1" unique_id=825483209]
-material = ExtResource("4_avurv")
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_type_variation = &"QuietButton"
+mouse_default_cursor_shape = 2
+accessibility_name = "Restart level"
+theme_type_variation = &"OsdRowButton"
+
+[node name="Row" type="HBoxContainer" parent="Margin/Center/MenuPanel/Margin/Content/Body/RestartButton" unique_id=1719022811]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Name" type="Label" parent="Margin/Center/MenuPanel/Margin/Content/Body/RestartButton/Row" unique_id=155550295]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"OsdRowLabel"
 text = "RESTART LEVEL"
+vertical_alignment = 1
+text_overrun_behavior = 3
+uppercase = true
 
 [node name="MainMenuButton" type="Button" parent="Margin/Center/MenuPanel/Margin/Content/Body" parent_id_path=PackedInt32Array(292870939, 262398431) index="2" unique_id=420719347]
-material = ExtResource("4_avurv")
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_type_variation = &"QuietButton"
+mouse_default_cursor_shape = 2
+accessibility_name = "Main menu"
+theme_type_variation = &"OsdRowButton"
+
+[node name="Row" type="HBoxContainer" parent="Margin/Center/MenuPanel/Margin/Content/Body/MainMenuButton" unique_id=1062784460]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Name" type="Label" parent="Margin/Center/MenuPanel/Margin/Content/Body/MainMenuButton/Row" unique_id=424134508]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"OsdRowLabel"
 text = "MAIN MENU"
+vertical_alignment = 1
+text_overrun_behavior = 3
+uppercase = true
 
 [node name="Footer" type="Label" parent="Margin/Center/MenuPanel/Margin/Content/Body" parent_id_path=PackedInt32Array(292870939, 262398431) index="3" unique_id=1251958650]
 layout_mode = 2
-theme_type_variation = &"FooterLabel"
-text = "Esc / B to resume"
-horizontal_alignment = 1
+theme_type_variation = &"OsdLegendLabel"
+text = "SELECT:
+OK    :ENTER/A
+BACK  :ESC/B"
 autowrap_mode = 3
 uppercase = true
 

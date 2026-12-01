@@ -36,6 +36,10 @@ func _ready() -> void:
 	_resume_button.pressed.connect(func() -> void: resume_requested.emit())
 	_restart_button.pressed.connect(func() -> void: restart_level_requested.emit())
 	_main_menu_button.pressed.connect(func() -> void: main_menu_requested.emit())
+	# Like a VCR menu there is one cursor: hovering a row moves focus to it, so the
+	# mouse and keyboard share the same underline.
+	for button: Button in [_resume_button, _restart_button, _main_menu_button]:
+		button.mouse_entered.connect(button.grab_focus)
 	visibility_changed.connect(_on_visibility_changed)
 	if visible:
 		focus_default.call_deferred()
