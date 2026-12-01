@@ -18,7 +18,7 @@ Shift's promise: **you control the trap by steering its momentum** ([PRD](PRD.md
 - **Momentum:** apply forces through the solver, never velocity or transform writes during play. The camera never inherits ball spin. Collision matches the visible route; a seam on a continuous slope must not act like a bump.
 - **Powered vs pulling:** the pickup grants a timed reflective form; only holding attract applies force. Adhesion permits rolling and breaks under load.
 - **Victim hit vs surface impact:** a live victim is a hitbox, not a wall; its ragdoll may obstruct afterwards. The shell counts each defeat once. A victim-free level never auto-wins.
-- **Respawn vs restart:** respawn clears ball motion, power, and shake, keeps camera angles, and leaves the world alone. R and Restart Level reload the world. Standalone F6 behavior does not define the shell contract.
+- **A fall ends the attempt:** the ball breaks above the level's `void_height` (above any water), stops there, and the camera eases to rest over it. The shell then prompts R, which reloads the world, including victims and pickups. There is no automatic respawn. After victory the ball may fall freely without a prompt.
 - **Ownership:** `main.tscn`/`main.gd` owns menus, HUD, pause, loading, victory, and transitions. A level owns terrain, objects, lighting, spawn, and optionally an authored ball. Follow `LevelDefinition.next_level`, not catalog order.
 - **Web is a real target:** share effect materials, warm up first-use visuals behind the loading screen, and check new lighting and shaders in Compatibility.
 

@@ -6,7 +6,7 @@ Shift is a 3D physics game built in Godot: you are the rolling boulder trap, and
 
 Open `project.godot` in Godot 4.7. F5 runs `main.tscn`, the gameplay shell with the main menu; F6 runs the open level on its own. Desktop uses Forward+ and the browser build uses Compatibility; physics is Jolt. Restore editor addons with `godotenv addons install` (managed by `addons.jsonc`).
 
-**Controls:** WASD to roll, mouse to look, hold left-click to pull toward magnets after collecting a magnet pickup, R to restart the level, Tab for the debug HUD, Escape to pause. In a standalone F6 level, R only respawns the ball, and Escape releases the mouse (click to capture it again).
+**Controls:** WASD to roll, mouse to look, hold left-click to pull toward magnets after collecting a magnet pickup, R to restart the level, Tab for the debug HUD, Escape to pause. Falling off the course breaks the ball; press R to restart. In a standalone F6 level, R reloads the scene and Escape releases the mouse (click to capture it again).
 
 ## Test
 

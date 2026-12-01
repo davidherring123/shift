@@ -96,6 +96,19 @@ uppercase = true
 
 [node name="RunStats" parent="Hud" unique_id=1427459660 instance=ExtResource("5_4c57u")]
 
+[node name="FallPrompt" type="Label" parent="Hud" unique_id=81040825]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_5vw27")
+theme_type_variation = &"OsdRowLabel"
+text = "PRESS R TO RESTART"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="PostProcessing" type="CanvasLayer" parent="." unique_id=419432033]
 layer = 0
 visible = false

@@ -4,13 +4,20 @@ extends RigidBody3D
 
 ## World-space contact and estimated impulse, including ground and wall impacts.
 signal landed(point: Vector3, normal: Vector3, impulse: float)
+## The ball fell below the level's void height and broke apart during play.
+signal broke
 
 const WORLD_SFX_BUS := &"World SFX"
 const BOULDER_BASE_PITCH := 0.84 # About three semitones below the source clips.
 const STONE_IMPACT_VFX := preload("res://boulder/stone_impact_vfx.gd")
 const VOID_BREAK := preload("res://boulder/void_break.gd")
-const VOID_HEIGHT := -20.0
+## Break height when the ball isn't inside a LevelRoot.
+const DEFAULT_VOID_HEIGHT := -20.0
 const VOID_BREAK_DURATION := 0.9
+## The camera comes to rest this far above the void height as the ball falls.
+const CAMERA_REST_HEIGHT := 5.0
+## Distance over which the camera eases from following the ball to resting.
+const CAMERA_FALL_EASE := 3.0
 const MAX_GROUND_MARKS := 16
 
 ## Movement uses the physics solver, never velocity assignments.
@@ -19,6 +26,8 @@ const MAX_GROUND_MARKS := 16
 var camera_yaw: float = 0.0
 var victory_orbit := false
 var void_break_time := -1.0
+## Read from the enclosing LevelRoot when the ball enters the tree.
+var void_height := DEFAULT_VOID_HEIGHT
 var camera_pitch: float = -0.45
 var resetting: bool = false
 var magnet_time_left := 0.0
@@ -62,6 +71,9 @@ var debug_grounded: bool = false
 
 func _ready() -> void:
 	spawn_transform = global_transform
+	var level := _find_level()
+	if level != null:
+		void_height = level.void_height
 	rolling_audio.bus = WORLD_SFX_BUS
 	rolling_audio.pitch_scale = 0.75 * BOULDER_BASE_PITCH
 	add_to_group(&"ball")
@@ -79,6 +91,10 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	# R still restarts a standalone scene after the ball breaks.
+	if event.is_action_pressed("reset_ball"):
+		get_tree().reload_current_scene.call_deferred()
+		return
 	if victory_orbit or void_break_time >= 0.0:
 		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
@@ -90,21 +106,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		)
 	if event.is_action_pressed("release_mouse"):
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	elif event.is_action_pressed("reset_ball"):
-		get_tree().reload_current_scene.call_deferred()
 	if event.is_action_pressed("capture_mouse"):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func _physics_process(delta: float) -> void:
+	# A broken ball stays broken: the attempt is over until the level restarts.
 	if void_break_time >= 0.0:
 		void_break_time += delta
-		if not victory_orbit and void_break_time >= VOID_BREAK_DURATION:
-			void_break_time = -1.0
-			_update_magnet_visuals()
-			_restart()
 		return
-	if global_position.y < VOID_HEIGHT:
+	if global_position.y < void_height:
 		_begin_void_break()
 		return
 	if victory_orbit:
@@ -156,6 +167,11 @@ func _begin_void_break() -> void:
 	add_child(effect)
 	var sphere := $CollisionShape3D.shape as SphereShape3D
 	effect.burst(global_position, linear_velocity, sphere.radius, VOID_BREAK_DURATION)
+	# After victory the hidden ball keeps falling under the orbiting camera. During
+	# play it stops where it broke, so the camera rests over the break.
+	if not victory_orbit:
+		set_deferred(&"freeze", true)
+		broke.emit()
 
 
 ## Collecting another pickup refreshes the power without shortening its timer.
@@ -260,12 +276,35 @@ func place_at_spawn(value: Transform3D) -> void:
 func _update_camera() -> void:
 	# Follow position without inheriting the ball's spin.
 	if not victory_orbit or void_break_time < VOID_BREAK_DURATION:
-		camera_pivot.global_position = global_position + Vector3.UP * 0.35
+		var target := global_position + Vector3.UP * 0.35
+		target.y = _eased_camera_height(target.y)
+		camera_pivot.global_position = target
 	camera_pivot.rotation = Vector3(camera_pitch, camera_yaw, 0.0)
 	var envelope := shake_time_left / maxf(shake_duration, 0.001)
 	var amplitude := settings.camera_shake_distance * shake_strength * envelope
 	camera.h_offset = effects_random.randf_range(-amplitude, amplitude)
 	camera.v_offset = effects_random.randf_range(-amplitude, amplitude)
+
+
+## Follows the ball's height exactly while it is well above the void, then slows
+## smoothly to rest CAMERA_REST_HEIGHT above it, so a fall never ends in a jolt.
+## A softplus curve: `rest + ease * ln(1 + e^((y - rest) / ease))`.
+func _eased_camera_height(y: float) -> float:
+	var rest := void_height + CAMERA_REST_HEIGHT
+	var x := (y - rest) / CAMERA_FALL_EASE
+	if x > 20.0:
+		return y # Indistinguishable from following; avoids overflow.
+	return rest + CAMERA_FALL_EASE * log(1.0 + exp(x))
+
+
+## The nearest LevelRoot above the ball, if it is inside one.
+func _find_level() -> LevelRoot:
+	var node := get_parent()
+	while node != null:
+		if node is LevelRoot:
+			return node
+		node = node.get_parent()
+	return null
 
 
 func _update_speed_effects(delta: float) -> void:
