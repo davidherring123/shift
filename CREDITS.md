@@ -9,7 +9,7 @@ Third-party work used in Shift. Keep any per-asset `credit.txt` or license file 
 - **Author:** Lord0Sanz
 - **Source:** [godotshaders.com: CRT Visual Shader godot 4.0+](https://godotshaders.com/shader/crt-visual-shader-godot-4-0/), <https://github.com/Lord0Sanz/CRT-VISUAL-SHADER-GODOT-4.0->
 - **License:** MIT
-- **Changes:** code unchanged apart from comments and indentation; Shift's tuning lives in `post_processing/crt_menu_material.tres` (title) and `post_processing/crt_game_material.tres` (gameplay).
+- **Changes:** Shift lifts the sampled world color before the CRT effects. CRT tuning lives in `post_processing/crt_menu_material.tres` (title) and `post_processing/crt_game_material.tres` (gameplay).
 
 ```
 Copyright (c) Lord0Sanz
