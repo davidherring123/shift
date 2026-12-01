@@ -243,4 +243,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80, 82, 60)
 
 [node name="EndVictim" parent="Victims" unique_id=2133358418 instance=ExtResource("18_5yjgr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.28601, 1.83379, -57.4744)
-use_shoulder_accent = true
+use_red_accent = true

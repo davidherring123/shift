@@ -113,16 +113,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 32, 0)
 
 [node name="NorthVictim1" parent="Victims" unique_id=2133358418 instance=ExtResource("16_saxdp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.91414, 30.5, -47.7546)
-use_shoulder_accent = true
+use_red_accent = true
 
 [node name="NorthVictim2" parent="Victims" unique_id=2142378737 instance=ExtResource("16_saxdp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.75459, 30.5, -12.91416)
-use_shoulder_accent = true
+use_red_accent = true
 
 [node name="SouthVictim1" parent="Victims" unique_id=71058830 instance=ExtResource("16_saxdp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.91414, 30.5, 47.7546)
-use_shoulder_accent = true
+use_red_accent = true
 
 [node name="SouthVictim2" parent="Victims" unique_id=1595799307 instance=ExtResource("16_saxdp")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.75459, 30.5, 12.91416)
-use_shoulder_accent = true
+use_red_accent = true

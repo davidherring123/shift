@@ -135,12 +135,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 42, 2.5)
 
 [node name="SwingDeckVictim" parent="Victims" unique_id=2133358418 instance=ExtResource("20_jg2p4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 38, -77)
-use_shoulder_accent = true
+use_red_accent = true
 
 [node name="FloorBVictim" parent="Victims" unique_id=2009703169 instance=ExtResource("20_jg2p4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.83, 26.784485, -77)
-use_shoulder_accent = true
+use_red_accent = true
 
 [node name="EndVictim" parent="Victims" unique_id=1789865718 instance=ExtResource("20_jg2p4")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 78.877495, 20.241577, -77)
-use_shoulder_accent = true
+use_red_accent = true

@@ -4,10 +4,11 @@ extends Node3D
 ## Emitted once, when a lethal body hits the victim fast enough.
 signal died(killer: Node3D)
 
-const SHOULDER_ACCENT := preload("res://characters/victim/shoulder_accent.tres")
+const RED_ACCENT := preload("res://characters/victim/red_accent.tres")
+const HALO := preload("res://characters/victim/victim_halo.gd")
 
 @export var settings: VictimSettings = VictimSettings.new()
-@export var use_shoulder_accent: bool = false
+@export var use_red_accent: bool = false
 @export var boulder_hit_response: ImpactResponse
 
 var dead: bool = false
@@ -23,8 +24,8 @@ var ragdoll: VictimRagdoll
 
 
 func _ready() -> void:
-	if use_shoulder_accent:
-		_apply_shoulder_accent()
+	if use_red_accent:
+		_apply_red_accent()
 	_play_alive_pose()
 
 
@@ -38,15 +39,16 @@ func _physics_process(_delta: float) -> void:
 			return
 
 
-func _apply_shoulder_accent() -> void:
+func _apply_red_accent() -> void:
 	for child in model.find_children("*", "MeshInstance3D", true, false):
 		var mesh_instance := child as MeshInstance3D
 		if mesh_instance.mesh == null:
 			continue
 		for surface in mesh_instance.mesh.get_surface_count():
 			var base := mesh_instance.get_active_material(surface) as StandardMaterial3D
-			if base and base.albedo_texture == SHOULDER_ACCENT.get_shader_parameter("base_texture"):
-				mesh_instance.set_surface_override_material(surface, SHOULDER_ACCENT)
+			if base and base.albedo_texture == RED_ACCENT.get_shader_parameter("base_texture"):
+				mesh_instance.set_surface_override_material(surface, RED_ACCENT)
+	skeleton.add_child(HALO.new())
 
 
 ## Plays the death animation and stops reacting to further hits.

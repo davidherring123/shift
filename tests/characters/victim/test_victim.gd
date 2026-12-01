@@ -67,7 +67,7 @@ func frames(count: int) -> void:
 func check_alive_pose() -> void:
 	var level := make_level()
 	var victim := VICTIM_SCENE.instantiate() as Victim
-	victim.use_shoulder_accent = true
+	victim.use_red_accent = true
 	level.add_child(victim)
 	var mesh := victim.skeleton.get_node("Character_Male_38") as MeshInstance3D
 	var source := mesh.mesh.surface_get_material(0) as StandardMaterial3D
@@ -76,6 +76,7 @@ func check_alive_pose() -> void:
 		accent != null and accent.get_shader_parameter("base_texture") == source.albedo_texture,
 		"Accented victim should sample the imported character atlas"
 	)
+	check_halo_rig(victim)
 	await frames(30)
 	var player := victim.animation_player
 	check(not victim.dead, "Victim should start alive")
@@ -90,9 +91,26 @@ func check_alive_pose() -> void:
 	level.free()
 
 
+func check_halo_rig(victim: Victim) -> void:
+	var halo := victim.skeleton.get_node_or_null("RedHalo") as MeshInstance3D
+	check(halo != null and halo.mesh != null, "Accent should add a skinned halo")
+	if halo == null or halo.mesh == null:
+		return
+	var bones: PackedInt32Array = halo.mesh.surface_get_arrays(0)[Mesh.ARRAY_BONES]
+	var weights: PackedFloat32Array = halo.mesh.surface_get_arrays(0)[Mesh.ARRAY_WEIGHTS]
+	var lit_joints: Array[StringName] = []
+	for i in bones.size():
+		if weights[i] > 0.0:
+			var joint := halo.skin.get_bind_bone(bones[i])
+			lit_joints.append(victim.skeleton.get_bone_name(joint))
+	for joint: String in ["Head", "Spine2", "LeftHand", "RightHand", "LeftFoot", "RightFoot"]:
+		check(lit_joints.has("mixamorig_" + joint), "Halo should follow the animated " + joint)
+
+
 func check_slow_ball_survives() -> void:
 	var level := make_level()
 	var victim := make_victim(level)
+	check(not victim.skeleton.has_node("RedHalo"), "Unaccented victims should have no halo")
 	var ball := BALL_SCENE.instantiate() as RigidBody3D
 	launch(level, ball, 1.0)
 	await frames(240)
