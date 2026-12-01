@@ -37,6 +37,13 @@ content_margin_right = 18.0
 content_margin_bottom = 10.0
 bg_color = Color(1, 1, 1, 1)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_osdrow"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_osdline"]
+draw_center = false
+border_width_bottom = 4
+border_color = Color(1, 1, 1, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ej25w"]
 bg_color = Color(0.055, 0.086, 0.114, 0.98)
 border_width_left = 1
@@ -110,6 +117,38 @@ LevelItemButton/base_type = &"Button"
 MutedLabel/base_type = &"Label"
 MutedLabel/colors/font_color = Color(0.5686275, 0.6392157, 0.6784314, 1)
 MutedLabel/font_sizes/font_size = 20
+OsdCaptionLabel/base_type = &"Label"
+OsdCaptionLabel/colors/font_color = Color(1, 1, 1, 1)
+OsdCaptionLabel/colors/font_shadow_color = Color(0, 0, 0, 0.75)
+OsdCaptionLabel/constants/shadow_offset_x = 2
+OsdCaptionLabel/constants/shadow_offset_y = 2
+OsdCaptionLabel/font_sizes/font_size = 20
+OsdLegendLabel/base_type = &"Label"
+OsdLegendLabel/colors/font_color = Color(1, 1, 1, 1)
+OsdLegendLabel/colors/font_shadow_color = Color(0, 0, 0, 0.75)
+OsdLegendLabel/constants/line_spacing = 6
+OsdLegendLabel/constants/shadow_offset_x = 2
+OsdLegendLabel/constants/shadow_offset_y = 2
+OsdLegendLabel/font_sizes/font_size = 20
+OsdRowButton/base_type = &"Button"
+OsdRowButton/colors/font_color = Color(1, 1, 1, 1)
+OsdRowButton/colors/font_focus_color = Color(1, 1, 1, 1)
+OsdRowButton/colors/font_hover_color = Color(1, 1, 1, 1)
+OsdRowButton/colors/font_pressed_color = Color(1, 1, 1, 1)
+OsdRowButton/font_sizes/font_size = 40
+OsdRowButton/styles/disabled = SubResource("StyleBoxEmpty_osdrow")
+OsdRowButton/styles/focus = SubResource("StyleBoxFlat_osdline")
+OsdRowButton/styles/hover = SubResource("StyleBoxEmpty_osdrow")
+OsdRowButton/styles/normal = SubResource("StyleBoxEmpty_osdrow")
+OsdRowButton/styles/pressed = SubResource("StyleBoxFlat_osdline")
+OsdRowLabel/base_type = &"Label"
+OsdRowLabel/colors/font_color = Color(1, 1, 1, 1)
+OsdRowLabel/colors/font_shadow_color = Color(0, 0, 0, 0.75)
+OsdRowLabel/constants/shadow_offset_x = 2
+OsdRowLabel/constants/shadow_offset_y = 2
+OsdRowLabel/font_sizes/font_size = 40
+OsdRowMutedLabel/base_type = &"OsdRowLabel"
+OsdRowMutedLabel/colors/font_color = Color(0.5686275, 0.6392157, 0.6784314, 1)
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_ej25w")
 PanelPadding/base_type = &"MarginContainer"
 PanelPadding/constants/margin_bottom = 28

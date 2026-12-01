@@ -4,7 +4,6 @@
 [ext_resource type="Script" uid="uid://b18428vq8v27v" path="res://ui/main_menu/main_menu.gd" id="2_wk0pr"]
 [ext_resource type="PackedScene" uid="uid://bhwy2oqj05mrr" path="res://ui/main_menu/menu_panel.tscn" id="3_i5wg5"]
 [ext_resource type="StyleBox" uid="uid://dlymsjbyhhf0f" path="res://ui/main_menu/menu_panel_style.tres" id="4_3c04x"]
-[ext_resource type="Material" uid="uid://mpvjsqp63lmf" path="res://ui/knockout_text_material.tres" id="5_3c04x"]
 
 [node name="MainMenu" type="Control" unique_id=1738387567]
 layout_mode = 3
@@ -24,6 +23,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 theme_type_variation = &"ScreenMargin"
+theme_override_constants/margin_top = 104
+theme_override_constants/margin_bottom = 112
 
 [node name="LayoutLower" type="VBoxContainer" parent="Margin" unique_id=889638403]
 layout_mode = 2
@@ -43,79 +44,170 @@ layout_mode = 2
 mouse_filter = 2
 
 [node name="MenuPanel" parent="Margin/LayoutLower/BottomRow/PanelSlot" unique_id=292870939 instance=ExtResource("3_i5wg5")]
-custom_minimum_size = Vector2(480, 0)
+custom_minimum_size = Vector2(560, 0)
 layout_mode = 2
 theme_override_styles/panel = ExtResource("4_3c04x")
-title = "SHIFT"
-panel_width = 480
+title = "BOULDER"
+panel_width = 560
+
+[node name="Margin" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel" index="0" unique_id=536871376]
+theme_override_constants/margin_left = 32
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 0
+theme_override_constants/margin_bottom = 0
 
 [node name="Title" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Header" parent_id_path=PackedInt32Array(292870939, 1130774102) index="0" unique_id=2133686250]
-text = "SHIFT"
+theme_type_variation = &"OsdCaptionLabel"
+theme_override_font_sizes/font_size = 64
+text = "BOULDER"
+
+[node name="Divider" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content" parent_id_path=PackedInt32Array(292870939, 1120133890) index="1" unique_id=1746844692]
+visible = false
 
 [node name="MainPage" type="VBoxContainer" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body" parent_id_path=PackedInt32Array(292870939, 262398431) index="0" unique_id=1262904134]
 layout_mode = 2
+theme_override_constants/separation = 0
 
 [node name="PlayButton" type="Button" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/MainPage" unique_id=1349016742]
-material = ExtResource("5_3c04x")
-custom_minimum_size = Vector2(0, 52)
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_type_variation = &"PrimaryButton"
+mouse_default_cursor_shape = 2
+accessibility_name = "Play"
+theme_type_variation = &"OsdRowButton"
+
+[node name="Row" type="HBoxContainer" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/MainPage/PlayButton" unique_id=1130998109]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Name" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/MainPage/PlayButton/Row" unique_id=1005864917]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"OsdRowLabel"
 text = "PLAY"
+vertical_alignment = 1
+text_overrun_behavior = 3
+uppercase = true
 
 [node name="QuitButton" type="Button" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/MainPage" unique_id=812208018]
-material = ExtResource("5_3c04x")
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_type_variation = &"QuietButton"
-text = "QUIT"
+mouse_default_cursor_shape = 2
+accessibility_name = "Quit"
+theme_type_variation = &"OsdRowButton"
 
-[node name="MainFooter" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/MainPage" unique_id=498380877]
+[node name="Row" type="HBoxContainer" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/MainPage/QuitButton" unique_id=1932557805]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Name" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/MainPage/QuitButton/Row" unique_id=1099794528]
 layout_mode = 2
-theme_type_variation = &"FooterLabel"
-text = "Enter / A to select"
-horizontal_alignment = 1
-autowrap_mode = 3
+size_flags_horizontal = 3
+theme_type_variation = &"OsdRowLabel"
+text = "QUIT"
+vertical_alignment = 1
+text_overrun_behavior = 3
 uppercase = true
+
+[node name="LegendGap" type="Control" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/MainPage" unique_id=1221126685]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Legend" type="HBoxContainer" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/MainPage" unique_id=806241056]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Left" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/MainPage/Legend" unique_id=1200340726]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"OsdLegendLabel"
+text = "SELECT:▲▼
+OK    :ENTER/A"
 
 [node name="LevelPage" type="VBoxContainer" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body" parent_id_path=PackedInt32Array(292870939, 262398431) index="1" unique_id=619288731]
 visible = false
 layout_mode = 2
+theme_override_constants/separation = 0
 
 [node name="LevelScroll" type="ScrollContainer" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/LevelPage" unique_id=1815370899]
-custom_minimum_size = Vector2(0, 280)
+custom_minimum_size = Vector2(0, 288)
 layout_mode = 2
 size_flags_vertical = 3
 follow_focus = true
 horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
 
 [node name="LevelList" type="VBoxContainer" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/LevelPage/LevelScroll" unique_id=1058337394]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 0
 
 [node name="EmptyState" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/LevelPage/LevelScroll/LevelList" unique_id=1297103634]
 layout_mode = 2
-theme_type_variation = &"MutedLabel"
+theme_type_variation = &"OsdLegendLabel"
 text = "No levels are available yet."
 autowrap_mode = 3
 uppercase = true
 
 [node name="BackButton" type="Button" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/LevelPage" unique_id=489420494]
-material = ExtResource("5_3c04x")
-custom_minimum_size = Vector2(0, 44)
+custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
 size_flags_horizontal = 3
-theme_type_variation = &"QuietButton"
-text = "BACK"
+mouse_default_cursor_shape = 2
+accessibility_name = "Back"
+theme_type_variation = &"OsdRowButton"
 
-[node name="LevelFooter" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/LevelPage" unique_id=555587230]
+[node name="Row" type="HBoxContainer" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/LevelPage/BackButton" unique_id=626281635]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Name" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/LevelPage/BackButton/Row" unique_id=292064581]
 layout_mode = 2
-theme_type_variation = &"FooterLabel"
-text = "Esc / B to go back"
-horizontal_alignment = 1
-autowrap_mode = 3
+size_flags_horizontal = 3
+theme_type_variation = &"OsdRowLabel"
+text = "BACK"
+vertical_alignment = 1
+text_overrun_behavior = 3
 uppercase = true
+
+[node name="LegendGap" type="Control" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/LevelPage" unique_id=1285320325]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Legend" type="HBoxContainer" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/LevelPage" unique_id=382131295]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Left" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/LevelPage/Legend" unique_id=1487803043]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"OsdLegendLabel"
+text = "SELECT:▲▼
+OK    :ENTER/A"
+
+[node name="Right" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/LevelPage/Legend" unique_id=988675470]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"OsdLegendLabel"
+text = "BACK:ESC/B"
 
 [node name="SideSpacer" type="Control" parent="Margin/LayoutLower/BottomRow" unique_id=211168192]
 layout_mode = 2

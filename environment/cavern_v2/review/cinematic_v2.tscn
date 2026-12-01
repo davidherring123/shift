@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bex8lpywfljkj"]
+
+[ext_resource type="PackedScene" uid="uid://c18cr535fj82c" path="res://environment/cavern_v2/cavern_v2.tscn" id="1_ba57p"]
+
+[node name="CinematicV2" type="Node3D" unique_id=2137004972]
+
+[node name="CavernV2" parent="." unique_id=1402367299 instance=ExtResource("1_ba57p")]
+
+[node name="ReferenceCamera" type="Camera3D" parent="." unique_id=1285543316]
+transform = Transform3D(0.9959527, -0.00404317, -0.08978756, 0, 0.9989876, -0.044984814, 0.08987855, 0.044802748, 0.99494445, -7, -3.4, 18)
+current = true
+fov = 66.0

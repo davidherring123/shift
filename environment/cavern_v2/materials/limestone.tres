@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://itai7axxyubf"]
+
+[ext_resource type="Texture2D" uid="uid://dsj2pt1l5w8in" path="res://assets/materials/generated/drowned_gallery_limestone/drowned_gallery_limestone_albedo.png" id="1_o8moj"]
+[ext_resource type="Texture2D" uid="uid://50f5fgjohp2u" path="res://assets/materials/generated/drowned_gallery_limestone/drowned_gallery_limestone_normal.png" id="2_4unjx"]
+[ext_resource type="Texture2D" uid="uid://cn4j6h33c7ghn" path="res://environment/cavern_v2/materials/mineral_detail.png" id="2_jdtt5"]
+
+[resource]
+albedo_texture = ExtResource("1_o8moj")
+metallic_specular = 0.18
+roughness = 0.94
+normal_enabled = true
+normal_scale = 0.12
+normal_texture = ExtResource("2_4unjx")
+detail_enabled = true
+detail_uv_layer = 1
+detail_albedo = ExtResource("2_jdtt5")
+uv1_scale = Vector3(0.085, 0.085, 0.085)
+uv1_triplanar = true
+uv1_world_triplanar = true
+uv2_scale = Vector3(0.010416667, 0.010416667, 0.010416667)
+uv2_triplanar = true
+uv2_world_triplanar = true

@@ -1,10 +1,29 @@
-# Project guidance
+# Working on Shift
+
+Start with the [PRD](PRD.md) for the player promise: **you control the trap by steering its momentum**. When authoring a section, work from entry speed to exit line: where can the player build speed, when can they see the turn, and what does their angle of contact set up next? Compare a clean bank, a glancing wall hit, and a square hit in playtests. Smooth banking should carry speed without false crash feedback; a wall or victim impact should make the result of the player's steering clear.
+
+## Where decisions belong
+
+- Change the PRD when the objective, audience, or agreed milestone changes. Keep proposed features in its proposal sections until chosen; a demo or backlog entry is not a requirement for every level.
+- Use [physics.md](physics.md) for mechanics, rationale, and tuning; [levels/README.md](levels/README.md) for scene and catalog contracts; [ui/README.md](ui/README.md) for presentation; and [environment/rope/README.md](environment/rope/README.md) for rope authoring. Update the relevant note alongside a changed decision rather than copying tuning values here.
+
+## Gameplay contracts
+
+- Protect momentum. Apply forces through the solver; keep camera orientation independent of boulder spin. Use terrain collision that matches the visible route: on a continuous tiled slope a seam must not act like a bump.
+- Preserve the difference between **powered** and **pulling**. The timed pickup grants the reflective form; holding attract applies force. Magnetic adhesion permits rolling and can break under load.
+- Preserve the difference between a victim hit and a surface impact. The live hitbox detects a qualifying pass without acting as a wall; the ragdoll can obstruct the ball afterward. The shell counts the defeat once. A victim-free test level must not auto-win.
+- Distinguish a **ball respawn** from a **level restart**. Respawn clears ball motion, power, and shake, preserves camera angles, and leaves the world alone. R in the gameplay shell and Restart Level reload the world, including victims and pickups. Standalone F6 input does not define the shell contract.
+- Keep menus, HUD binding, pause, loading, victory, and transitions in `main.tscn` / `main.gd`. A level owns terrain, objects, lighting, and spawn. Keep its authored ball and settings when present; use its `SpawnPoint` for placement in the shell. Follow `LevelDefinition.next_level` on victory rather than assuming catalog order.
+- Treat the browser export as a real play target. Reuse effect materials and warm up first-use visuals behind the loading screen. Check new lighting and shaders in Compatibility; Level 1's pixelated world and full-resolution victim/HUD are a level-specific choice.
+
+## Implementation and checks
 
 - Read `physics.md` before changing ball movement, reset, camera, impacts, or effects; keep it updated when those choices change.
 - Keep reusable objects in their own scenes and tuning in settings resources.
 - Put tests under the top-level `tests/` directory, mirroring the source path of what they cover (for example `environment/rope/` → `tests/environment/rope/test_rope.gd`). Don't put test files next to game code.
 - Use Godot tools for supported scene/resource edits; edit GDScript directly.
 - For impact changes, check smooth rolling/ramp entry as well as hard landings and wall hits. Keep debug rejection reasons useful and preserve reset camera angles.
+- Run the relevant headless scripts with `scripts/test.sh tests/<domain>/test_<name>.gd` (or `scripts/test.sh` for the suite). For shell changes, exercise load → pause/resume → restart → unload; check that the HUD follows the current ball. Report visual feel separately from headless results.
 
 ## Agent playtesting
 

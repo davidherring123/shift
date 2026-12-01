@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://qhhe5n56ttlk"]
+
+[ext_resource type="Theme" uid="uid://cn8wtju33nwd2" path="res://ui/shift_theme.tres" id="1_tk564"]
+[ext_resource type="Script" uid="uid://m2cdj5dcdnli" path="res://ui/main_menu/vcr_osd.gd" id="2_ywk2b"]
+
+[node name="VcrOsd" type="Control" unique_id=250406528]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme = ExtResource("1_tk564")
+script = ExtResource("2_ywk2b")
+
+[node name="Play" type="Label" parent="." unique_id=947710495]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 40.0
+offset_right = 304.0
+offset_bottom = 80.0
+theme_override_colors/font_color = Color(0.94, 0.95, 0.97, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.55)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 30
+text = "PLAY"
+
+[node name="Slp" type="Label" parent="." unique_id=466157396]
+layout_mode = 0
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 64.0
+offset_top = -80.0
+offset_right = 304.0
+offset_bottom = -40.0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.94, 0.95, 0.97, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.55)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 30
+text = "SLP"
+
+[node name="Counter" type="Label" parent="." unique_id=422538372]
+layout_mode = 0
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -364.0
+offset_top = -80.0
+offset_right = -64.0
+offset_bottom = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.94, 0.95, 0.97, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.55)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 30
+text = "0:00:00"
+horizontal_alignment = 2

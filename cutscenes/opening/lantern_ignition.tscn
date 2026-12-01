@@ -1,0 +1,191 @@
+[gd_scene format=3 uid="uid://dmrxv5jk65xh8"]
+
+[ext_resource type="Script" uid="uid://bqjpnfoc71lv8" path="res://cutscenes/opening/lantern_ignition.gd" id="1_3sl3x"]
+[ext_resource type="PackedScene" uid="uid://bgmnciktm5al6" path="res://characters/lantern_bearer.tscn" id="1_x05gw"]
+[ext_resource type="Material" uid="uid://itai7axxyubf" path="res://environment/cavern_v2/materials/limestone.tres" id="2_cmx35"]
+[ext_resource type="Script" uid="uid://dcdfxv8m4ifeg" path="res://cutscenes/camera_shake.gd" id="2_tu3xr"]
+[ext_resource type="PackedScene" uid="uid://cppty74w8qv74" path="res://assets/props/rocks/medium/rock_4m_3.fbx" id="3_cb6ya"]
+[ext_resource type="PackedScene" uid="uid://ynxyndcsavdh" path="res://assets/props/rocks/large/rock_8m_2.fbx" id="4_84jcr"]
+[ext_resource type="PackedScene" uid="uid://dd2qjda12a1b7" path="res://assets/props/rocks/small/rock_2m_4.fbx" id="5_6xji8"]
+[ext_resource type="AnimationLibrary" uid="uid://denkfkdl3rug5" path="res://cutscenes/opening/lantern_ignition_animations.tres" id="6_anims"]
+[ext_resource type="PackedScene" uid="uid://b7u8rjwxucx81" path="res://boulder/boulder_model.tscn" id="9_44dlf"]
+[ext_resource type="Material" uid="uid://dmsc6rv2o8dvy" path="res://cutscenes/opening/dust_material.tres" id="10_kk7d7"]
+[ext_resource type="Material" uid="uid://h3gbmiwo732x" path="res://boulder/stone_chip_material.tres" id="11_jxjup"]
+[ext_resource type="AudioStream" uid="uid://cnu6nf6v60lgf" path="res://assets/sounds/boulder/rolling/807186__sound368__boulder-roll.wav" id="12_6sypk"]
+[ext_resource type="AudioStream" uid="uid://bunpwavpwenq2" path="res://assets/sounds/boulder/stone-impact/Heavy_Boulder_Impact_#1-1795247904797.mp3" id="13_thrrt"]
+
+[sub_resource type="Environment" id="Environment_3sl3x"]
+background_mode = 1
+ambient_light_source = 2
+ambient_light_energy = 0.0
+reflected_light_source = 1
+tonemap_mode = 2
+tonemap_exposure = 1.9
+glow_enabled = true
+glow_strength = 0.8
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_j2hxv"]
+size = Vector2(30, 30)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_taad8"]
+size = Vector3(30, 0.2, 30)
+
+[sub_resource type="QuadMesh" id="QuadMesh_m6ih5"]
+material = ExtResource("10_kk7d7")
+size = Vector2(0.07, 0.07)
+
+[sub_resource type="Gradient" id="Gradient_76g4u"]
+offsets = PackedFloat32Array(0, 0.15, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="SphereMesh" id="SphereMesh_2xtle"]
+material = ExtResource("11_jxjup")
+radius = 0.022
+height = 0.04
+radial_segments = 5
+rings = 2
+
+[sub_resource type="QuadMesh" id="QuadMesh_aanpr"]
+material = ExtResource("10_kk7d7")
+size = Vector2(0.55, 0.55)
+
+[sub_resource type="Gradient" id="Gradient_b1b1l"]
+offsets = PackedFloat32Array(0, 0.15, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="LanternIgnition" type="Node3D" unique_id=882620321]
+script = ExtResource("1_3sl3x")
+
+[node name="Darkness" type="WorldEnvironment" parent="." unique_id=1826734025]
+environment = SubResource("Environment_3sl3x")
+
+[node name="Camera" type="Camera3D" parent="." unique_id=545952028]
+transform = Transform3D(0.9490813, -0.012552641, 0.314781, -9.313225e-10, 0.9992058, 0.039845705, -0.31503123, -0.03781682, 0.9483274, 0.75, 1.6, 2.5)
+current = true
+fov = 45.0
+script = ExtResource("2_tu3xr")
+
+[node name="LanternBearer" parent="." unique_id=2031197106 instance=ExtResource("1_x05gw")]
+
+[node name="Cave" type="Node3D" parent="." unique_id=78359288]
+
+[node name="Floor" type="MeshInstance3D" parent="Cave" unique_id=830938236]
+material_override = ExtResource("2_cmx35")
+mesh = SubResource("PlaneMesh_j2hxv")
+
+[node name="RockBehindLeft" parent="Cave" unique_id=2111076591 instance=ExtResource("3_cb6ya")]
+transform = Transform3D(0.33013424, 0, 0.225857, 0, 0.4, 0, -0.225857, 0, 0.33013424, -2.4, 0, -2.2)
+
+[node name="RockBehindRight" parent="Cave" unique_id=2086549142 instance=ExtResource("4_84jcr")]
+transform = Transform3D(-0.15145382, 0, 0.25896284, 0, 0.3, 0, -0.25896284, 0, -0.15145382, 2.8, 0, -3.6)
+
+[node name="RockNearLeft" parent="Cave" unique_id=431583800 instance=ExtResource("5_6xji8")]
+transform = Transform3D(0.108707316, 0, 0.27961174, 0, 0.3, 0, -0.27961174, 0, 0.108707316, -1.9, 0, 0.6)
+
+[node name="RockFarRight" parent="Cave" unique_id=1371570044 instance=ExtResource("5_6xji8")]
+transform = Transform3D(-0.22418961, 0, -0.11063009, 0, 0.25, 0, 0.11063009, 0, -0.22418961, 1.8, 0, -0.9)
+
+[node name="FloorCollision" type="StaticBody3D" parent="Cave" unique_id=1184430155]
+
+[node name="Shape" type="CollisionShape3D" parent="Cave/FloorCollision" unique_id=973738301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("BoxShape3D_taad8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=798656817]
+libraries/ = ExtResource("6_anims")
+autoplay = &"ignite"
+
+[node name="Boulder" parent="." unique_id=1010253849 instance=ExtResource("9_44dlf")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.1, 6, -0.35)
+visible = false
+
+[node name="Effects" type="Node3D" parent="." unique_id=1895165903]
+
+[node name="TellDust" type="CPUParticles3D" parent="Effects" unique_id=1342981948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 3.2, -0.1)
+emitting = false
+amount = 40
+lifetime = 1.4
+one_shot = true
+mesh = SubResource("QuadMesh_m6ih5")
+emission_shape = 3
+emission_box_extents = Vector3(0.7, 0.05, 0.7)
+direction = Vector3(0, -1, 0)
+spread = 15.0
+gravity = Vector3(0, -2.5, 0)
+initial_velocity_min = 0.2
+initial_velocity_max = 0.6
+scale_amount_min = 0.5
+scale_amount_max = 1.5
+color_ramp = SubResource("Gradient_76g4u")
+
+[node name="TellPebbles" type="CPUParticles3D" parent="Effects" unique_id=549535086]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 3.2, -0.1)
+emitting = false
+amount = 10
+one_shot = true
+explosiveness = 0.2
+mesh = SubResource("SphereMesh_2xtle")
+emission_shape = 3
+emission_box_extents = Vector3(0.6, 0.05, 0.6)
+direction = Vector3(0, -1, 0)
+spread = 10.0
+initial_velocity_max = 0.4
+scale_amount_min = 0.6
+scale_amount_max = 1.4
+
+[node name="ImpactDust" type="CPUParticles3D" parent="Effects" unique_id=1614750589]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.05, -0.35)
+emitting = false
+amount = 70
+lifetime = 3.0
+one_shot = true
+explosiveness = 0.95
+mesh = SubResource("QuadMesh_aanpr")
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.1
+emission_ring_radius = 1.1
+emission_ring_inner_radius = 0.7
+emission_ring_cone_angle = 90.0
+direction = Vector3(0, 1, 0)
+spread = 80.0
+flatness = 0.6
+gravity = Vector3(0, 0.15, 0)
+initial_velocity_min = 0.8
+initial_velocity_max = 2.2
+radial_accel_min = 0.5
+radial_accel_max = 1.5
+damping_min = 1.2
+damping_max = 2.0
+scale_amount_min = 0.6
+scale_amount_max = 1.8
+color_ramp = SubResource("Gradient_b1b1l")
+
+[node name="Audio" type="Node" parent="." unique_id=577446781]
+
+[node name="Rumble" type="AudioStreamPlayer" parent="Audio" unique_id=588251692]
+stream = ExtResource("12_6sypk")
+volume_db = -18.0
+pitch_scale = 0.45
+bus = &"World SFX"
+
+[node name="Impact" type="AudioStreamPlayer" parent="Audio" unique_id=1906034905]
+stream = ExtResource("13_thrrt")
+volume_db = -10.0
+pitch_scale = 0.72
+bus = &"World SFX"
+
+[node name="CrushedPose" type="Node3D" parent="." unique_id=1046256068]
+
+[node name="Model" type="Marker3D" parent="CrushedPose" unique_id=1177246764]
+transform = Transform3D(3.1391647e-07, 0, 1, 0, 1, 0, -1, 0, 3.1391647e-07, -0.85, 0, -0.25)
+
+[node name="HandTarget" type="Marker3D" parent="CrushedPose" unique_id=1268249530]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0.09, 0.317)
+
+[node name="ElbowPole" type="Marker3D" parent="CrushedPose" unique_id=1559942308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.6, 0.1)
+
+[node name="Lantern" type="Marker3D" parent="CrushedPose" unique_id=938084471]
+transform = Transform3D(1.3532961e-07, -0.4311007, -0.9023038, 1, 3.1391647e-07, 0, 2.8324803e-07, -0.9023038, 0.4311007, 0.45, 0.092, 0.38)

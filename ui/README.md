@@ -5,13 +5,13 @@ loading, tree pausing, mouse capture, and when each overlay is shown.
 
 | Path | Purpose |
 | --- | --- |
-| `ui/shift_theme.tres` | Shared VHS Theme: Home Video pixel font, square text-only buttons, labels, panel, spacings, type variations. |
-| `ui/knockout_text.gdshader`, `ui/knockout_text_material.tres` | Button material: on hover/focus the button fills white and its black text is cut out to show the screen behind it. |
+| `ui/shift_theme.tres` | Shared VHS Theme: Home Video pixel font, square text-only buttons, labels, panel, spacings, type variations (including the main menu's `Osd*` variations). |
+| `ui/knockout_text.gdshader`, `ui/knockout_text_material.tres` | Pause menu button material: on hover/focus the button fills white and its black text is cut out to show the screen behind it. |
 | `ui/main_menu/menu_panel.tscn` | Reusable padded panel with title, divider, and body column. |
-| `ui/main_menu/menu_panel_style.tres` | Translucent panel style used only by the main menu so the 3D backdrop shows through. |
-| `ui/level_list_item.tscn` | Focusable catalog row showing the level title only. |
-| `ui/main_menu/main_menu.tscn` | Full-rect Control with scene-authored panel pages and catalog-driven level rows, pinned lower-left. |
-| `ui/main_menu/main_menu_backdrop.tscn` | Menu-only 3D platform, sky, lighting, and orbiting camera. |
+| `ui/main_menu/menu_panel_style.tres` | Panel style used only by the main menu; currently fully transparent so the menu sits directly over the 3D backdrop. |
+| `ui/level_list_item.tscn` | Focusable OSD-style catalog row: level title on the left, list number (`:01`) in the value column. |
+| `ui/main_menu/main_menu.tscn` | Full-rect Control styled as a VCR on-screen settings menu, with scene-authored panel pages and catalog-driven level rows, pinned lower-left. |
+| `cutscenes/opening/lantern_ignition.tscn` | Menu backdrop: the lantern-lighting scene in a dark cave, with its own camera and environment. |
 | `ui/pause_menu.tscn` | Hidden-by-default pause overlay with Resume/Restart/Main Menu. |
 | `ui/loading_screen.tscn` | Hidden-by-default opaque overlay with "Loading...", a progress bar, and a phase status line. |
 | `ui/run_stats.tscn` | Bottom-left HUD readout of ball speed (m/s) and level time. The shell calls `start(ball)` when play begins and `stop()` when victory starts or the level unloads; the clock holds while paused. |
@@ -40,7 +40,8 @@ and removes that scene with the menu.
 - `focus_default()` focuses Play, or the first level row while selecting.
 - The root reacts to resizing without rebuilding controls: it clamps the panel
   width between `panel_min_width` and the authored MenuPanel width, and shortens
-  the level list on short windows. Visibility changes re-apply default focus when
+  the level list on short windows, snapping its height down to whole level rows
+  (the row scene's minimum height). Visibility changes re-apply default focus when
   shown. Escape/Back on the level page returns to Play/Quit. The menu does not
   hide itself after `level_selected`.
 
@@ -77,13 +78,93 @@ are ordinary children of the panel's `Body` column; only catalog rows
 
 ## Menu backdrop
 
-`ui/main_menu/main_menu_backdrop.tscn` has its own platform, sky, sun, and camera.
+The backdrop is `cutscenes/opening/lantern_ignition.tscn`: a dark cave where the
+lantern bearer lights his lantern, lifts it, glances up at falling dust, and is
+crushed by the boulder. Its `ignite` animation autoplays each time the menu appears
+and then holds on the aftermath: the boulder, his feet, and his arm still gripping
+the lantern, which gutters and then recovers to full. It has its own camera and
+`WorldEnvironment`.
+
+- **Timeline** (`lantern_ignition_animations.tres`): wick catches at 2.4 s, lift
+  4.5–6.0 s, tell at 6.45 s (`start_tell()`: dust, pebbles, rumble), glance 6.7 s,
+  drop 6.85 s, impact 7.2 s (`impact()`), camera pulls back to the wide aftermath
+  shot by 9.4 s. The menu fades in at `MENU_REVEAL_DELAY` (9.6 s).
+- **Impact** (`lantern_ignition.gd`): calls `LanternBearer.crush()`, spawns the
+  gameplay `stone_impact_vfx.gd` (chips and floor crack) on the camera side of the
+  boulder, bursts `Effects/ImpactDust`, plays `Audio/Impact`, and calls
+  `Camera.shake()` (`cutscenes/camera_shake.gd`, a small h/v-offset shake). A
+  `FloorCollision` body gives the chips something to land on.
+- **Crushed pose** (`LanternBearer.crush(pose)` in `characters/lantern_bearer.gd`):
+  the Death clip's last frame, laid out by the cutscene's `CrushedPose` markers,
+  which sit beside the boulder they depend on. `Model` places the body; the arm IK
+  retargets to `HandTarget` and `ElbowPole`; the lantern stops swinging and lies at
+  `Lantern`. Move those markers to adjust the aftermath. The head glance is
+  `HeadLook` (`characters/head_look_modifier.gd`), animated by `amount`.
+- **Warm-up:** the menu is the first screen, so `lantern_ignition.gd` draws the stone
+  impact and all particle effects once during the dark opening to compile their
+  shaders before the impact, then removes the warm-up crack.
+- **Editing the timeline:** `lantern_ignition_animations.tres` is the source; edit
+  it in the Animation panel.
+
 `main.tscn` owns an empty `MenuBackdropHost`; `main.gd` instantiates the backdrop
 only while the main menu is shown and removes it before loading a level. This keeps
 its camera and `WorldEnvironment` from overriding gameplay, and avoids running an
-unused 3D world behind the pause menu. `backdrop_camera.gd` advances the authored
-`Path3D` by delta and looks at `CameraFocusPoint`, so the orbit is continuous and
-frame-rate independent. The backdrop contains no player or input handling.
+unused 3D world behind the pause menu. The backdrop contains no player or input handling.
+
+While the backdrop is up, `main.gd` also shows the `MenuCRT` layer (layer 30), a
+full-screen CRT pass drawn over the menu UI as well as the scene. It ignores the
+mouse, so clicks reach the menu; keep its warp low, because curvature moves what the
+player sees away from where the buttons really are. See
+[post_processing/README.md](../post_processing/README.md) for the shader, its tuning,
+and its credit.
+
+When the backdrop is created, the intro plays in order: the CRT power-on, then the
+lantern lighting, then the menu. `main.gd` calls `MainMenu.open_menu_after()`
+(`MENU_REVEAL_DELAY`, `MENU_FADE_IN`), which keeps the menu hidden, not just
+transparent, until it fades in. Any key, click, or pad button skips the wait; that
+press only reveals the menu. `ui/main_menu/vcr_osd.tscn` on the `MenuOSD` layer (25,
+under the CRT) is a VCR on-screen display: PLAY top-left, SLP bottom-left, and a
+tape counter bottom-right that counts up from the power-on. The main menu's bottom
+margin is raised to 112 so the panel clears SLP, and its top margin to 104 so a full
+level list stays under PLAY.
+
+## Main menu OSD style
+
+The main menu copies the look of a 1990s TV/VCR "OPTIONS" settings screen: plain
+white text straight on the picture, no boxes. The cave backdrop stays visible; the
+menu does not add the blue OSD background.
+
+- **Caption:** the panel `Title` uses `OsdCaptionLabel` (20 px) as a small "SHIFT"
+  caption above the list, like the icon caption on a TV menu. The panel divider is
+  hidden, and the panel's inner `Margin` is overridden to 32 px left and no other
+  padding, so the text lines up with the PLAY/SLP OSD labels at x = 64.
+- **Rows:** PLAY, QUIT, BACK, and each level are `OsdRowButton` buttons, 48 px high,
+  with no button text. Their labels sit in a full-rect `Row` child: the name
+  (`OsdRowLabel`, 40 px, white with a 2 px dark shadow, ellipsis when narrow) and an
+  optional value column, a 120 px label written OSD style with the colon first
+  (`:▶` on PLAY, `:01`, `:02`... on levels). Buttons can't draw a text shadow,
+  which is why the text lives in labels. Each row sets `accessibility_name`
+  (levels set it to their title in `level_list_item.gd`).
+- **Selection:** there is one selection, like a real OSD cursor. `OsdRowButton`
+  draws a 4 px white bar along the bottom of the whole row (`StyleBoxFlat` with only
+  a bottom border) for focus and pressed only; hover draws nothing. Instead,
+  hovering a row moves focus to it (`mouse_entered` → `grab_focus`, in
+  `main_menu.gd` for PLAY/QUIT/BACK and in `level_list_item.gd` for level rows), so
+  the mouse and keyboard share the same underline. The text stays white, and the
+  rows don't use the knockout material.
+- **Legend:** each page ends with a gap and a `Legend` row of `OsdLegendLabel`
+  (20 px) text in the OSD's `ACTION:KEY` form, listing only controls that work:
+  `SELECT:▲▼` (arrow keys or D-pad, built-in `ui_up`/`ui_down`) and
+  `OK    :ENTER/A` (`ui_accept`) on both pages, plus `BACK:ESC/B` (`ui_cancel`) in
+  the level page's right column. Space also confirms and the mouse works, but they
+  aren't listed. Update the legend if the menu's input handling changes.
+- **Level list:** the scroll container hides its scrollbar (`vertical_scroll_mode`
+  Never); focus following and the mouse wheel still scroll it.
+
+The `Osd*` variations live in the shared theme, but only the main menu and
+`level_list_item.tscn` use them, so the pause menu keeps the base `Button` look.
+Keep row label sizes at 20 or 40 px so the pixel font stays crisp, and keep text
+pure white with a dark shadow so it survives the CRT pass.
 
 
 ## Pause menu API
@@ -187,9 +268,9 @@ the button with square white and draw the text pure black; each button's
 the screen behind the button, so the text reads as see-through. Without the
 material the text falls back to black on white. `PrimaryButton`, `QuietButton`,
 and `LevelItemButton` are kept as variations but inherit the base `Button` look.
-New buttons need the material set in their scene. `LevelListItem` carries the
-material with `use_parent_material` on its labels and modulates its `Margin` to
-black while hovered or focused, so the row's labels are cut out the same way.
+New buttons need the material set in their scene. The main menu is the exception:
+its rows use `OsdRowButton` (see [Main menu OSD style](#main-menu-osd-style)) and
+no material.
 
 ## Composition
 
@@ -197,6 +278,8 @@ Both screens instance `main_menu/menu_panel.tscn` and author their controls unde
 the panel's `Body` column using editable children. The theme is set on each screen
 root and inherited by the panel, labels, and buttons; `LevelListItem` carries the
 same theme so it can be previewed alone. `MenuPanel` sets its own theme so it can
-be previewed by itself too. The main menu sets the translucent
-`menu_panel_style.tres` as a scene-authored panel override so the pause menu keeps
-its opaque styling.
+be previewed by itself too. The main menu sets `menu_panel_style.tres` as a
+scene-authored panel override so the pause menu keeps its opaque styling. That style
+is currently fully transparent (no fill, border, or shadow) so the menu text sits
+directly over the backdrop; restore `bg_color` alpha, border widths, and
+`shadow_size` to bring the panel back.

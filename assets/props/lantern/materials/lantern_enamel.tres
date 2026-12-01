@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://430kymeh4efr"]
+
+[ext_resource type="Shader" uid="uid://1hb17co3q168" path="res://assets/props/lantern/shaders/lantern_enamel.gdshader" id="1_v70ac"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_v70ac")
+shader_parameter/paint_color = Color(0.028, 0.027, 0.026, 1)
+shader_parameter/worn_metal_color = Color(0.42, 0.37, 0.31, 1)
+shader_parameter/wear_amount = 0.55
+shader_parameter/paint_roughness = 0.38
+shader_parameter/roughness_variation = 0.22
+shader_parameter/grime_scale = 55.0
+shader_parameter/rim_strength = 0.25

@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://du8canf8rvfwb"]
+
+[ext_resource type="Shader" uid="uid://r1n0u3g0f2vs" path="res://environment/cavern_v2/materials/stillwater.gdshader" id="1_mgb10"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_mgb10")
+shader_parameter/deep = Color(0.160784, 0.176471, 0.152941, 1)

@@ -10,7 +10,12 @@ extends Node3D
 ## the tree is paused, while the level host stays pausable so physics stops.
 
 const PLAYER_SCENE := preload("res://boulder/ball.tscn")
-const MAIN_MENU_BACKDROP_SCENE := preload("res://ui/main_menu/main_menu_backdrop.tscn")
+const MAIN_MENU_BACKDROP_SCENE := preload("res://cutscenes/opening/lantern_ignition.tscn")
+## When the backdrop intro plays, the menu waits until the TV is on, the lantern
+## has caught, the boulder has fallen, and the lantern has settled, then fades in
+## over the aftermath. Any input skips the wait.
+const MENU_REVEAL_DELAY := 9.6
+const MENU_FADE_IN := 1.2
 const PIXEL_LEVEL_PATH := "res://levels/level_1/level_1.tscn"
 # Loading-bar share of each load phase; shader warm-up fills the rest.
 const LOAD_PHASE_END := 0.6
@@ -44,6 +49,11 @@ var _hitch_log := HitchLog.new()
 @onready var _magnet_status: Label = $Hud/MagnetStatus
 @onready var _ball_debug: Control = $Hud/BallDebug
 @onready var _post_processing: CanvasLayer = $PostProcessing
+## Menu-only CRT pass drawn above the menu UI; shown and hidden with the backdrop.
+@onready var _menu_crt: CanvasLayer = $MenuCRT
+@onready var _menu_crt_power_on: ColorRect = $MenuCRT/PowerOn
+## VCR on-screen display (PLAY, SLP, tape counter), under the CRT pass.
+@onready var _menu_osd: CanvasLayer = $MenuOSD
 @onready var _main_menu: MainMenu = $Menus/MainMenu
 @onready var _pause_menu: PauseMenu = $Menus/PauseMenu
 @onready var _loading_screen: LoadingScreen = $Menus/LoadingScreen
@@ -151,8 +161,10 @@ func _show_main_menu() -> void:
 	_hud.visible = false
 	_post_processing.visible = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	_ensure_menu_backdrop()
-	_main_menu.open_menu()
+	if _ensure_menu_backdrop():
+		_main_menu.open_menu_after(MENU_REVEAL_DELAY, MENU_FADE_IN)
+	else:
+		_main_menu.open_menu()
 
 
 func _load_level(definition: LevelDefinition) -> void:
@@ -439,14 +451,24 @@ func _ensure_player(level: LevelRoot) -> Node3D:
 ## The menu backdrop is a normal 3D scene with its own camera and environment.
 ## It is only mounted while the menu is up, so it cannot override a level camera
 ## or sky after gameplay starts.
-func _ensure_menu_backdrop() -> void:
+## Returns true when it created the backdrop, so its intro has just started.
+func _ensure_menu_backdrop() -> bool:
+	_menu_crt.visible = true
 	if is_instance_valid(_menu_backdrop):
-		return
+		return false
 	_menu_backdrop = MAIN_MENU_BACKDROP_SCENE.instantiate() as Node3D
 	_backdrop_host.add_child(_menu_backdrop)
+	# The backdrop's lantern lights after the TV has switched on.
+	_menu_crt_power_on.play()
+	_menu_osd.visible = true
+	_menu_osd.get_node("VcrOsd").restart()
+	return true
 
 
 func _clear_menu_backdrop() -> void:
+	_menu_crt.visible = false
+	_menu_crt_power_on.stop()
+	_menu_osd.visible = false
 	var backdrop := _menu_backdrop
 	_menu_backdrop = null
 	if not is_instance_valid(backdrop):
