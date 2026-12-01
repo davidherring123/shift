@@ -29,6 +29,7 @@ var _current_player: Node3D
 var _menu_backdrop: Node3D
 ## The lantern cutscene plays once per session; returning to the menu skips it.
 var _menu_intro_played := false
+var _title_fade: Tween
 var _playing := false
 var _loading := false
 var _victory := false
@@ -52,6 +53,8 @@ var _hitch_log := HitchLog.new()
 ## Menu-only CRT pass drawn above the menu UI; shown and hidden with the backdrop.
 @onready var _menu_crt: CanvasLayer = $MenuCRT
 @onready var _menu_crt_power_on: ColorRect = $MenuCRT/PowerOn
+@onready var _title_ambience: AudioStreamPlayer = $TitleAmbience
+@onready var _title_static: AudioStreamPlayer = $TitleStatic
 ## VCR on-screen display (PLAY, SLP, tape counter), under the CRT pass.
 @onready var _menu_osd: CanvasLayer = $MenuOSD
 @onready var _main_menu: MainMenu = $Menus/MainMenu
@@ -72,6 +75,9 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_magnet_status.add_to_group(&"magnet_status")
 	_main_menu.quit_application = false
+	_main_menu.reveal_skipped.connect(_skip_menu_startup)
+	_menu_crt_power_on.power_started.connect(_resume_menu_backdrop)
+	_menu_crt_power_on.finished.connect(_start_title_ambience)
 	_main_menu.level_selected.connect(_on_level_selected)
 	_main_menu.quit_requested.connect(_on_quit_requested)
 	_pause_menu.resume_requested.connect(_resume)
@@ -167,7 +173,7 @@ func _show_main_menu() -> void:
 	if _ensure_menu_backdrop(play_intro):
 		_menu_intro_played = true
 		var delay := MENU_REVEAL_DELAY if play_intro else _crt_power_on_length()
-		_main_menu.open_menu_after(delay, MENU_FADE_IN)
+		_main_menu.open_menu_after(_menu_crt_power_on.insertion_length() + delay, MENU_FADE_IN)
 	else:
 		_main_menu.open_menu()
 
@@ -454,11 +460,10 @@ func _ensure_menu_backdrop(play_intro: bool = true) -> bool:
 		return false
 	_menu_backdrop = MAIN_MENU_BACKDROP_SCENE.instantiate() as Node3D
 	_menu_backdrop.set("play_intro", play_intro)
+	_menu_backdrop.process_mode = Node.PROCESS_MODE_DISABLED
 	_backdrop_host.add_child(_menu_backdrop)
 	# The backdrop's lantern lights after the TV has switched on.
 	_menu_crt_power_on.play()
-	_menu_osd.visible = true
-	_menu_osd.get_node("VcrOsd").restart()
 	return true
 
 
@@ -466,9 +471,41 @@ func _crt_power_on_length() -> float:
 	return float(_menu_crt_power_on.get("delay")) + float(_menu_crt_power_on.get("duration"))
 
 
+func _resume_menu_backdrop() -> void:
+	_menu_backdrop.process_mode = Node.PROCESS_MODE_INHERIT
+	if not _menu_osd.visible:
+		_menu_osd.visible = true
+		_menu_osd.get_node("VcrOsd").restart()
+
+
+func _skip_menu_startup() -> void:
+	if _menu_crt_power_on.visible:
+		_menu_crt_power_on.stop()
+		_resume_menu_backdrop()
+		_start_title_ambience()
+
+
+func _start_title_ambience() -> void:
+	_set_title_mix(0.0)
+	_title_ambience.play()
+	_title_static.play()
+	_title_fade = create_tween()
+	_title_fade.tween_method(_set_title_mix, 0.0, 1.0, MENU_FADE_IN)
+
+
+func _set_title_mix(gain: float) -> void:
+	_title_ambience.volume_linear = gain * db_to_linear(-12.0)
+	_title_static.volume_linear = gain * db_to_linear(-22.0)
+
+
 func _clear_menu_backdrop() -> void:
 	_menu_crt.visible = false
 	_menu_crt_power_on.stop()
+	if _title_fade:
+		_title_fade.kill()
+		_title_fade = null
+	_title_ambience.stop()
+	_title_static.stop()
 	_menu_osd.visible = false
 	var backdrop := _menu_backdrop
 	_menu_backdrop = null

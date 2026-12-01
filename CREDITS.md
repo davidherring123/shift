@@ -40,6 +40,10 @@ OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 | Asset | Source |
 | --- | --- |
+| `assets/sounds/title/vhs_static_loop.wav` | Loop from `dewyproductions2022-real-vhs-169982.mp3`, [DewyProductions2022 on Pixabay](https://pixabay.com/sound-effects/real-vhs-169982/), #169982. |
+| `assets/sounds/title/vhs_cassette_shortened.wav` | Shortened edit of `vhs_cassette.mp3` by [u_8e8ungop1x](https://pixabay.com/users/u_8e8ungop1x-44656636/), Pixabay #220318. |
+| `assets/sounds/title/title_ominous_ambiance.mp3` | [ESN Productions](https://www.youtube.com/watch?v=xAO3x-Uhfoo); supplied credit notes the creator permits free use without attribution. |
+| `assets/sounds/title/short_static_tick.wav` | Excerpt of `tv_static_channel_change.mp3` by [ArtificiallyInspired](https://pixabay.com/users/artificiallyinspired-30441549/), Pixabay #577996; trimmed, gain-adjusted, and edge-faded. |
 | `assets/sounds/boulder/rolling/` | [sound368 on Freesound](https://freesound.org/people/sound368/sounds/807186/) |
 | `assets/sounds/boulder/stone-impact/`, `metal-impact/`, `character-impact/` | Generated with ElevenLabs |
 | `assets/sounds/characters/groan/` | [Taking Damage Sounds - Male Grunts](https://voicebosch.itch.io/taking-damage-sounds-male-grunts-audio-pack) by voicebosch |

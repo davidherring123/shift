@@ -79,6 +79,8 @@ How each system works now, and why. Edit an entry when its decision changes; git
 
 ## Audio
 
+- **Cassette insertion precedes CRT power.** Hold the TV black and the backdrop still for the edit's duration, even if browser autoplay is blocked; never gate the picture on an audio callback. Then start the static clip with the animation so its tick lands as the picture opens. A reveal press bypasses the off-screen wait; leaving for a level cancels pending cues and cuts their tails. *Enforced by:* `tests/test_menu_backdrop.gd`.
+- **Title ambience follows CRT power, not menu visibility.** The music and a quieter, independently looping VHS noise bed share one fade when power-on finishes, including on return visits, and both stop before loading. The static wraps through a crossfade rather than dipping to silence. Stream the long MP3 so the web build needn't decode it all into a sample. *Enforced by:* `tests/test_menu_backdrop.gd`.
 - **Positional sounds share a cave reverb.** Gameplay sounds route to the `World SFX` bus (`default_bus_layout.tres`); UI, music, and camera-relative wind stay dry.
 - **Rolling sound follows surface speed.** Pitch and gain rise with speed along the supporting surface; the loop fades when stopped or airborne and cuts immediately on respawn. *Enforced by:* `tests/boulder/test_rolling_audio.gd`.
 

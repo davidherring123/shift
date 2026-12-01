@@ -21,5 +21,6 @@ void fragment() {
 		* (1.0 - smoothstep(height, height + 0.002, d.y));
 	// Full white while the line forms, fading as the picture settles.
 	float flash = (1.0 - smoothstep(0.3, 1.0, progress)) * mix(1.0, flash_strength, open);
-	COLOR = vec4(flash_color * inside, mix(1.0, flash, inside));
+	COLOR = progress <= 0.0 ? vec4(0.0, 0.0, 0.0, 1.0)
+		: vec4(flash_color * inside, mix(1.0, flash, inside));
 }
