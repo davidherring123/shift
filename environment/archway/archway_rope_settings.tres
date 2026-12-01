@@ -1,6 +1,0 @@
-[gd_resource type="Resource" script_class="RopeSettings" format=3 uid="uid://0ojuldqcmilv"]
-
-[ext_resource type="Script" uid="uid://d0ngrtfmi0dj0" path="res://environment/rope/rope_settings.gd" id="1_rq4fk"]
-
-[resource]
-script = ExtResource("1_rq4fk")

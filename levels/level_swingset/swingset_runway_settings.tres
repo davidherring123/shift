@@ -1,8 +1,0 @@
-[gd_resource type="Resource" script_class="SquareSettings" format=3 uid="uid://ccpv6u8q0imr6"]
-
-[ext_resource type="Script" uid="uid://d3rrh1mohwngo" path="res://environment/platform/square_settings.gd" id="1_mrmqq"]
-
-[resource]
-script = ExtResource("1_mrmqq")
-size = 6.0
-length = 14.0

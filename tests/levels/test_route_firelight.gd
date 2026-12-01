@@ -10,7 +10,7 @@ func _initialize() -> void:
 
 
 func _run() -> void:
-	for id: String in ["infinity", "spiral", "swingset", "speedway"]:
+	for id: String in ["infinity", "spiral", "speedway"]:
 		var level: Node = load("res://levels/level_%s/level_%s.tscn" % [id, id]).instantiate()
 		root.add_child(level)
 		var course := level.get_node("StaticLevel")
@@ -30,10 +30,6 @@ func _run() -> void:
 				_check(piece.to_global(Vector3.UP * piece.settings.thickness * 0.5), lights, piece)
 				if id == "infinity" and piece is SquarePlatform:
 					_check_deck(piece, lights)
-		if id == "swingset":
-			var arch: Node3D = course.get_node("Arch1")
-			for along: float in [-10.0, 0.0, 10.0]:
-				_check(arch.to_global(Vector3(0.0, 3.0, along)), lights, arch)
 		level.free()
 	quit(1 if failures else 0)
 

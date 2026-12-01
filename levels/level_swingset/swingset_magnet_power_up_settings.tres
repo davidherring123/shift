@@ -1,8 +1,0 @@
-[gd_resource type="Resource" script_class="MagnetPowerUpSettings" format=3 uid="uid://do1f7vrrlyey2"]
-
-[ext_resource type="Script" uid="uid://b1vvgkwprmv6q" path="res://environment/magnet/magnet_power_up_settings.gd" id="1_hundt"]
-
-[resource]
-script = ExtResource("1_hundt")
-duration = 120.0
-consume = false

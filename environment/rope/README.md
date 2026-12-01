@@ -1,6 +1,6 @@
 # Physics ropes
 
-How ropes behave and why: [docs/design.md - Ropes](../../docs/design.md#ropes). `levels/level_rope/level_rope.tscn` is the F6 demo: a hanging rope with two magnets and a rope pinned at both ends carrying a rigid weight.
+How ropes behave and why: [docs/design.md - Ropes](../../docs/design.md#ropes). No level uses a rope at the moment; `tests/environment/rope/test_rope.gd` builds working examples.
 
 ## Add a rope
 
@@ -25,4 +25,4 @@ Ropes use layer 3 and mask layers 1-2 by default. Keep the rope's own layer out 
 
 ## Check
 
-`scripts/test.sh tests/environment/rope/test_rope.gd`. The test builds its own fixture, so editing the demo level can't break it. Heavy payloads, very long chains, and many ropes still need playtesting.
+`scripts/test.sh tests/environment/rope/test_rope.gd`. The test builds its own fixture, so editing a level can't break it. Heavy payloads, very long chains, and many ropes still need playtesting.
