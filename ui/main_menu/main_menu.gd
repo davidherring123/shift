@@ -20,6 +20,8 @@ signal quit_requested
 
 const LEVEL_ITEM_SCENE := preload("res://ui/level_list_item.tscn")
 const DEFAULT_CATALOG := preload("res://levels/level_catalog.tres")
+## Fade length when the player skips the wait in [method open_menu_after].
+const SKIP_FADE_SECONDS := 0.25
 
 ## Catalog shown in the level list. Replace it to supply a different level set.
 @export var catalog: LevelCatalog = DEFAULT_CATALOG:
@@ -36,15 +38,17 @@ const DEFAULT_CATALOG := preload("res://levels/level_catalog.tres")
 ## width is the maximum, so wider windows keep the designed size.
 @export_range(200, 800, 1) var panel_min_width: int = 280
 ## Vertical space reserved for panel chrome above and below the level scroll:
-## title, Back button, footer, and separations.
-@export_range(0, 600, 1) var level_page_chrome_height: float = 270.0
+## caption, Back row, legend, and separations.
+@export_range(0, 600, 1) var level_page_chrome_height: float = 150.0
 ## Shortest level list height on small windows.
-@export_range(80, 600, 1) var scroll_min_height: float = 120.0
+@export_range(48, 600, 1) var scroll_min_height: float = 96.0
 ## Tallest level list height; the list scrolls beyond it.
-@export_range(80, 600, 1) var scroll_max_height: float = 280.0
+@export_range(48, 600, 1) var scroll_max_height: float = 288.0
 
 var _showing_main := true
 var _design_panel_width := 0
+## Delay-then-fade from open_menu_after(); waiting while it runs and the menu is hidden.
+var _reveal_tween: Tween
 
 @onready var _panel: MenuPanel = $Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel
 @onready var _main_page: VBoxContainer = (
@@ -53,8 +57,9 @@ var _design_panel_width := 0
 @onready var _level_page: VBoxContainer = (
 	_panel.get_content().get_node("LevelPage") as VBoxContainer
 )
-@onready var _level_scroll: ScrollContainer = _level_page.get_node("LevelScroll") as ScrollContainer
-@onready var _level_list: VBoxContainer = _level_scroll.get_node("LevelList") as VBoxContainer
+@onready var _level_list: VBoxContainer = (
+	_level_page.get_node("LevelScroll/LevelList") as VBoxContainer
+)
 @onready var _play_button: Button = _main_page.get_node("PlayButton") as Button
 @onready var _back_button: Button = _level_page.get_node("BackButton") as Button
 
@@ -68,6 +73,9 @@ func _ready() -> void:
 	_play_button.pressed.connect(_on_play_pressed)
 	(_main_page.get_node("QuitButton") as Button).pressed.connect(_on_quit_pressed)
 	_back_button.pressed.connect(_on_back_pressed)
+	# One selection: hovering a row moves focus (the underline) to it.
+	for row: Button in [_play_button, _main_page.get_node("QuitButton"), _back_button]:
+		row.mouse_entered.connect(row.grab_focus)
 	refresh_levels()
 	visibility_changed.connect(_on_visibility_changed)
 	resized.connect(_update_layout)
@@ -84,18 +92,65 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+func _input(event: InputEvent) -> void:
+	if not _is_waiting_to_reveal() or not event.is_pressed() or event.is_echo():
+		return
+	if event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton:
+		# Skip the wait; this press only reveals the menu, it doesn't activate it.
+		get_viewport().set_input_as_handled()
+		_reveal(SKIP_FADE_SECONDS)
+
+
 ## Resets to the main page, shows the menu, and focuses Play.
 func open_menu() -> void:
+	_cancel_reveal()
+	modulate.a = 1.0
+	_show_main_page()
+
+
+## Like [method open_menu], but stays hidden for [param delay] seconds, then fades
+## in over [param fade] seconds. Any key, click, or pad button during the wait
+## reveals it at once. The menu is hidden, not just transparent, until then, so it
+## can't be activated unseen.
+func open_menu_after(delay: float, fade: float) -> void:
+	_cancel_reveal()
+	reset_to_main_page()
+	hide()
+	_reveal_tween = create_tween()
+	_reveal_tween.tween_interval(delay)
+	_reveal_tween.tween_callback(_reveal.bind(fade))
+
+
+## Hides the menu and releases focus owned by it.
+func close_menu() -> void:
+	_cancel_reveal()
+	_release_focus()
+	hide()
+
+
+func _show_main_page() -> void:
 	reset_to_main_page()
 	show()
 	_update_layout()
 	focus_default.call_deferred()
 
 
-## Hides the menu and releases focus owned by it.
-func close_menu() -> void:
-	_release_focus()
-	hide()
+func _reveal(fade: float) -> void:
+	_cancel_reveal()
+	modulate.a = 0.0
+	_show_main_page()
+	_reveal_tween = create_tween()
+	_reveal_tween.tween_property(self, "modulate:a", 1.0, fade)
+
+
+func _is_waiting_to_reveal() -> bool:
+	return _reveal_tween != null and not visible
+
+
+func _cancel_reveal() -> void:
+	if _reveal_tween:
+		_reveal_tween.kill()
+		_reveal_tween = null
 
 
 ## Returns to the Play/Quit page without changing visibility.
@@ -193,10 +248,21 @@ func _update_layout() -> void:
 		margin.get_theme_constant("margin_top") + margin.get_theme_constant("margin_bottom")
 	)
 	var available_height := viewport_size.y - vertical_margin
-	var scroll_height := available_height - level_page_chrome_height
-	_level_scroll.custom_minimum_size.y = clampf(
-		scroll_height, scroll_min_height, scroll_max_height
+	var scroll_height := clampf(
+		available_height - level_page_chrome_height, scroll_min_height, scroll_max_height
 	)
+	var level_scroll := _level_list.get_parent() as ScrollContainer
+	level_scroll.custom_minimum_size.y = _snap_to_rows(scroll_height)
+
+
+## Rounds [param height] down to whole level rows (the authored row height), so
+## no row is cut in half at the bottom of the list.
+func _snap_to_rows(height: float) -> float:
+	var first_row := _first_level_item()
+	var row_height := first_row.custom_minimum_size.y if first_row else 0.0
+	if row_height <= 0.0:
+		return height
+	return maxf(floorf(height / row_height) * row_height, row_height)
 
 
 func _on_play_pressed() -> void:

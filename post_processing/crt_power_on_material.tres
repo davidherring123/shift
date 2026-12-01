@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cnrqs0d4ncmp5"]
+
+[ext_resource type="Shader" uid="uid://d06u45j5wm0vj" path="res://post_processing/crt_power_on.gdshader" id="1_y5rdc"]
+
+[resource]
+shader = ExtResource("1_y5rdc")
+shader_parameter/progress = 1.0
+shader_parameter/flash_color = Color(0.92, 0.96, 1, 1)
+shader_parameter/line_thickness = 0.0015
+shader_parameter/flash_strength = 0.85

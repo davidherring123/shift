@@ -25,7 +25,7 @@ func _ready() -> void:
 	if Engine.is_editor_hint():
 		return
 	if frame_brightness.is_empty():
-		_measure_frames()
+		measure_frames(flame)
 	if settings.random_start:
 		animation_time = randf() * frame_brightness.size()
 	_update_fire()
@@ -62,9 +62,10 @@ func _apply_light_settings() -> void:
 	light.omni_range = settings.light_range
 
 
-func _measure_frames() -> void:
-	# Sample the actual sheet once, shared by all braziers. More visible flame
-	# produces more light; interpolation avoids hard lighting steps.
+## Samples the fire sheet once into frame_brightness, shared by every brazier and
+## the hand lantern. More visible flame produces more light; interpolation avoids
+## hard lighting steps.
+static func measure_frames(flame: Sprite3D) -> void:
 	var image := flame.texture.get_image()
 	if image.is_compressed():
 		image.decompress()

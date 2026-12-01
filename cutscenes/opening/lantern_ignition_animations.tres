@@ -1,0 +1,179 @@
+[gd_resource type="AnimationLibrary" format=3 uid="uid://denkfkdl3rug5"]
+
+[sub_resource type="Animation" id="Animation_nj62s"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LanternBearer/RightHandSocket/HandLantern:intensity")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("LanternBearer/Model/Armature/Skeleton3D/HeadLook:amount")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Boulder:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [false]
+}
+tracks/3/type = "position_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Camera")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, 0.75, 1.6, 2.5)
+tracks/4/type = "position_3d"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("LanternBearer/LanternHoldTarget")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = PackedFloat32Array(0, 1, -0.15, 1.3, 0.3)
+tracks/5/type = "position_3d"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Boulder")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = PackedFloat32Array(0, 1, 0.1, 6, -0.35)
+tracks/6/type = "rotation_3d"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Camera")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, -0.019671515, 0.15952817, 0.0031795185, 0.98699224)
+
+[sub_resource type="Animation" id="Animation_4t2bp"]
+length = 11.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("LanternBearer/RightHandSocket/HandLantern:intensity")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.4, 2.46, 2.56, 2.74, 2.9, 3.1, 4.5, 7.2, 7.24, 7.34, 7.44, 7.6, 7.8, 8.1, 8.5, 9.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 0.5, 1, 1, 1, 1, 1, 1, 1, 1, 0.5, 1),
+"update": 0,
+"values": [0.0, 0.0, 0.5, 0.05, 0.6, 0.18, 0.42, 1.0, 1.0, 0.2, 0.8, 0.08, 0.5, 0.12, 0.45, 0.28, 1.0]
+}
+tracks/1/type = "position_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0.75, 1.6, 2.5, 2.4, 1, 0.75, 1.6, 2.5, 7.2, 1, 0.4981752, 1.5681235, 1.741338, 7.6, 1, 0.4981752, 1.5681235, 1.741338, 9.4, 1, 1.9, 1.35, 4.3)
+tracks/2/type = "rotation_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Camera")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, -0.019671515, 0.15952817, 0.0031795185, 0.98699224, 7.6, 1, -0.019671515, 0.15952817, 0.0031795185, 0.98699224, 9.4, 1, -0.068852775, 0.19358571, 0.013620812, 0.9785695)
+tracks/3/type = "position_3d"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("LanternBearer/LanternHoldTarget")
+tracks/3/interp = 2
+tracks/3/loop_wrap = true
+tracks/3/keys = PackedFloat32Array(0, 1, -0.15, 1.3, 0.3, 4, 1, -0.15, 1.3, 0.3, 4.5, 1, -0.1425, 1.3629999, 0.30600002, 5.5, 1, -0.1, 1.74, 0.34, 6, 1, -0.1, 1.72, 0.34)
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("LanternBearer/Model/Armature/Skeleton3D/HeadLook:amount")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 6.7, 6.95, 7.199, 7.2),
+"transitions": PackedFloat32Array(1, 0.5, 1, 1, 1),
+"update": 0,
+"values": [0.0, 0.0, 1.0, 1.0, 0.0]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Boulder:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 6.85),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/6/type = "position_3d"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Boulder")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = PackedFloat32Array(0, 1, 0.1, 6, -0.35, 6.85, 1, 0.1, 6, -0.35, 7.2, 1, 0.1, 1.5, -0.35, 7.28, 1, 0.1, 1.57, -0.35, 7.42, 1, 0.1, 1.5, -0.35)
+tracks/7/type = "rotation_3d"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("Boulder")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 6.85, 1, 0, 0, 0, 1, 7.2, 1, 0.2697718, 0.05395436, 0.10790872, 0.9553365, 7.5, 1, 0.27784148, 0.04825341, 0.13036123, 0.9505165)
+tracks/8/type = "method"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath(".")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(6.45, 7.2),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"start_tell"
+}, {
+"args": [],
+"method": &"impact"
+}]
+}
+tracks/9/type = "method"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("LanternBearer/Model/AnimationPlayer")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [&"Idle"],
+"method": &"play"
+}]
+}
+
+[resource]
+_data = {
+&"RESET": SubResource("Animation_nj62s"),
+&"ignite": SubResource("Animation_4t2bp")
+}
