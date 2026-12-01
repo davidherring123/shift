@@ -4,6 +4,8 @@ Shift is a 3D physics playground built in Godot, centered on a rolling ball with
 
 ## Getting started
 
+See the [product requirements](PRD.md) for the player promise, current objective loop, and proposed next milestone, and [AGENTS.md](AGENTS.md) for repository design and authoring rules.
+
 Open `project.godot` in Godot 4.7 and run the project (F6 runs an individual level or scene; F5 runs `main.tscn`, the gameplay shell with the main menu). The project uses the Forward+ renderer and Jolt Physics. Editor addons are managed by GodotEnv through `addons.jsonc`; restore them with `godotenv addons install`.
 
 **Tests:** `scripts/test.sh` runs every headless regression script under `tests/` and prints `ok` or `FAIL` with the time taken for each, then the total; pass test paths to run only those. It fails a test that prints a script error even when Godot exits 0, which happens when a test or one of its dependencies doesn't compile. Set `GODOT` if Godot isn't on `PATH`.
