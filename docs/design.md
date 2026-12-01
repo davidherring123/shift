@@ -66,6 +66,7 @@ How each system works now, and why. Edit an entry when its decision changes; git
 - **Only cataloged levels are in the menu.** Uncataloged levels stay as F6 demos, and a cataloged level's `next_level` must stay inside the catalog. *Enforced by:* `tests/levels/test_level_catalog.gd`.
 - **HUD binding follows the ball.** The shell rebinds the debug HUD and run stats on every load and unbinds them on unload, so no stale signal survives a restart.
 - **Victory keeps the world moving.** The shell tracks live and defeated victims, including ones added at runtime. Victory locks input and orbits the camera over live physics; a click follows `next_level` or returns to the menu. *Enforced by:* `tests/test_victory.gd`.
+- **Scores reward speed, not just completion.** A finished run's score (`RunScore`) sums its top speed, each victim's hit speed (`Victim.hit_speed`), and a bonus for time under the level's `par_time`. *Why:* PRD - fast, deliberate lines should beat cautious ones, so a replay has something to improve. High scores last only for the session (`HighScores`); nothing is saved yet. *Enforced by:* `tests/ui/test_run_score.gd`, `tests/ui/test_high_scores.gd`.
 
 ## Loading and the web build
 
