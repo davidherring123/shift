@@ -5,8 +5,8 @@
 [resource]
 resource_local_to_scene = true
 script = ExtResource("1_2gtrv")
-light_energy = 5.0
-light_range = 12.0
+light_energy = 3.65
+light_range = 23.0
 frames_per_second = 20.0
 frame_step = 2
-pulse_strength = 0.3
+pulse_strength = 0.14

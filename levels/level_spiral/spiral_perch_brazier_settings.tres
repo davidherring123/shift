@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="BrazierSettings" format=3]
+
+[ext_resource type="Script" path="res://environment/brazier/brazier_settings.gd" id="1_ak4kk"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_ak4kk")
+light_energy = 3.7
+light_range = 36.0
+frames_per_second = 20.0
+frame_step = 2
+pulse_strength = 0.16

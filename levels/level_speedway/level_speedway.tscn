@@ -12,10 +12,10 @@
 [ext_resource type="Resource" uid="uid://c17lco5byitkq" path="res://levels/level_speedway/speedway_end_settings.tres" id="12_ygld8"]
 [ext_resource type="Resource" uid="uid://2jw8kf0nnmm2" path="res://levels/level_speedway/speedway_perch_settings.tres" id="13_wy302"]
 [ext_resource type="PackedScene" uid="uid://6m5g34362py0" path="res://environment/brazier/brazier.tscn" id="14_2yv0a"]
-[ext_resource type="Script" uid="uid://t8n1lcj0rse2" path="res://environment/brazier/brazier_settings.gd" id="15_2jjvh"]
 [ext_resource type="Resource" uid="uid://bamedoxjs4cnh" path="res://levels/level_speedway/speedway_side_brazier_settings.tres" id="16_2mv2c"]
 [ext_resource type="PackedScene" uid="uid://c5ufd3cn6mcq6" path="res://boulder/ball.tscn" id="17_nvbs3"]
 [ext_resource type="PackedScene" uid="uid://b6aj6eaagpt02" path="res://characters/victim/victim.tscn" id="18_5yjgr"]
+[ext_resource type="Resource" path="res://levels/level_speedway/speedway_bend_brazier_settings.tres" id="13_lvooe"]
 
 [sub_resource type="Resource" id="Resource_agqj3"]
 resource_local_to_scene = true
@@ -60,24 +60,6 @@ script = ExtResource("8_ytedy")
 incline_degrees = 26.0
 width = 2.0
 length = 28.0
-
-[sub_resource type="Resource" id="Resource_8kdij"]
-resource_local_to_scene = true
-script = ExtResource("15_2jjvh")
-light_energy = 5.0
-light_range = 32.0
-frames_per_second = 20.0
-frame_step = 2
-pulse_strength = 0.3
-
-[sub_resource type="Resource" id="Resource_dal8d"]
-resource_local_to_scene = true
-script = ExtResource("15_2jjvh")
-light_energy = 5.0
-light_range = 32.0
-frames_per_second = 20.0
-frame_step = 2
-pulse_strength = 0.3
 
 [node name="LevelSpeedway" type="Node3D" unique_id=1056811539]
 script = ExtResource("1_2njsi")
@@ -129,7 +111,7 @@ settings = ExtResource("13_wy302")
 
 [node name="BendBrazier1" parent="StaticLevel/Perches" unique_id=40059626 instance=ExtResource("14_2yv0a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -59.5003, 62.16657, -6.95134)
-settings = SubResource("Resource_8kdij")
+settings = ExtResource("13_lvooe")
 
 [node name="BendPerch2" parent="StaticLevel/Perches" unique_id=6518360 instance=ExtResource("5_3y4mj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.09404, 27.54708, 9.33632)
@@ -137,7 +119,7 @@ settings = ExtResource("13_wy302")
 
 [node name="BendBrazier2" parent="StaticLevel/Perches" unique_id=2037058115 instance=ExtResource("14_2yv0a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.09404, 28.04708, 9.33632)
-settings = SubResource("Resource_dal8d")
+settings = ExtResource("13_lvooe")
 
 [node name="Slope1Left1Perch" parent="StaticLevel/Perches" unique_id=505795147 instance=ExtResource("5_3y4mj")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86.5, 76.99038, 45.25736)

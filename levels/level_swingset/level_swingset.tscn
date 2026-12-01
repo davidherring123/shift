@@ -5,7 +5,6 @@
 [ext_resource type="PackedScene" uid="uid://quha41c6wjp8" path="res://environment/platform/octagon_platform.tscn" id="5_shbbn"]
 [ext_resource type="Resource" uid="uid://bolcqpfh8lv25" path="res://levels/level_swingset/swingset_start_deck_settings.tres" id="6_yb7nt"]
 [ext_resource type="PackedScene" uid="uid://6m5g34362py0" path="res://environment/brazier/brazier.tscn" id="7_aklcy"]
-[ext_resource type="Script" uid="uid://t8n1lcj0rse2" path="res://environment/brazier/brazier_settings.gd" id="8_uw04p"]
 [ext_resource type="PackedScene" uid="uid://dhkcqfmqe1bbf" path="res://environment/magnet/magnet_power_up.tscn" id="9_xcycq"]
 [ext_resource type="Resource" uid="uid://do1f7vrrlyey2" path="res://levels/level_swingset/swingset_magnet_power_up_settings.tres" id="10_0qn32"]
 [ext_resource type="PackedScene" uid="uid://n0686yo7ypmm" path="res://environment/platform/limestone_slope.tscn" id="11_odba6"]
@@ -18,24 +17,7 @@
 [ext_resource type="Script" uid="uid://k3pt0xkvwanf" path="res://environment/magnet/magnetic_wall_settings.gd" id="18_d2dn3"]
 [ext_resource type="PackedScene" uid="uid://c5ufd3cn6mcq6" path="res://boulder/ball.tscn" id="19_ng0f7"]
 [ext_resource type="PackedScene" uid="uid://b6aj6eaagpt02" path="res://characters/victim/victim.tscn" id="20_jg2p4"]
-
-[sub_resource type="Resource" id="Resource_jqv5b"]
-resource_local_to_scene = true
-script = ExtResource("8_uw04p")
-light_energy = 5.0
-light_range = 32.0
-frames_per_second = 20.0
-frame_step = 2
-pulse_strength = 0.3
-
-[sub_resource type="Resource" id="Resource_gpxf0"]
-resource_local_to_scene = true
-script = ExtResource("8_uw04p")
-light_energy = 5.0
-light_range = 32.0
-frames_per_second = 20.0
-frame_step = 2
-pulse_strength = 0.3
+[ext_resource type="Resource" path="res://levels/level_swingset/swingset_route_brazier_settings.tres" id="6_dtgmj"]
 
 [sub_resource type="Resource" id="Resource_arx41"]
 resource_local_to_scene = true
@@ -43,15 +25,6 @@ script = ExtResource("12_6sva0")
 incline_degrees = 15.0
 width = 6.0
 length = 20.0
-
-[sub_resource type="Resource" id="Resource_shbbn"]
-resource_local_to_scene = true
-script = ExtResource("8_uw04p")
-light_energy = 5.0
-light_range = 32.0
-frames_per_second = 20.0
-frame_step = 2
-pulse_strength = 0.3
 
 [sub_resource type="Resource" id="Resource_yb7nt"]
 resource_local_to_scene = true
@@ -75,24 +48,6 @@ length = 21.0
 resource_local_to_scene = true
 script = ExtResource("18_d2dn3")
 
-[sub_resource type="Resource" id="Resource_0qn32"]
-resource_local_to_scene = true
-script = ExtResource("8_uw04p")
-light_energy = 5.0
-light_range = 32.0
-frames_per_second = 20.0
-frame_step = 2
-pulse_strength = 0.3
-
-[sub_resource type="Resource" id="Resource_odba6"]
-resource_local_to_scene = true
-script = ExtResource("8_uw04p")
-light_energy = 5.0
-light_range = 32.0
-frames_per_second = 20.0
-frame_step = 2
-pulse_strength = 0.3
-
 [node name="LevelSwingset" type="Node3D" unique_id=433476636]
 script = ExtResource("1_i1gwl")
 player_path = NodePath("Ball")
@@ -112,12 +67,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 39.5, 0)
 settings = ExtResource("6_yb7nt")
 
 [node name="StartBrazierLeft" parent="StaticLevel" unique_id=40059626 instance=ExtResource("7_aklcy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 40, 3)
-settings = SubResource("Resource_jqv5b")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 40, -3)
+settings = ExtResource("6_dtgmj")
 
-[node name="StartBrazierRight" parent="StaticLevel" unique_id=1345810615 instance=ExtResource("7_aklcy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 40, 3)
-settings = SubResource("Resource_gpxf0")
+[node name="ArchBrazier" parent="StaticLevel" unique_id=1345810615 instance=ExtResource("7_aklcy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 50.508472, -51.86062)
+settings = ExtResource("6_dtgmj")
 
 [node name="MagnetPickup" parent="StaticLevel" unique_id=160438809 instance=ExtResource("9_xcycq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 41.5, -1.5)
@@ -140,7 +95,7 @@ settings = ExtResource("16_s7a68")
 
 [node name="SwingBrazier" parent="StaticLevel" unique_id=966146055 instance=ExtResource("7_aklcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.035674095, 38, -81.12396)
-settings = SubResource("Resource_shbbn")
+settings = ExtResource("6_dtgmj")
 
 [node name="Ramp2" parent="StaticLevel" unique_id=1707304581 instance=ExtResource("11_odba6")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.828, 38, -77)
@@ -162,13 +117,13 @@ shape_settings = SubResource("Resource_xcycq")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.947495, 19.741577, -77)
 settings = ExtResource("6_yb7nt")
 
-[node name="EndBrazierLeft" parent="StaticLevel" unique_id=1263786843 instance=ExtResource("7_aklcy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.337845, 20.397823, -73)
-settings = SubResource("Resource_0qn32")
+[node name="WallBrazier" parent="StaticLevel" unique_id=1263786843 instance=ExtResource("7_aklcy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.678192, 37.670017, -73.5)
+settings = ExtResource("6_dtgmj")
 
 [node name="EndBrazierRight" parent="StaticLevel" unique_id=343217640 instance=ExtResource("7_aklcy")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.947495, 20.241577, -81)
-settings = SubResource("Resource_odba6")
+settings = ExtResource("6_dtgmj")
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1561510068]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 42, 2.5)

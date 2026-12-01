@@ -14,6 +14,7 @@
 [ext_resource type="Resource" uid="uid://cetnkd06jixe5" path="res://levels/level_infinity/infinity_center_brazier_settings.tres" id="14_htiv5"]
 [ext_resource type="PackedScene" uid="uid://c5ufd3cn6mcq6" path="res://boulder/ball.tscn" id="15_ccxhb"]
 [ext_resource type="PackedScene" uid="uid://b6aj6eaagpt02" path="res://characters/victim/victim.tscn" id="16_saxdp"]
+[ext_resource type="PackedScene" path="res://levels/level_infinity/infinity_span_firelight.tscn" id="1_sqlf5"]
 
 [node name="LevelInfinity" type="Node3D" unique_id=2050908663]
 script = ExtResource("1_chnnt")
@@ -81,6 +82,26 @@ settings = ExtResource("13_70se8")
 [node name="SouthBrazier" parent="StaticLevel/Perches" unique_id=1012332341 instance=ExtResource("11_6v78a")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.67557, 30.5, 25.67558)
 settings = ExtResource("14_htiv5")
+
+[node name="SpanLighting" type="Node3D" parent="StaticLevel" unique_id=1860644704]
+
+[node name="NorthEntry" parent="StaticLevel/SpanLighting" unique_id=1206803408 instance=ExtResource("1_sqlf5")]
+transform = Transform3D(0.38226032, -0.81534237, 0.43484923, 0, 0.4705882, 0.88235295, -0.9240547, -0.33728853, 0.1798872, 9.495545, 45.5, -32.36889)
+
+[node name="NorthFar" parent="StaticLevel/SpanLighting" unique_id=1032493047 instance=ExtResource("1_sqlf5")]
+transform = Transform3D(0.70710677, 0.6239178, -0.33275607, 0, 0.47058815, 0.88235307, 0.70710677, -0.6239178, 0.33275607, 38.044518, 45.5, -38.044525)
+
+[node name="NorthReturn" parent="StaticLevel/SpanLighting" unique_id=451139895 instance=ExtResource("1_sqlf5")]
+transform = Transform3D(-0.9240547, 0.33728853, -0.1798872, 0, 0.4705882, 0.88235295, 0.38226032, 0.81534237, -0.43484923, 32.36888, 45.5, -9.495558)
+
+[node name="SouthEntry" parent="StaticLevel/SpanLighting" unique_id=2119745188 instance=ExtResource("1_sqlf5")]
+transform = Transform3D(-0.3822603, 0.81534237, -0.4348493, 0, 0.47058827, 0.88235295, 0.9240547, 0.3372885, -0.1798872, -9.495544, 45.5, 32.36889)
+
+[node name="SouthFar" parent="StaticLevel/SpanLighting" unique_id=1414420015 instance=ExtResource("1_sqlf5")]
+transform = Transform3D(-0.707107, -0.62391746, 0.33275604, 0, 0.47058827, 0.88235295, -0.7071065, 0.62391794, -0.33275628, -38.044514, 45.5, 38.04453)
+
+[node name="SouthReturn" parent="StaticLevel/SpanLighting" unique_id=634259123 instance=ExtResource("1_sqlf5")]
+transform = Transform3D(0.9240545, -0.3372889, 0.17988743, 0, 0.4705883, 0.88235295, -0.38226074, -0.8153422, 0.43484923, -32.368877, 45.5, 9.495562)
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1617381334]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 32, 0)
