@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://jjvcojyw841b"]
+
+[ext_resource type="Theme" uid="uid://cn8wtju33nwd2" path="res://ui/shift_theme.tres" id="1_qthnr"]
+[ext_resource type="Script" uid="uid://cgq5ph3fbnfma" path="res://ui/blood_meter.gd" id="2_20ih8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qthnr"]
+bg_color = Color(0.12, 0.02, 0.03, 0.75)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5, 0.05, 0.08, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_20ih8"]
+bg_color = Color(0.5, 0.04, 0.08, 1)
+
+[node name="BloodMeter" type="Control" unique_id=933438589]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -88.0
+offset_right = 200.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme = ExtResource("1_qthnr")
+script = ExtResource("2_20ih8")
+
+[node name="Bar" type="ProgressBar" parent="." unique_id=966141645]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_qthnr")
+theme_override_styles/fill = SubResource("StyleBoxFlat_20ih8")
+max_value = 3.0
+show_percentage = false
+
+[node name="Dividers" type="Control" parent="." unique_id=1134266742]
+anchors_preset = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Divider1" type="ColorRect" parent="Dividers" unique_id=948011130]
+layout_mode = 0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="Divider2" type="ColorRect" parent="Dividers" unique_id=1162967330]
+layout_mode = 0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="Label" type="Label" parent="." unique_id=1211344078]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_type_variation = &"OsdLegendLabel"
+text = "BLOOD METER"
+horizontal_alignment = 1
+vertical_alignment = 1

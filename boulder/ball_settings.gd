@@ -14,6 +14,18 @@ extends Resource
 @export var speed_effect_full: float = 30.0
 @export var speed_fov_increase: float = 5.0
 @export var speed_wind_max_db: float = -17.0
+@export_group("Blood Dash")
+## Dashes the meter can hold. Each victim killed adds one.
+@export_range(1, 10) var blood_max_charges: int = 3
+## Fraction of the angle between the current travel and the chosen direction that
+## a dash turns the ball's speed through. 1 is a full redirect.
+@export_range(0.0, 1.0, 0.05) var dash_redirect: float = 0.5
+## Speed in m/s added along the chosen direction after the turn.
+@export var dash_kick: float = 8.0
+## Seconds after a dash before another can start, so a double tap spends one charge.
+@export var dash_cooldown: float = 0.3
+@export var dash_fov_kick: float = 8.0
+@export var dash_fov_duration: float = 0.35
 @export_group("Impact Effects")
 ## Minimum estimated impulse (mass × measured normal velocity change).
 @export var impact_threshold: float = 3.5

@@ -23,6 +23,8 @@ Rules for how Shift looks and sounds. Values live in the referenced materials an
 - **The legend lists only working controls** in `ACTION:KEY` form. Update it whenever menu input changes.
 - **All UI is OSD text.** The pause menu uses the same rows as the main menu: `OsdRowButton` with its label in a child `Row`, an underline cursor that follows hover, and an `ACTION:KEY` legend. HUD and overlay text uses `OsdRowLabel` (40 px) or `OsdLegendLabel` (20 px), white with a dark shadow. The loading screen is black. Don't add boxed panels, outlined text, or accent colours; the theme's progress bar and dividers are white.
 - **The HUD frames the screen like the VCR overlay:** PLAY top-left, victim count top-right, speed bottom-left, and the level time bottom-right where the tape counter sits.
+- **The blood meter is the one coloured element.** A maroon bar at bottom centre with BLOOD METER inside it and a divider between charges, so a glance tells you how many dashes you have. It hides with the run stats at victory. *Enforced by:* `tests/ui/test_blood_meter.gd`.
+- **A dash sprays blood back from the ball** and kicks the FOV briefly. The droplets share one material, warmed up behind the loading screen. There is no dash sound yet.
 - **The intro runs in order:** cassette insertion over a black screen, CRT power-on, then the lantern cutscene and menu reveal. Any input skips to the menu, and that press only reveals it. The cutscene plays once per session: returning repeats the insertion and power-on over the finished aftermath. The VCR overlay (PLAY, SLP, tape counter) frames the menu, and menu margins clear it.
 - **The victory title slides down with no panel.**
 - **Debug HUD:** top-right, toggled with Tab, ignores clicks, and keeps its own plain theme.

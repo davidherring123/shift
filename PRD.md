@@ -13,7 +13,8 @@ The proposed first audience is someone opening the itch.io build with a keyboard
 1. Pick a level from the title screen. Look around with the mouse and steer with WASD.
 2. Read the next bend, build speed on the approach, and steer the weight you already have. Carry it around the bank or take a wall at an angle. Use the direction and speed you leave with to line up the next contact. Repeat this loop between targets as well as on the way to the first one.
    A slow brush past a victim is harmless; a fast hit counts once. A fallen body can affect the rest of the run.
-3. Defeat every victim to win. The victory orbit lets the aftermath keep moving. Click to follow the authored next level (or return to the menu); press R to replay. A playground with no victims stays playable without declaring victory.
+3. Each victim killed fills the blood meter. Press Shift to spend a charge and dash toward where you're steering: bend a line that's going wide, or save a jump. Blood is earned, so the correction is a reward for the hit before it.
+4. Defeat every victim to win. The victory orbit lets the aftermath keep moving. Click to follow the authored next level (or return to the menu); press R to replay. A playground with no victims stays playable without declaring victory.
 
 ## Design requirements
 
@@ -22,6 +23,7 @@ The proposed first audience is someone opening the itch.io build with a keyboard
 | Steer something heavy | Drive along the supporting surface, coast in the air, and keep the camera independent of ball spin. | Enter a ramp at speed: the ball follows the surface without a false crash. Roll off an edge: momentum carries through. |
 | Shape a run through contact | Give the player room to choose an entry angle. A bank carries the turn smoothly; a hard wall hit interrupts or redirects the run. Place the next target where the exit line matters. | Take the same bend twice: hug the bank on one run and strike the outer wall on the other. Can the player tell which cost them speed and adjust their next approach to reach the victim? |
 | Understand a hit | Speed changes wind and field of view; a qualifying impact drives shake and the struck surface's response. | Compare a smooth roll, hard stone landing, and metal hit. The roll stays quiet apart from movement audio; metal does not fracture like stone. |
+| Spend a hit on a correction | A kill fills one of three blood charges; Shift dashes toward the steering direction, turning part of the carried speed rather than replacing it. The meter reads at a glance. | Kill a victim, then dash across a bend at speed: the ball changes line but keeps most of its pace. Try with an empty meter: nothing happens. |
 | Recover from a missed line | A fall breaks the ball before it reaches any water, the camera eases to a stop over the break, and the player is prompted to press R. R or Restart Level starts a fresh attempt. | Roll off the course: the ball breaks above the water, the camera settles without a jolt, and the prompt appears. Press R: the victims are restored. |
 | Know when the run is over | Count each defeated victim once. Show the result over live physics and offer a clear next action. | Finish the last victim, continue, then replay. Check the next destination and verify the new run starts with fresh counts. |
 

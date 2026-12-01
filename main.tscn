@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://6hujiykilkub" path="res://ui/main_menu/main_menu.tscn" id="5_5vw27"]
 [ext_resource type="PackedScene" uid="uid://dj42a65c2lch8" path="res://ui/pause_menu.tscn" id="6_kek77"]
 [ext_resource type="PackedScene" uid="uid://c7qjj2m2tt2jr" path="res://ui/loading_screen.tscn" id="7_272bh"]
+[ext_resource type="PackedScene" uid="uid://jjvcojyw841b" path="res://ui/blood_meter.tscn" id="8_2cqfq"]
 [ext_resource type="Material" uid="uid://cnrqs0d4ncmp5" path="res://post_processing/crt_power_on_material.tres" id="11_dg77c"]
 [ext_resource type="Script" uid="uid://bar3dtvi5uxlu" path="res://post_processing/crt_power_on.gd" id="12_ycdy4"]
 [ext_resource type="PackedScene" uid="uid://qhhe5n56ttlk" path="res://ui/main_menu/vcr_osd.tscn" id="13_ycdy4"]
@@ -111,6 +112,8 @@ offset_bottom = 88.0
 theme = ExtResource("4_5vw27")
 theme_type_variation = &"OsdRowLabel"
 text = "PLAY"
+
+[node name="BloodMeter" parent="Hud" unique_id=933438589 instance=ExtResource("8_2cqfq")]
 
 [node name="WorldPicture" type="CanvasLayer" parent="."]
 layer = -1

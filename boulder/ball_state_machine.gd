@@ -17,13 +17,21 @@ var state: State = State.NORMAL
 @onready var ball := get_parent() as RigidBody3D
 
 
-func step(resetting: bool, drive_force: Vector3, drive_torque: Vector3) -> void:
+## [param dash_impulse] is a one-off impulse from a blood dash, or zero.
+func step(
+	resetting: bool,
+	drive_force: Vector3,
+	drive_torque: Vector3,
+	dash_impulse := Vector3.ZERO,
+) -> void:
 	ball.debug_drive_force = Vector3.ZERO
 	ball.debug_torque = Vector3.ZERO
 	transition_to(State.RESETTING if resetting else State.NORMAL)
 	match state:
 		State.NORMAL:
 			_apply_drive(drive_force, drive_torque)
+			if not dash_impulse.is_zero_approx():
+				ball.apply_central_impulse(dash_impulse)
 		State.RESETTING:
 			pass
 

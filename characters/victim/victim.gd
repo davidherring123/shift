@@ -61,6 +61,8 @@ func die(killer: Node3D = null) -> void:
 	if is_instance_valid(killer) and killer.has_method(&"play_character_impact"):
 		var point := hitbox.to_global(Vector3.UP * 0.9)
 		killer.call(&"play_character_impact", point, boulder_hit_response)
+	if is_instance_valid(killer) and killer.has_method(&"gain_blood"):
+		killer.call(&"gain_blood")
 	set_physics_process(false)
 	hitbox.set_deferred(&"monitoring", false)
 	if settings.use_ragdoll:

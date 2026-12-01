@@ -6,11 +6,16 @@ extends RigidBody3D
 signal landed(point: Vector3, normal: Vector3, impulse: float)
 ## The ball fell below the level's void height and broke apart during play.
 signal broke
+## The blood meter changed; [param charges] dashes are available.
+signal blood_changed(charges: int, max_charges: int)
+## A dash spent one charge, pushing along [param direction].
+signal dashed(direction: Vector3)
 
 const WORLD_SFX_BUS := &"World SFX"
 const BOULDER_BASE_PITCH := 0.84 # About three semitones below the source clips.
 const STONE_IMPACT_VFX := preload("res://boulder/stone_impact_vfx.gd")
 const VOID_BREAK := preload("res://boulder/void_break.gd")
+const BLOOD_BURST := preload("res://boulder/blood_burst.gd")
 ## Break height when the ball isn't inside a LevelRoot.
 const DEFAULT_VOID_HEIGHT := -20.0
 const VOID_BREAK_DURATION := 0.9
@@ -30,6 +35,12 @@ var void_break_time := -1.0
 var void_height := DEFAULT_VOID_HEIGHT
 var camera_pitch: float = -0.45
 var resetting: bool = false
+## Dash charges in the blood meter. Every attempt starts empty.
+var blood := 0
+var dash_cooldown_left := 0.0
+## 1 just after a dash, easing to 0; drives the FOV kick.
+var dash_flash := 0.0
+var _dash_requested := false
 var spawn_transform: Transform3D
 var previous_velocity: Vector3
 var impact_cooldown_left: float = 0.0
@@ -84,6 +95,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if victory_orbit or void_break_time >= 0.0:
 		return
+	if event.is_action_pressed(&"dash"):
+		request_dash()
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		camera_yaw -= event.screen_relative.x * settings.camera_sensitivity
 		camera_pitch = clampf(
@@ -106,7 +119,9 @@ func _physics_process(delta: float) -> void:
 		_begin_void_break()
 		return
 	if victory_orbit:
+		_dash_requested = false
 		return
+	dash_cooldown_left = maxf(0.0, dash_cooldown_left - delta)
 	var ground_normal := _ground_normal()
 	debug_grounded = ground_normal != Vector3.ZERO
 	var input_direction := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
@@ -123,7 +138,12 @@ func _physics_process(delta: float) -> void:
 		var tangent := direction.slide(ground_normal).normalized() * direction.length()
 		drive_force = tangent * settings.move_force
 		drive_torque = ground_normal.cross(tangent) * settings.roll_torque
-	motion_state.step(resetting, drive_force, drive_torque)
+	var dash_impulse := Vector3.ZERO
+	if _dash_requested:
+		_dash_requested = false
+		var input_plane := Vector3(input_direction.x, 0.0, input_direction.y)
+		dash_impulse = _try_dash(Basis(Vector3.UP, camera_yaw) * input_plane, ground_normal)
+	motion_state.step(resetting, drive_force, drive_torque, dash_impulse)
 
 
 func _process(delta: float) -> void:
@@ -136,6 +156,57 @@ func _process(delta: float) -> void:
 	shake_time_left = maxf(0.0, shake_time_left - delta)
 	if shake_time_left <= 0.0:
 		shake_strength = 0.0
+
+
+## Called once by a victim this ball killed. Fills one dash charge.
+func gain_blood() -> void:
+	if blood >= settings.blood_max_charges:
+		return
+	blood += 1
+	blood_changed.emit(blood, settings.blood_max_charges)
+
+
+## Queues a dash for the next physics step, as the dash action does.
+func request_dash() -> void:
+	_dash_requested = true
+
+
+## Spends a charge and returns the dash impulse, or zero when no dash can start.
+## [param aim] is the camera-relative input; without one the dash follows the
+## current travel. On the ground the dash runs along the floor; airborne it is
+## horizontal, so it can't lift the ball back up from a fall.
+func _try_dash(aim: Vector3, ground_normal: Vector3) -> Vector3:
+	if blood <= 0 or dash_cooldown_left > 0.0 or resetting:
+		return Vector3.ZERO
+	var normal := ground_normal if ground_normal != Vector3.ZERO else Vector3.UP
+	var travel := linear_velocity.slide(normal)
+	var direction := aim.slide(normal)
+	if direction.length_squared() < 0.0001:
+		direction = travel
+	if direction.length_squared() < 0.0001:
+		direction = (Basis(Vector3.UP, camera_yaw) * Vector3.FORWARD).slide(normal)
+	direction = direction.normalized()
+	# Turn part of the carried speed toward the new direction, then kick along it.
+	var turned := travel
+	if travel.length_squared() > 0.0001:
+		var angle := travel.signed_angle_to(direction, normal)
+		turned = travel.rotated(normal, angle * settings.dash_redirect)
+	var target := turned + direction * settings.dash_kick
+	blood -= 1
+	dash_cooldown_left = settings.dash_cooldown
+	dash_flash = 1.0
+	blood_changed.emit(blood, settings.blood_max_charges)
+	_spawn_blood_burst.call_deferred(direction)
+	dashed.emit(direction)
+	return (target - travel) * mass
+
+
+func _spawn_blood_burst(direction: Vector3) -> void:
+	var burst := BLOOD_BURST.new()
+	burst.top_level = true
+	add_child(burst)
+	var sphere := $CollisionShape3D.shape as SphereShape3D
+	burst.burst(global_position, direction, sphere.radius)
 
 
 func begin_victory_orbit() -> void:
@@ -158,7 +229,7 @@ func _begin_void_break() -> void:
 		broke.emit()
 
 
-## Draws one stone impact and one void break beside the boulder, behind the
+## Draws one stone impact, one void break, and one blood burst beside the boulder, behind the
 ## loading screen, to warm up WebGL shaders, then frees the effects.
 ## [param on_progress], if valid, is called with the finished fraction (0–1]
 ## after each warm-up frame.
@@ -176,8 +247,9 @@ func warm_up_visuals(on_progress := Callable()) -> void:
 			effect.queue_free()
 
 
-## Starts a stone impact and a void break in front of the camera. Their shared
-## materials then compile now instead of on the first hard landing or fall.
+## Starts a stone impact, a void break, and a blood burst in front of the camera.
+## Their shared materials then compile now instead of on the first hard landing,
+## fall, or dash.
 func _spawn_warm_up_effects() -> Array[Node3D]:
 	var forward := -camera.global_basis.z
 	var point := camera.global_position + forward * 2.5
@@ -190,7 +262,11 @@ func _spawn_warm_up_effects() -> Array[Node3D]:
 	burst.top_level = true
 	add_child(burst)
 	burst.burst(point, Vector3.ZERO, 0.4, VOID_BREAK_DURATION)
-	return [impact, burst]
+	var blood_burst := BLOOD_BURST.new()
+	blood_burst.top_level = true
+	add_child(blood_burst)
+	blood_burst.burst(point, forward, 0.4)
+	return [impact, burst, blood_burst]
 
 
 ## Places the ball at an authored spawn and makes reset return there. The shell
@@ -242,7 +318,11 @@ func _update_speed_effects(delta: float) -> void:
 	var target := smoothstep(0.0, 1.0, ratio)
 	var response := 5.0 if target > speed_effect else 2.5
 	speed_effect = lerpf(speed_effect, target, 1.0 - exp(-response * delta))
-	camera.fov = base_fov + speed_effect * settings.speed_fov_increase
+	dash_flash = maxf(0.0, dash_flash - delta / maxf(settings.dash_fov_duration, 0.01))
+	camera.fov = (
+		base_fov + speed_effect * settings.speed_fov_increase
+		+ dash_flash * dash_flash * settings.dash_fov_kick
+	)
 	if speed_effect < 0.005:
 		speed_wind.stop()
 		return
@@ -295,6 +375,11 @@ func _ground_normal() -> Vector3:
 
 func _restart() -> void:
 	_clear_rolling_audio()
+	blood = 0
+	dash_cooldown_left = 0.0
+	dash_flash = 0.0
+	_dash_requested = false
+	blood_changed.emit(blood, settings.blood_max_charges)
 	motion_state.transition_to(BallStateMachine.State.RESETTING)
 	resetting = true
 	sleeping = false

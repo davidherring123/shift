@@ -63,6 +63,7 @@ var _hitch_log := HitchLog.new()
 ## Shown when the ball breaks during play; R restarts the level.
 @onready var _fall_prompt: Label = $Hud/FallPrompt
 @onready var _run_stats: RunStats = $Hud/RunStats
+@onready var _blood_meter: BloodMeter = $Hud/BloodMeter
 @onready var _victory_panel: Control = $Hud/Victory
 @onready var _victory_title: Label = $Hud/Victory/Content/Title
 @onready var _victory_score: VictoryScore = $Hud/Victory/Content/Score
@@ -289,6 +290,7 @@ func _warm_up_level() -> int:
 func _bind_hud() -> void:
 	_ball_debug.call("bind_ball", _current_player)
 	_run_stats.start(_current_player as RigidBody3D)
+	_blood_meter.bind(_current_player)
 
 
 func _register_victim(node: Node) -> void:
@@ -344,6 +346,7 @@ func _refresh_objective() -> void:
 	_victory_hint.text = "Left-click to continue to %s  ·  R to replay" % destination
 	_victory_hint.modulate.a = 0.0
 	_run_stats.stop()
+	_blood_meter.hide()
 	_show_score()
 	_victory_title.position.y = -_victory_panel.size.y * 0.65
 	_victory_panel.show()
@@ -529,6 +532,7 @@ func _unload_level() -> void:
 	_fall_prompt.hide()
 	_victim_count.hide()
 	_run_stats.stop()
+	_blood_meter.bind(null)
 	_ball_debug.call("bind_ball", null)
 	if is_instance_valid(_current_level):
 		if _current_level.get_parent():
