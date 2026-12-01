@@ -2,6 +2,8 @@ shader_type spatial;
 render_mode diffuse_burley, specular_schlick_ggx;
 uniform vec4 deep : source_color = vec4(0.160784,0.176471,0.152941,1.0);
 uniform float swell_height : hint_range(0.0, 0.6) = 0.38;
+// Colour of the broken reflection of the rim lights on the water.
+uniform vec3 glint : source_color = vec3(0.17, 0.135, 0.083);
 varying vec3 world_point;
 varying vec2 swell_slope;
 
@@ -53,5 +55,5 @@ void fragment(){
    float reach=min(length(face.xz-vec2(-106.,-52.)),min(length(face.xz-vec2(112.,-50.)),length(face.xz-vec2(-42.,-116.))));
    float lamp=exp(-reach*.0325-abs(face.y-12.94331)*.043);
   float ledge=.48+.52*smoothstep(-.6,.7,sin(face.y*.65+dot(face.xz,vec2(.12,.17))));
-   EMISSION=vec3(.17,.135,.083)*lamp*ledge*(.35+.65*streak)+deep.rgb*(.19+.025*chop*(a+b));
+   EMISSION=glint*lamp*ledge*(.35+.65*streak)+deep.rgb*(.19+.025*chop*(a+b));
 }
