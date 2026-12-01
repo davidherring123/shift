@@ -19,10 +19,19 @@ size = Vector3(53.65262, 1, 7)
 [sub_resource type="BoxShape3D" id="BoxShape3D_la5aw"]
 size = Vector3(50.718372, 1, 7)
 
+[sub_resource type="Resource" id="Resource_qbdb0"]
+resource_local_to_scene = true
+script = ExtResource("10_1ow6f")
+light_energy = 5.0
+light_range = 32.0
+frames_per_second = 20.0
+frame_step = 2
+pulse_strength = 0.3
+
 [sub_resource type="Resource" id="Resource_hyp3v"]
 resource_local_to_scene = true
 script = ExtResource("10_1ow6f")
-light_energy = 8.5
+light_energy = 5.0
 light_range = 32.0
 frames_per_second = 20.0
 frame_step = 2
@@ -31,7 +40,7 @@ pulse_strength = 0.3
 [sub_resource type="Resource" id="Resource_1ow6f"]
 resource_local_to_scene = true
 script = ExtResource("10_1ow6f")
-light_energy = 8.5
+light_energy = 5.0
 light_range = 32.0
 frames_per_second = 20.0
 frame_step = 2
@@ -40,7 +49,7 @@ pulse_strength = 0.3
 [sub_resource type="Resource" id="Resource_7rikf"]
 resource_local_to_scene = true
 script = ExtResource("10_1ow6f")
-light_energy = 8.5
+light_energy = 5.0
 light_range = 32.0
 frames_per_second = 20.0
 frame_step = 2
@@ -49,7 +58,7 @@ pulse_strength = 0.3
 [sub_resource type="Resource" id="Resource_ov0dm"]
 resource_local_to_scene = true
 script = ExtResource("10_1ow6f")
-light_energy = 8.5
+light_energy = 5.0
 light_range = 32.0
 frames_per_second = 20.0
 frame_step = 2
@@ -58,7 +67,7 @@ pulse_strength = 0.3
 [sub_resource type="Resource" id="Resource_lwxes"]
 resource_local_to_scene = true
 script = ExtResource("10_1ow6f")
-light_energy = 8.5
+light_energy = 5.0
 light_range = 32.0
 frames_per_second = 20.0
 frame_step = 2
@@ -67,7 +76,7 @@ pulse_strength = 0.3
 [sub_resource type="Resource" id="Resource_tk2t7"]
 resource_local_to_scene = true
 script = ExtResource("10_1ow6f")
-light_energy = 8.5
+light_energy = 5.0
 light_range = 32.0
 frames_per_second = 20.0
 frame_step = 2
@@ -76,16 +85,7 @@ pulse_strength = 0.3
 [sub_resource type="Resource" id="Resource_drths"]
 resource_local_to_scene = true
 script = ExtResource("10_1ow6f")
-light_energy = 8.5
-light_range = 32.0
-frames_per_second = 20.0
-frame_step = 2
-pulse_strength = 0.3
-
-[sub_resource type="Resource" id="Resource_owtu7"]
-resource_local_to_scene = true
-script = ExtResource("10_1ow6f")
-light_energy = 8.5
+light_energy = 5.0
 light_range = 32.0
 frames_per_second = 20.0
 frame_step = 2
@@ -155,42 +155,42 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 27.912863, -7)
 
 [node name="SummitNorthBrazier" parent="StaticLevel" unique_id=40059626 instance=ExtResource("9_hyp3v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 28.412863, -7)
-settings = SubResource("Resource_hyp3v")
+settings = SubResource("Resource_qbdb0")
 
 [node name="UpperNorthTile" parent="StaticLevel" unique_id=389440592 instance=ExtResource("5_8jbay")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 20.804974, -7)
 
 [node name="UpperNorthBrazier" parent="StaticLevel" unique_id=1179163008 instance=ExtResource("9_hyp3v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 21.304974, -7)
-settings = SubResource("Resource_1ow6f")
+settings = SubResource("Resource_hyp3v")
 
 [node name="LowerNorthTile" parent="StaticLevel" unique_id=689205556 instance=ExtResource("5_8jbay")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 6.5891967, -7)
 
 [node name="LowerNorthBrazier" parent="StaticLevel" unique_id=1443959344 instance=ExtResource("9_hyp3v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 7.0891967, -7)
-settings = SubResource("Resource_7rikf")
+settings = SubResource("Resource_1ow6f")
 
 [node name="SummitSouthTile" parent="StaticLevel" unique_id=597342329 instance=ExtResource("5_8jbay")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 27.912863, 7)
 
 [node name="SummitSouthBrazier" parent="StaticLevel" unique_id=276089547 instance=ExtResource("9_hyp3v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.5, 28.412863, 7)
-settings = SubResource("Resource_ov0dm")
+settings = SubResource("Resource_7rikf")
 
 [node name="UpperSouthTile" parent="StaticLevel" unique_id=2022623433 instance=ExtResource("5_8jbay")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 20.804974, 7)
 
 [node name="UpperSouthBrazier" parent="StaticLevel" unique_id=276171355 instance=ExtResource("9_hyp3v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 21.304974, 7)
-settings = SubResource("Resource_lwxes")
+settings = SubResource("Resource_ov0dm")
 
 [node name="LowerSouthTile" parent="StaticLevel" unique_id=1371914806 instance=ExtResource("5_8jbay")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 6.5891967, 7)
 
 [node name="LowerSouthBrazier" parent="StaticLevel" unique_id=1875336017 instance=ExtResource("9_hyp3v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 7.0891967, 7)
-settings = SubResource("Resource_tk2t7")
+settings = SubResource("Resource_lwxes")
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=353271056]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30.5, 59.922863, 0)
@@ -204,8 +204,8 @@ use_shoulder_accent = true
 
 [node name="Brazier" parent="." unique_id=909060490 instance=ExtResource("9_hyp3v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.5, 29.981308, 2)
-settings = SubResource("Resource_drths")
+settings = SubResource("Resource_tk2t7")
 
 [node name="Brazier2" parent="." unique_id=800902380 instance=ExtResource("9_hyp3v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.5, 29.981308, -2)
-settings = SubResource("Resource_owtu7")
+settings = SubResource("Resource_drths")
