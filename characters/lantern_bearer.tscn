@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://bgmnciktm5al6"]
+
+[ext_resource type="Script" uid="uid://c4ox1fu3ye7ui" path="res://characters/lantern_bearer.gd" id="1_eh224"]
+[ext_resource type="PackedScene" uid="uid://dt26ah1dk7qpt" path="res://assets/characters/animated/Character_Male_38.glb" id="1_ofava"]
+[ext_resource type="PackedScene" uid="uid://cihjhb1eko4sh" path="res://assets/props/lantern/hand_lantern.tscn" id="2_peav8"]
+[ext_resource type="Script" uid="uid://d2868ofmjt0tr" path="res://characters/lantern_grip_modifier.gd" id="3_5mgpa"]
+[ext_resource type="Script" uid="uid://dkfrlq01tw2qh" path="res://characters/head_look_modifier.gd" id="4_5mgpa"]
+
+[node name="LanternBearer" type="Node3D" unique_id=2031197106]
+script = ExtResource("1_eh224")
+
+[node name="Model" parent="." unique_id=1089711555 instance=ExtResource("1_ofava")]
+
+[node name="RaiseLanternIK" type="TwoBoneIK3D" parent="Model/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1089711555, 1277654201) index="1" unique_id=2142428604]
+setting_count = 1
+settings/0/target_node = NodePath("../../../../LanternHoldTarget/Drift")
+settings/0/pole_node = NodePath("../../../../RightElbowPole")
+settings/0/root_bone_name = "mixamorig_RightArm"
+settings/0/root_bone = 16
+settings/0/middle_bone_name = "mixamorig_RightForeArm"
+settings/0/middle_bone = 17
+settings/0/pole_direction = 0
+settings/0/end_bone_name = "mixamorig_RightHand"
+settings/0/end_bone = 18
+settings/0/use_virtual_end = false
+settings/0/extend_end_bone = false
+
+[node name="LanternGrip" type="SkeletonModifier3D" parent="Model/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1089711555, 1277654201) index="2" unique_id=1608896630]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+rotation_edit_mode = 0
+rotation_order = 2
+top_level = false
+visible = true
+visibility_parent = NodePath("")
+active = true
+influence = 1.0
+script = ExtResource("3_5mgpa")
+
+[node name="HeadLook" type="SkeletonModifier3D" parent="Model/Armature/Skeleton3D" parent_id_path=PackedInt32Array(1089711555, 1277654201) index="3" unique_id=1302009114]
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+rotation_edit_mode = 0
+rotation_order = 2
+top_level = false
+visible = true
+visibility_parent = NodePath("")
+active = true
+influence = 1.0
+script = ExtResource("4_5mgpa")
+
+[node name="RightHandSocket" type="BoneAttachment3D" parent="." unique_id=1412979986]
+transform = Transform3D(1.0000001, -5.9604645e-08, -7.4505806e-08, 5.9604645e-08, -0.17364812, -0.9848074, -2.9802322e-08, 0.9848075, -0.17364803, -0.11817284, 1.6235042, 0.22407141)
+bone_name = "mixamorig_RightHand"
+bone_idx = 18
+use_external_skeleton = true
+external_skeleton = NodePath("../Model/Armature/Skeleton3D")
+
+[node name="HandLantern" parent="RightHandSocket" unique_id=1566908307 instance=ExtResource("2_peav8")]
+transform = Transform3D(1, 0, 0, 0, -0.17364796, 0.9848078, 0, -0.9848078, -0.17364796, 0, 0.065, 0.035)
+swing_damping = 1.5
+
+[node name="LanternHoldTarget" type="Marker3D" parent="." unique_id=1753338750]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 1.72, 0.34)
+
+[node name="Drift" type="Marker3D" parent="LanternHoldTarget" unique_id=1947460157]
+
+[node name="RightElbowPole" type="Marker3D" parent="." unique_id=960042566]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 1.1, 0.1)
+
+[editable path="Model"]
