@@ -216,6 +216,10 @@ func _show_page(show_main: bool) -> void:
 		return
 	_main_page.visible = show_main
 	_level_page.visible = not show_main
+	if not show_main:
+		for child in _level_list.get_children():
+			if child is LevelListItem:
+				child.refresh_score()
 	focus_default.call_deferred()
 
 

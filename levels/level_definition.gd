@@ -15,6 +15,8 @@ extends Resource
 @export_file("*.tscn") var scene_path: String = ""
 ## Optional next level. Leave empty to return to the main menu on victory.
 @export var next_level: LevelDefinition
+## Runs finishing under this many seconds earn a time bonus for the time left.
+@export_range(1.0, 600.0, 0.5, "suffix:s") var par_time: float = 30.0
 
 
 func is_valid() -> bool:

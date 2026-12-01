@@ -5,12 +5,15 @@ const LEVEL := preload("res://levels/level_1/level_1.tres")
 const VICTIM := preload("res://characters/victim/victim.tscn")
 const LEVEL_READY_TIMEOUT_MSEC := 10_000
 
+var _first_total := 0
+
 
 func _initialize() -> void:
 	_run.call_deferred()
 
 
 func _run() -> void:
+	HighScores.clear()
 	var shell := MAIN.instantiate()
 	root.add_child(shell)
 	current_scene = shell
@@ -62,6 +65,9 @@ func _check_void_and_replay(
 	shell: Node, level: Node, counter: Label, panel: Control, ball: RigidBody3D,
 ) -> void:
 	var hint: Label = panel.get_node("Content/Hint")
+	_first_total = _check_score(panel, "—")
+	if _first_total < 0:
+		return
 	ball.global_position.y = -21.0
 	await create_timer(0.15).timeout
 	if ball.void_break_time < 0.0 or ball.get_node("BoulderModel").visible:
@@ -89,6 +95,8 @@ func _check_replay_and_continue(shell: Node, level: Node, counter: Label, panel:
 		return
 	shell._current_level.get_node("Victim").die()
 	await create_timer(1.45).timeout
+	if _check_score(panel, str(_first_total)) < 0:
+		return
 	var click := InputEventMouseButton.new()
 	click.button_index = MOUSE_BUTTON_LEFT
 	click.pressed = true
@@ -99,6 +107,36 @@ func _check_replay_and_continue(shell: Node, level: Node, counter: Label, panel:
 		_fail("Continue should load the next level and clear the victory panel.")
 		return
 	quit()
+
+
+## Validates the victory score table and returns its total, or -1 after failing.
+func _check_score(panel: Control, previous_best: String) -> int:
+	var table: Node = panel.get_node("Content/Score/Table")
+	var values: Array[String] = []
+	for node_name in ["TopSpeedValue", "SmashValue", "TimeValue", "TotalValue"]:
+		var text: String = table.get_node(node_name).text
+		if not text.is_valid_int():
+			_fail("Score value %s should be numeric, got '%s'." % [node_name, text])
+			return -1
+		values.append(text)
+	var top_speed := int(values[0])
+	var smash := int(values[1])
+	var time_bonus := int(values[2])
+	var total := int(values[3])
+	if total != top_speed + smash + time_bonus:
+		_fail("The score total should equal its parts.")
+		return -1
+	if time_bonus <= 0:
+		_fail("A run well under par should earn a time bonus.")
+		return -1
+	if HighScores.get_best(LEVEL.id) != maxi(total, _first_total):
+		_fail("The high score should record the best shown total.")
+		return -1
+	var best: Label = panel.get_node("Content/Score/PreviousBest")
+	if not best.text.ends_with(previous_best):
+		_fail("Previous best should end with '%s', got '%s'." % [previous_best, best.text])
+		return -1
+	return total
 
 
 func _wait_for_level_replacement(shell: Node, previous_level: Node) -> void:

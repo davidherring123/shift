@@ -2,9 +2,10 @@ class_name LevelListItem
 extends Button
 ## One catalog entry in the main menu. The whole row is a focusable button so
 ## keyboard and controller navigation use Godot's normal UI focus handling. The
-## row reads like a VCR on-screen menu line: the level title on the left and its
-## list number in an OSD-style value column (":01"). Only focus draws the theme's
-## underline bar; hovering moves focus here, so the menu has a single selection.
+## row reads like a VCR on-screen menu line: its list number (":01"), the level
+## title, and its best score (or a dash) in an OSD-style value column. Only
+## focus draws the theme's underline bar; hovering moves focus here, so the menu
+## has a single selection.
 
 ## Emitted when the row is activated; the host screen forwards it upward.
 signal level_chosen(definition: LevelDefinition)
@@ -17,6 +18,8 @@ var index: int = 0
 
 @onready var _title_label: Label = $Margin/Row/Text/Title
 @onready var _number_label: Label = $Margin/Row/Number
+@onready var _high_score_label: Label = $Margin/Row/HighScore
+@onready var _no_score_label: Label = $Margin/Row/NoScore
 @onready var _content: Control = $Margin
 
 
@@ -43,6 +46,16 @@ func _apply() -> void:
 		_title_label.text = definition.title if not definition.title.is_empty() else definition.id
 	accessibility_name = _title_label.text
 	_content.modulate.a = DISABLED_ALPHA if disabled else 1.0
+	refresh_score()
+
+
+## Shows this level's best session score, or a dash when it has none yet.
+func refresh_score() -> void:
+	var best := -1 if definition == null else HighScores.get_best(definition.id)
+	_high_score_label.visible = best >= 0
+	_no_score_label.visible = definition != null and best < 0
+	if best >= 0:
+		_high_score_label.text = str(best)
 
 
 func _on_pressed() -> void:

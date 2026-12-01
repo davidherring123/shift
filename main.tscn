@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dh6ettyb137wi" path="res://main.gd" id="1_7mycd"]
 [ext_resource type="PackedScene" uid="uid://bw4r1dnxkg52e" path="res://ui/debug/ball_debug.tscn" id="2_h2yge"]
 [ext_resource type="Theme" uid="uid://cn8wtju33nwd2" path="res://ui/shift_theme.tres" id="4_5vw27"]
+[ext_resource type="PackedScene" uid="uid://c5r2dv834nkib" path="res://ui/victory_score.tscn" id="4_kek77"]
 [ext_resource type="PackedScene" uid="uid://doqdrma8ny704" path="res://ui/run_stats.tscn" id="5_4c57u"]
 [ext_resource type="PackedScene" uid="uid://6hujiykilkub" path="res://ui/main_menu/main_menu.tscn" id="5_5vw27"]
 [ext_resource type="Shader" uid="uid://b5ms62rb6wusb" path="res://post_processing/crt.gdshader" id="5_kek77"]
@@ -81,6 +82,9 @@ theme_override_font_sizes/font_size = 72
 text = "LEVEL COMPLETE"
 horizontal_alignment = 1
 uppercase = true
+
+[node name="Score" parent="Hud/Victory/Content" unique_id=11558941 instance=ExtResource("4_kek77")]
+layout_mode = 2
 
 [node name="Hint" type="Label" parent="Hud/Victory/Content" unique_id=1507897192]
 layout_mode = 2
