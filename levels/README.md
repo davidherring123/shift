@@ -12,7 +12,7 @@ by instancing, transforming, and snapping in the editor. There is no custom leve
 | `levels/level_root.gd` | `LevelRoot` contract shared by authored levels and the gameplay shell. |
 | `levels/level_definition.gd` | `LevelDefinition` resource: stable `id`, `title`, `description`, `scene_path`. |
 | `levels/level_catalog.gd` | `LevelCatalog` resource: ordered `definitions` plus lookup and validation helpers. |
-| `levels/level_catalog.tres` | The menu catalog, currently ordered `level_0`, `level_1`, `level_2`, `level_spiral`, `level_speedway`, `level_test_cavern`. |
+| `levels/level_catalog.tres` | The menu catalog, currently ordered `level_0`, `level_1`, `level_2`, `level_infinity`, `level_spiral`, `level_swingset`, `level_speedway`, `level_test_cavern`. |
 | `levels/<name>/<name>.tscn` | Each authored level's scene in its own folder. |
 | `levels/<name>/<name>.tres` | The level's `LevelDefinition`, alongside its scene. |
 | `levels/level_template.tscn` | Standalone-playable starting point with a `SpawnPoint`, `Objects` container, ball, platform, and lighting. |
@@ -71,10 +71,20 @@ levels/
   level_2/
     level_2.tscn
     level_2.tres
+  level_infinity/
+    level_infinity.tscn
+    level_infinity.tres
+    infinity_environment.tres
+    infinity_*_settings.tres
   level_spiral/
     level_spiral.tscn
     level_spiral.tres
     spiral_environment.tres
+  level_swingset/
+    level_swingset.tscn
+    level_swingset.tres
+    swingset_environment.tres
+    swingset_*_settings.tres
   level_speedway/
     level_speedway.tscn
     level_speedway.tres

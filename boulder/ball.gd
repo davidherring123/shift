@@ -46,6 +46,8 @@ var debug_drive_force := Vector3.ZERO
 var debug_magnet_force := Vector3.ZERO
 var debug_torque := Vector3.ZERO
 var debug_gravity_force := Vector3.ZERO
+## Upward force cancelling part of gravity while touching a magnetic wall.
+var debug_gravity_relief := Vector3.ZERO
 var debug_grounded: bool = false
 
 @onready var camera_pivot: Node3D = $CameraPivot
@@ -201,7 +203,7 @@ func _update_magnet_status() -> void:
 	var status := get_tree().get_first_node_in_group(&"magnet_status") as Label
 	if status:
 		if magnet_enabled:
-			status.text = "MAGNET: %ds  •  Hold left-click to attract" % ceili(magnet_time_left)
+			status.text = "MAGNET: %ds\nHold left-click to attract" % ceili(magnet_time_left)
 			status.modulate = Color(0.4, 0.9, 1.0)
 		else:
 			status.text = "MAGNET: OFF"
@@ -334,7 +336,7 @@ func _restart() -> void:
 # Keep contact selection and history updates together in the solver callback.
 # gdstyle:ignore=quality/max-function-length,quality/max-branches,quality/max-local-variables
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
-	debug_gravity_force = state.total_gravity * mass
+	debug_gravity_force = state.total_gravity * mass + debug_gravity_relief
 	if resetting:
 		state.transform = spawn_transform
 		state.linear_velocity = Vector3.ZERO

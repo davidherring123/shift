@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://dh6ettyb137wi" path="res://main.gd" id="1_7mycd"]
 [ext_resource type="PackedScene" uid="uid://bw4r1dnxkg52e" path="res://ui/debug/ball_debug.tscn" id="2_h2yge"]
-[ext_resource type="Theme" uid="uid://cl0j5a6u8ghdy" path="res://ui/debug/debug_theme.tres" id="3_272bh"]
 [ext_resource type="Theme" uid="uid://cn8wtju33nwd2" path="res://ui/shift_theme.tres" id="4_5vw27"]
 [ext_resource type="PackedScene" uid="uid://doqdrma8ny704" path="res://ui/run_stats.tscn" id="5_4c57u"]
 [ext_resource type="PackedScene" uid="uid://6hujiykilkub" path="res://ui/main_menu/main_menu.tscn" id="5_5vw27"]
@@ -40,8 +39,8 @@ visible = false
 offset_left = 16.0
 offset_top = 16.0
 offset_right = 420.0
-offset_bottom = 44.0
-theme = ExtResource("3_272bh")
+offset_bottom = 47.0
+theme = ExtResource("4_5vw27")
 text = "MAGNET: OFF"
 uppercase = true
 

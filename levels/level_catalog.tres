@@ -5,10 +5,12 @@
 [ext_resource type="Resource" uid="uid://bi7rjuvdy3hus" path="res://levels/level_1/level_1.tres" id="3_wbvic"]
 [ext_resource type="Resource" uid="uid://dtw17ewk08741" path="res://levels/level_2/level_2.tres" id="4_1lcab"]
 [ext_resource type="Script" uid="uid://b67eape2j54ff" path="res://levels/level_catalog.gd" id="5_532im"]
+[ext_resource type="Resource" uid="uid://bfyyxmtn7dxst" path="res://levels/level_infinity/level_infinity.tres" id="5_ciffw"]
 [ext_resource type="Resource" uid="uid://dolkoxyp4yynl" path="res://levels/level_spiral/level_spiral.tres" id="5_kt221"]
+[ext_resource type="Resource" uid="uid://2xmy8a5o0h67" path="res://levels/level_swingset/level_swingset.tres" id="6_532im"]
 [ext_resource type="Resource" uid="uid://bjtqthb4fokyj" path="res://levels/level_test_cavern/level_test_cavern.tres" id="6_kt221"]
 [ext_resource type="Resource" uid="uid://b6p4c244710dk" path="res://levels/level_speedway/level_speedway.tres" id="6_vd1n6"]
 
 [resource]
 script = ExtResource("5_532im")
-definitions = Array[ExtResource("1_wbvic")]([ExtResource("2_1lcab"), ExtResource("3_wbvic"), ExtResource("4_1lcab"), ExtResource("5_kt221"), ExtResource("6_vd1n6"), ExtResource("6_kt221")])
+definitions = Array[ExtResource("1_wbvic")]([ExtResource("2_1lcab"), ExtResource("3_wbvic"), ExtResource("4_1lcab"), ExtResource("5_ciffw"), ExtResource("5_kt221"), ExtResource("6_532im"), ExtResource("6_vd1n6"), ExtResource("6_kt221")])

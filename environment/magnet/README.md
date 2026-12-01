@@ -4,7 +4,9 @@ Roll through the cyan **MAGNET** pickup in the magnet or rope demo. It grants
 magnetic form for 15 seconds by default. Hold left-click to attract and adhere;
 release it to let go while the countdown continues. Instance `magnet_power_up.tscn`
 in another level and tune **Settings → Duration** (use **Make Unique** for a
-single pickup). Restart the level to restore consumed pickups.
+single pickup). Restart the level to restore consumed pickups. Turn off
+**Settings → Consume** for a pickup that stays in place and re-grants the power
+each time the ball rolls into it, such as the one at the Swingset spawn.
 
 `boulder/ball.tscn` contains a `MotionState` node using `BallStateMachine`.
 The ball supplies input-derived movement requests; this node owns movement
@@ -60,6 +62,24 @@ Rolling adhesion currently supports the supplied centered spherical ball and
 magnet colliders (`CollisionShape3D`). Offset, non-spherical, or non-uniformly
 scaled shapes retain ordinary attraction. Multiple magnet contacts have separate
 states, force budgets, and cooldowns.
+
+## Magnetic walls
+
+`magnetic_wall.tscn` is a static slab with rounded edges along its length that
+pulls the ball toward the nearest point of its surface. Edit **Shape Settings**
+(local to each instance): **Size** (X length, Y height, Z thickness, meters) and
+**Edge Radius** (at most half the smaller of height and thickness). The mesh and
+collider are generated from these. **Settings** is the usual magnet resource
+(default force 200, range 4 m); attraction falls off from the surface.
+Prefer **Size** over node scale. Scaling also works, but non-uniform height and
+thickness scale stretches the rounded edges, which attraction only approximates.
+
+Walls use plain attraction without rolling adhesion, since the contact
+constraint only supports spherical magnets. The ball can still roll down a
+wall under gravity, but touching a wall (magnet on or off) removes
+**Shape Settings → Contact Gravity Reduction** percent of its gravity
+(default 50%, 0 disables it, 100 cancels gravity). When it touches several
+walls, the largest reduction applies.
 
 ## Checks
 

@@ -5,7 +5,7 @@ extends SceneTree
 const CATALOG := preload("res://levels/level_catalog.tres")
 const LEVEL_ONE := preload("res://levels/level_1/level_1.tres")
 const LEVEL_TWO := preload("res://levels/level_2/level_2.tres")
-const SPIRAL := preload("res://levels/level_spiral/level_spiral.tres")
+const INFINITY := preload("res://levels/level_infinity/level_infinity.tres")
 const TEST_CAVERN := preload("res://levels/level_test_cavern/level_test_cavern.tres")
 const MAIN := preload("res://main.tscn")
 const RUN_TIMEOUT := 12.0
@@ -48,8 +48,8 @@ func _check_catalog_and_chain() -> void:
 	check(definition.scene_path == LEVEL_TWO.scene_path, "Level 2 should use its authored scene")
 	check(LEVEL_ONE.next_level != null and LEVEL_ONE.next_level.id == "level_2",
 		"Level 1 should continue into Level 2")
-	check(LEVEL_TWO.next_level != null and LEVEL_TWO.next_level.id == SPIRAL.id,
-		"Level 2 should continue into Spiral")
+	check(LEVEL_TWO.next_level != null and LEVEL_TWO.next_level.id == INFINITY.id,
+		"Level 2 should continue into Infinity")
 	var ids := CATALOG.get_ids()
 	var level_two_index := ids.find("level_2")
 	var cavern_index := ids.find(TEST_CAVERN.id)
@@ -198,9 +198,9 @@ func _wait_for_victory(shell: Node) -> void:
 		await physics_frame
 		elapsed += 1.0 / 60.0
 	check(panel.visible, "Defeating the victim should trigger normal victory")
-	check(shell._next_level() != null and shell._next_level().id == SPIRAL.id,
+	check(shell._next_level() != null and shell._next_level().id == INFINITY.id,
 		"Victory should continue into the next level")
-	check(hint.text.contains(SPIRAL.title), "The victory hint should name the next level")
+	check(hint.text.contains(INFINITY.title), "The victory hint should name the next level")
 
 
 func _check_restart(shell: Node, previous_level: LevelRoot, counter: Label) -> void:
