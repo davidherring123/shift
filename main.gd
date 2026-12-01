@@ -11,9 +11,10 @@ extends Node3D
 
 const PLAYER_SCENE := preload("res://boulder/ball.tscn")
 const MAIN_MENU_BACKDROP_SCENE := preload("res://cutscenes/opening/lantern_ignition.tscn")
-## When the backdrop intro plays, the menu waits until the TV is on, the lantern
-## has caught, the boulder has fallen, and the lantern has settled, then fades in
-## over the aftermath. Any input skips the wait.
+## The first time the menu appears, it waits until the TV is on, the lantern has
+## caught, the boulder has fallen, and the lantern has settled, then fades in over
+## the aftermath. Later visits open on the aftermath and only wait for the TV.
+## Any input skips the wait.
 const MENU_REVEAL_DELAY := 9.6
 const MENU_FADE_IN := 1.2
 const PIXEL_LEVEL_PATH := "res://levels/level_1/level_1.tscn"
@@ -27,6 +28,8 @@ var _current_definition: LevelDefinition
 var _current_level: LevelRoot
 var _current_player: Node3D
 var _menu_backdrop: Node3D
+## The lantern cutscene plays once per session; returning to the menu skips it.
+var _menu_intro_played := false
 var _playing := false
 var _loading := false
 var _victory := false
@@ -161,8 +164,11 @@ func _show_main_menu() -> void:
 	_hud.visible = false
 	_post_processing.visible = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	if _ensure_menu_backdrop():
-		_main_menu.open_menu_after(MENU_REVEAL_DELAY, MENU_FADE_IN)
+	var play_intro := not _menu_intro_played
+	if _ensure_menu_backdrop(play_intro):
+		_menu_intro_played = true
+		var delay := MENU_REVEAL_DELAY if play_intro else _crt_power_on_length()
+		_main_menu.open_menu_after(delay, MENU_FADE_IN)
 	else:
 		_main_menu.open_menu()
 
@@ -452,17 +458,23 @@ func _ensure_player(level: LevelRoot) -> Node3D:
 ## It is only mounted while the menu is up, so it cannot override a level camera
 ## or sky after gameplay starts.
 ## Returns true when it created the backdrop, so its intro has just started.
-func _ensure_menu_backdrop() -> bool:
+## Without `play_intro` the backdrop opens on its aftermath; the TV still powers on.
+func _ensure_menu_backdrop(play_intro: bool = true) -> bool:
 	_menu_crt.visible = true
 	if is_instance_valid(_menu_backdrop):
 		return false
 	_menu_backdrop = MAIN_MENU_BACKDROP_SCENE.instantiate() as Node3D
+	_menu_backdrop.set("play_intro", play_intro)
 	_backdrop_host.add_child(_menu_backdrop)
 	# The backdrop's lantern lights after the TV has switched on.
 	_menu_crt_power_on.play()
 	_menu_osd.visible = true
 	_menu_osd.get_node("VcrOsd").restart()
 	return true
+
+
+func _crt_power_on_length() -> float:
+	return float(_menu_crt_power_on.get("delay")) + float(_menu_crt_power_on.get("duration"))
 
 
 func _clear_menu_backdrop() -> void:

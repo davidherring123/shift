@@ -10,8 +10,12 @@ const STONE_IMPACT_VFX := preload("res://boulder/stone_impact_vfx.gd")
 ## Distance from the boulder's centre to where the chips and floor crack spawn,
 ## on the side facing the camera, so they aren't hidden under the rock.
 @export var impact_effect_offset: float = 0.85
+## When false, the scene opens on the finished aftermath instead of playing the
+## lighting and the boulder drop. Set it before adding the scene to the tree.
+@export var play_intro: bool = true
 
 @onready var _bearer: Node = $LanternBearer
+@onready var _animation: AnimationPlayer = $AnimationPlayer
 ## Aftermath layout under the boulder; see LanternBearer.crush().
 @onready var _crushed_pose: Node3D = $CrushedPose
 @onready var _boulder: Node3D = $Boulder
@@ -24,7 +28,25 @@ const STONE_IMPACT_VFX := preload("res://boulder/stone_impact_vfx.gd")
 
 
 func _ready() -> void:
-	_warm_up()
+	if play_intro:
+		_warm_up()
+	else:
+		_show_aftermath()
+
+
+## Jumps to the end of `ignite`: the boulder down, the bearer crushed beneath it,
+## the lantern at full, the floor cracked, and the camera on the wide shot. No
+## dust, shake, or sound. The seek applies property tracks only (`update_only`),
+## so the timeline's method keys don't fire; the crush is applied here directly.
+func _show_aftermath() -> void:
+	_animation.play(&"ignite")
+	_animation.seek(_animation.current_animation_length, true, true)
+	_animation.pause()
+	_bearer.call("crush", _crushed_pose)
+	var effect := STONE_IMPACT_VFX.new()
+	effect.top_level = true
+	add_child(effect)
+	effect.place_mark(_impact_point(), Vector3.UP, 1.0)
 
 
 ## Dust and pebbles trickle into the lantern light, with a low rumble.
@@ -38,16 +60,21 @@ func start_tell() -> void:
 func impact() -> void:
 	_bearer.call("crush", _crushed_pose)
 	var centre := _boulder.global_position
-	var toward_camera := _camera.global_position - centre
-	toward_camera.y = 0.0
-	var point := Vector3(centre.x, 0.0, centre.z)
-	point += toward_camera.normalized() * impact_effect_offset
-	_spawn_stone_impact(point)
+	_spawn_stone_impact(_impact_point())
 	_impact_dust.global_position = Vector3(centre.x, 0.05, centre.z)
 	_impact_dust.restart()
 	_camera.call("shake", shake_strength, shake_duration)
 	_rumble.stop()
 	_impact_sound.play()
+
+
+## Where the chips and crack go: on the floor beside the boulder, toward the
+## camera, so they aren't hidden under the rock.
+func _impact_point() -> Vector3:
+	var centre := _boulder.global_position
+	var toward_camera := _camera.global_position - centre
+	toward_camera.y = 0.0
+	return Vector3(centre.x, 0.0, centre.z) + toward_camera.normalized() * impact_effect_offset
 
 
 func _spawn_stone_impact(point: Vector3) -> Node3D:
