@@ -45,4 +45,14 @@ The proposed first audience is someone opening the itch.io build with a keyboard
 | What tone should a victim hit convey? | Decide whether the aftermath should feel slapstick, ominous, or something else before commissioning character audio or standardizing victory presentation. |
 | What counts as release-ready on itch? | Pick a reference browser/device, load and hitch budgets, and the smallest satisfying level sequence after profiling the slice. |
 
-**Design references:** [physics and feel](physics.md), [level authoring](levels/README.md), [menus and presentation](ui/README.md), and the [original priority list](Things%20to%20work%20on.txt).
+## Backlog
+
+Ideas worth keeping, not commitments. Promote one into the milestone when it's chosen.
+
+- **Juice:** more feedback on speed, hits, and victories, judged by whether it helps the player read the result of their steering.
+- **Title screen, itch page, and GitHub write-up:** each should be strong on its own and show the same playable action (see Release presentation).
+- **Loading-screen minigame:** something small to do while a level loads.
+- **Web first-use stutter:** the level warm-up now draws off-camera materials too. Confirm on the exported build that no first-use hitch remains, using the `[load]`, `[warmup]`, and `[hitch]` logs to separate load time from shader compilation.
+- **Speed-window tests:** headless autopilot runs that assert each objective level's victim is reachable within its intended band of entry speeds (see design.md - Terrain).
+
+**Design references:** [design decisions](docs/design.md), [presentation style](docs/style.md), [level authoring](levels/README.md).
