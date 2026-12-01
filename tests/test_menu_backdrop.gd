@@ -71,7 +71,7 @@ func _check_text_composition(shell: Node) -> void:
 	var picture: ColorRect = shell._world_crt
 	check(picture.visible and picture.material == shell.MENU_CRT, "Filter the title world")
 	var crt := picture.get_canvas_layer_node().layer
-	check(crt < 0, "The complete 3D picture must be sampled before default-canvas pickup text")
+	check(crt < 0, "The complete 3D picture must be sampled before default-canvas text")
 	var shutter := shell._menu_crt_power_on.get_canvas_layer_node() as CanvasLayer
 	for ui: CanvasLayer in [shell._hud, shell.get_node("Menus"), shell._menu_osd]:
 		check(crt < ui.layer and ui.layer < shutter.layer, "Text belongs between CRT and shutter")

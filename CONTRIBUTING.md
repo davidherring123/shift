@@ -27,7 +27,7 @@ Use [Conventional Commits](https://www.conventionalcommits.org):
 | `chore` | Other maintenance, such as tooling config |
 | `revert` | Reverting an earlier commit |
 
-Scopes name the area touched, such as `feat(magnet): add falloff curve`. Mark breaking
+Scopes name the area touched, such as `feat(rope): add a swing limit`. Mark breaking
 changes, such as save-format changes, with `!` after the type or scope and a
 `BREAKING CHANGE:` footer.
 

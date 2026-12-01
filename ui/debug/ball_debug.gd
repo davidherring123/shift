@@ -57,20 +57,22 @@ func _refresh() -> void:
 	if not is_instance_valid(ball):
 		return
 	var drive: Vector3 = ball.get("debug_drive_force")
-	var magnet: Vector3 = ball.get("debug_magnet_force")
 	var torque: Vector3 = ball.get("debug_torque")
 	var gravity: Vector3 = ball.get("debug_gravity_force")
 	_set_value("Ball", str(ball.name))
 	_set_value("Type", ball.get_class())
-	_set_value("Mode", "Magnetic" if ball.get("magnet_enabled") else "Normal")
+	var motion_state := ball.get_node_or_null(^"MotionState") as BallStateMachine
+	var mode := "-"
+	if motion_state:
+		mode = String(BallStateMachine.State.find_key(motion_state.state)).capitalize()
+	_set_value("Mode", mode)
 	_set_value("Mass", "%.2f kg" % ball.mass)
 	_set_value("Speed", "%.2f m/s" % ball.linear_velocity.length())
 	_set_value("Velocity (XYZ)", _vector(ball.linear_velocity))
 	_set_value("Position (XYZ)", _vector(ball.global_position))
 	_set_value("Angular speed", "%.2f rad/s" % ball.angular_velocity.length())
-	_set_value("Applied force", "%.2f N" % (drive + magnet + ball.constant_force).length())
+	_set_value("Applied force", "%.2f N" % (drive + ball.constant_force).length())
 	_set_value("Drive force", "%.2f N" % drive.length())
-	_set_value("Magnet force", "%.2f N" % magnet.length())
 	_set_value("Gravity force", "%.2f N" % gravity.length())
 	_set_value("Applied torque", "%.2f N·m" % (torque + ball.constant_torque).length())
 	_set_value("Grounded", "Yes" if ball.get("debug_grounded") else "No")

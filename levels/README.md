@@ -5,7 +5,7 @@ Levels are ordinary scenes with the `LevelRoot` script, built by instancing reus
 ## Create a level
 
 1. Duplicate `levels/level_template.tscn` to `levels/<name>/<name>.tscn`. Keep the `LevelRoot` script on the root.
-2. Put terrain, victims, and pickups under `Objects`. Chain slopes and turns by snapping each piece's origin to the previous piece's `LowEdge` or `Exit` marker.
+2. Put terrain and victims under `Objects`. Chain slopes and turns by snapping each piece's origin to the previous piece's `LowEdge` or `Exit` marker.
 3. Put `SpawnPoint` where the player starts. The template's authored `Ball` sits there so F6 works. Keep it if the level needs its own ball tuning; delete it to let the shell spawn the default ball.
 4. Replace the template's sky environment with an instance of `environment/cavern_v2/cavern_v2.tscn` under `Environment`, placed and sized as described in [docs/style.md](../docs/style.md). Set the root's `void_height` to -8.5, just above the cavern water, so a fall always breaks the ball in view.
 5. Keep level-only resources (environment, unique settings) in the level's folder.

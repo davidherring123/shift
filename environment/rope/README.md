@@ -6,9 +6,9 @@ How ropes behave and why: [docs/design.md - Ropes](../../docs/design.md#ropes). 
 
 1. Instance `environment/rope/rope.tscn`. Its origin is the start, and the rope extends along local **-Y**; rotate it to change direction. Keep its scale, and every parent's scale, at 1.
 2. Expand **Settings** and use **Make Unique** before changing one rope's length, segments, mass, thickness, damping, or color.
-3. Instance `environment/rope/rope_attachment.tscn` as a **direct child** of the rope, and put a payload scene under it (for example `environment/magnet/hanging_magnet.tscn` or `environment/rope/weight.tscn`).
+3. Instance `environment/rope/rope_attachment.tscn` as a **direct child** of the rope, and put a payload scene under it (for example `environment/rope/weight.tscn`).
 4. Set **Along** from 0 to 1. It snaps to the nearest segment endpoint, and the editor preview moves the payload.
-5. Set **Socket** in the payload body's local space: `(0, 1, 0)` for the magnet's top, `(0, 0.4, 0)` for the weight. Rotate the payload to orient it. For a scene with a nested body, set **Body Path** to that `RigidBody3D`.
+5. Set **Socket** in the payload body's local space: `(0, 0.4, 0)` for the weight's top. Rotate the payload to orient it. For a scene with a nested body, set **Body Path** to that `RigidBody3D`.
 
 **Modes:**
 - **Swing:** a pin joint that carries weight and rotates freely.

@@ -30,13 +30,6 @@ var void_break_time := -1.0
 var void_height := DEFAULT_VOID_HEIGHT
 var camera_pitch: float = -0.45
 var resetting: bool = false
-var magnet_time_left := 0.0
-
-var magnet_enabled: bool:
-	get:
-		return magnet_time_left > 0.0
-
-var ball_material: ShaderMaterial
 var spawn_transform: Transform3D
 var previous_velocity: Vector3
 var impact_cooldown_left: float = 0.0
@@ -52,11 +45,8 @@ var rolling_gain: float = 0.0
 var ground_marks: Array[Node3D] = []
 var effects_random := RandomNumberGenerator.new()
 var debug_drive_force := Vector3.ZERO
-var debug_magnet_force := Vector3.ZERO
 var debug_torque := Vector3.ZERO
 var debug_gravity_force := Vector3.ZERO
-## Upward force cancelling part of gravity while touching a magnetic wall.
-var debug_gravity_relief := Vector3.ZERO
 var debug_grounded: bool = false
 
 @onready var camera_pivot: Node3D = $CameraPivot
@@ -81,9 +71,6 @@ func _ready() -> void:
 	max_contacts_reported = 8
 	landed.connect(_on_landed)
 	effects_random.randomize()
-	ball_material = ShaderMaterial.new()
-	ball_material.shader = preload("res://boulder/reflective.gdshader")
-	_update_magnet_visuals()
 	camera_pivot.top_level = true
 	camera_arm.add_excluded_object(get_rid())
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -120,7 +107,6 @@ func _physics_process(delta: float) -> void:
 		return
 	if victory_orbit:
 		return
-	_update_magnet_power(delta)
 	var ground_normal := _ground_normal()
 	debug_grounded = ground_normal != Vector3.ZERO
 	var input_direction := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
@@ -137,8 +123,7 @@ func _physics_process(delta: float) -> void:
 		var tangent := direction.slide(ground_normal).normalized() * direction.length()
 		drive_force = tangent * settings.move_force
 		drive_torque = ground_normal.cross(tangent) * settings.roll_torque
-	var attract := magnet_enabled and Input.is_action_pressed(&"attract_magnet")
-	motion_state.step(delta, attract, resetting, drive_force, drive_torque)
+	motion_state.step(resetting, drive_force, drive_torque)
 
 
 func _process(delta: float) -> void:
@@ -155,12 +140,11 @@ func _process(delta: float) -> void:
 
 func begin_victory_orbit() -> void:
 	victory_orbit = true
-	_clear_magnet_power()
 
 
 func _begin_void_break() -> void:
 	void_break_time = 0.0
-	_clear_magnet_power()
+	$BoulderModel.visible = false
 	_clear_rolling_audio()
 	var effect := VOID_BREAK.new()
 	effect.top_level = true
@@ -174,64 +158,11 @@ func _begin_void_break() -> void:
 		broke.emit()
 
 
-## Collecting another pickup refreshes the power without shortening its timer.
-func grant_magnet_power(duration: float) -> bool:
-	if (
-		duration <= 0.0 or not is_finite(duration)
-		or resetting or victory_orbit or void_break_time >= 0.0
-	):
-		return false
-	magnet_time_left = maxf(magnet_time_left, duration)
-	_update_magnet_visuals()
-	return true
-
-
-func _update_magnet_power(delta: float) -> void:
-	if not magnet_enabled:
-		return
-	var previous_seconds := ceili(magnet_time_left)
-	magnet_time_left = maxf(0.0, magnet_time_left - delta)
-	if not magnet_enabled:
-		_update_magnet_visuals()
-	elif ceili(magnet_time_left) != previous_seconds:
-		_update_magnet_status()
-
-
-func _clear_magnet_power() -> void:
-	magnet_time_left = 0.0
-	if motion_state.state == BallStateMachine.State.MAGNETIC:
-		motion_state.transition_to(BallStateMachine.State.NORMAL)
-	debug_magnet_force = Vector3.ZERO
-	_update_magnet_visuals()
-
-
-func _update_magnet_visuals() -> void:
-	# The default (non-magnetic) state shows the boulder; magnet mode shows the
-	# reflective sphere.
-	$Mesh.material_override = ball_material
-	$Mesh.visible = void_break_time < 0.0 and magnet_enabled
-	$BoulderModel.visible = void_break_time < 0.0 and not magnet_enabled
-	_update_magnet_status()
-
-
-func _update_magnet_status() -> void:
-	# The shell registers its HUD label in this group; standalone F6 has none.
-	var status := get_tree().get_first_node_in_group(&"magnet_status") as Label
-	if status:
-		# VCR on-screen display style: action, then a colon-first value.
-		if magnet_enabled:
-			status.text = "MAGNET :%02d\nPULL   :L-CLICK" % ceili(magnet_time_left)
-		else:
-			status.text = "MAGNET :OFF"
-
-
-## Draws both ball visuals, one stone impact, and one void break behind the
-## loading screen to warm up WebGL shaders, then frees the effects and restores
-## the magnet visuals. [param on_progress], if valid, is called with the finished
-## fraction (0–1] after each warm-up frame.
+## Draws one stone impact and one void break beside the boulder, behind the
+## loading screen, to warm up WebGL shaders, then frees the effects.
+## [param on_progress], if valid, is called with the finished fraction (0–1]
+## after each warm-up frame.
 func warm_up_visuals(on_progress := Callable()) -> void:
-	$Mesh.visible = true
-	$BoulderModel.visible = true
 	var effects := _spawn_warm_up_effects()
 	# Process frames also work without a renderer, as in tests.
 	const FRAMES := 3
@@ -243,7 +174,6 @@ func warm_up_visuals(on_progress := Callable()) -> void:
 	for effect in effects:
 		if is_instance_valid(effect):
 			effect.queue_free()
-	_update_magnet_visuals()
 
 
 ## Starts a stone impact and a void break in front of the camera. Their shared
@@ -365,7 +295,6 @@ func _ground_normal() -> Vector3:
 
 func _restart() -> void:
 	_clear_rolling_audio()
-	_clear_magnet_power()
 	motion_state.transition_to(BallStateMachine.State.RESETTING)
 	resetting = true
 	sleeping = false
@@ -374,7 +303,7 @@ func _restart() -> void:
 # Keep contact selection and history updates together in the solver callback.
 # gdstyle:ignore=quality/max-function-length,quality/max-branches,quality/max-local-variables
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
-	debug_gravity_force = state.total_gravity * mass + debug_gravity_relief
+	debug_gravity_force = state.total_gravity * mass
 	if resetting:
 		state.transform = spawn_transform
 		state.linear_velocity = Vector3.ZERO

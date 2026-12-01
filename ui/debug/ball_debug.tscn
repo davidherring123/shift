@@ -138,16 +138,6 @@ size_flags_horizontal = 3
 text = "—"
 horizontal_alignment = 2
 
-[node name="Caption10" type="Label" parent="Panel/Content/Rows" unique_id=1081590147]
-layout_mode = 2
-text = "Magnet force"
-
-[node name="Value10" type="Label" parent="Panel/Content/Rows" unique_id=375994642]
-layout_mode = 2
-size_flags_horizontal = 3
-text = "—"
-horizontal_alignment = 2
-
 [node name="Caption11" type="Label" parent="Panel/Content/Rows" unique_id=1407247099]
 layout_mode = 2
 text = "Gravity force"

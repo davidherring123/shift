@@ -40,16 +40,6 @@ visible = false
 
 [node name="BallDebug" parent="Hud" unique_id=2075786614 instance=ExtResource("2_h2yge")]
 
-[node name="MagnetStatus" type="Label" parent="Hud" unique_id=1635748391]
-offset_left = 64.0
-offset_top = 96.0
-offset_right = 564.0
-offset_bottom = 160.0
-theme = ExtResource("4_5vw27")
-theme_type_variation = &"OsdLegendLabel"
-text = "MAGNET: OFF"
-uppercase = true
-
 [node name="VictimCount" type="Label" parent="Hud" unique_id=2044581469]
 visible = false
 anchors_preset = 1

@@ -13,8 +13,7 @@ The proposed first audience is someone opening the itch.io build with a keyboard
 1. Pick a level from the title screen. Look around with the mouse and steer with WASD.
 2. Read the next bend, build speed on the approach, and steer the weight you already have. Carry it around the bank or take a wall at an angle. Use the direction and speed you leave with to line up the next contact. Repeat this loop between targets as well as on the way to the first one.
    A slow brush past a victim is harmless; a fast hit counts once. A fallen body can affect the rest of the run.
-3. Where a level offers a magnet pickup, collect it and hold left-click to pull toward magnets. Release to roll free. The power expires even if the player never pulls.
-4. Defeat every victim to win. The victory orbit lets the aftermath keep moving. Click to follow the authored next level (or return to the menu); press R to replay. A playground with no victims stays playable without declaring victory.
+3. Defeat every victim to win. The victory orbit lets the aftermath keep moving. Click to follow the authored next level (or return to the menu); press R to replay. A playground with no victims stays playable without declaring victory.
 
 ## Design requirements
 
@@ -23,8 +22,7 @@ The proposed first audience is someone opening the itch.io build with a keyboard
 | Steer something heavy | Drive along the supporting surface, coast in the air, and keep the camera independent of ball spin. | Enter a ramp at speed: the ball follows the surface without a false crash. Roll off an edge: momentum carries through. |
 | Shape a run through contact | Give the player room to choose an entry angle. A bank carries the turn smoothly; a hard wall hit interrupts or redirects the run. Place the next target where the exit line matters. | Take the same bend twice: hug the bank on one run and strike the outer wall on the other. Can the player tell which cost them speed and adjust their next approach to reach the victim? |
 | Understand a hit | Speed changes wind and field of view; a qualifying impact drives shake and the struck surface's response. | Compare a smooth roll, hard stone landing, and metal hit. The roll stays quiet apart from movement audio; metal does not fracture like stone. |
-| Know when magnetism is available | The reflective ball signals powered time, not active pull. Holding attracts; release, timeout, or overload lets the ball separate. | Collect a pickup without clicking, then hold and release beside a magnet. Release stops the pull without consuming the remaining time. |
-| Recover from a missed line | A fall breaks the ball before it reaches any water, the camera eases to a stop over the break, and the player is prompted to press R. R or Restart Level starts a fresh attempt. | Roll off the course: the ball breaks above the water, the camera settles without a jolt, and the prompt appears. Press R: the pickup and victims are restored. |
+| Recover from a missed line | A fall breaks the ball before it reaches any water, the camera eases to a stop over the break, and the player is prompted to press R. R or Restart Level starts a fresh attempt. | Roll off the course: the ball breaks above the water, the camera settles without a jolt, and the prompt appears. Press R: the victims are restored. |
 | Know when the run is over | Count each defeated victim once. Show the result over live physics and offer a clear next action. | Finish the last victim, continue, then replay. Check the next destination and verify the new run starts with fresh counts. |
 
 ## Next playable milestone
@@ -41,7 +39,6 @@ The proposed first audience is someone opening the itch.io build with a keyboard
 | Decision | Why it matters / proposed starting point |
 | --- | --- |
 | How much speed should an angled wall hit preserve? | Try a glancing approach and a near-square hit on the same wall. Tune for two distinct outcomes the player can anticipate and use on their next run. |
-| Is magnetism the signature of the first level or a later twist? | Try the first slope without it. Introduce a pickup where pulling and releasing creates a visibly different route. |
 | What tone should a victim hit convey? | Decide whether the aftermath should feel slapstick, ominous, or something else before commissioning character audio or standardizing victory presentation. |
 | What counts as release-ready on itch? | Pick a reference browser/device, load and hitch budgets, and the smallest satisfying level sequence after profiling the slice. |
 

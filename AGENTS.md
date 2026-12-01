@@ -8,7 +8,7 @@ Shift's promise: **you control the trap by steering its momentum** ([PRD](PRD.md
 | --- | --- |
 | Ball movement, camera, reset, impacts, effects | [docs/design.md](docs/design.md) - Ball, Camera, Impacts |
 | Slopes, turns, platforms, level layout | [docs/design.md](docs/design.md) - Terrain; [levels/README.md](levels/README.md) |
-| Victims, magnets, ropes | [docs/design.md](docs/design.md) - matching section; [environment/rope/README.md](environment/rope/README.md) |
+| Victims, ropes | [docs/design.md](docs/design.md) - matching section; [environment/rope/README.md](environment/rope/README.md) |
 | Shell, menus, loading, the web build | [docs/design.md](docs/design.md) - Shell, Loading |
 | Lighting, shaders, UI look, audio mix | [docs/style.md](docs/style.md) |
 | Goals, milestone, what to build next | [PRD.md](PRD.md) |
@@ -16,9 +16,8 @@ Shift's promise: **you control the trap by steering its momentum** ([PRD](PRD.md
 ## Invariants
 
 - **Momentum:** apply forces through the solver, never velocity or transform writes during play. The camera never inherits ball spin. Collision matches the visible route; a seam on a continuous slope must not act like a bump.
-- **Powered vs pulling:** the pickup grants a timed reflective form; only holding attract applies force. Adhesion permits rolling and breaks under load.
 - **Victim hit vs surface impact:** a live victim is a hitbox, not a wall; its ragdoll may obstruct afterwards. The shell counts each defeat once. A victim-free level never auto-wins.
-- **A fall ends the attempt:** the ball breaks above the level's `void_height` (above any water), stops there, and the camera eases to rest over it. The shell then prompts R, which reloads the world, including victims and pickups. There is no automatic respawn. After victory the ball may fall freely without a prompt.
+- **A fall ends the attempt:** the ball breaks above the level's `void_height` (above any water), stops there, and the camera eases to rest over it. The shell then prompts R, which reloads the world, including victims. There is no automatic respawn. After victory the ball may fall freely without a prompt.
 - **Ownership:** `main.tscn`/`main.gd` owns menus, HUD, pause, loading, victory, and transitions. A level owns terrain, objects, lighting, spawn, and optionally an authored ball. Follow `LevelDefinition.next_level`, not catalog order.
 - **Web is a real target:** share effect materials, warm up first-use visuals behind the loading screen, and check new lighting and shaders in Compatibility.
 

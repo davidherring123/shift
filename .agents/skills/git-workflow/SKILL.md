@@ -18,7 +18,7 @@ Run these once per clone:
 ## Before committing
 
 1. Read `git status` and `git diff`. Do not sweep in unrelated changes; stage explicit paths rather than using `git add -A`.
-2. If the work is on `main`, create a branch first, named `<type>/<short-description>`, such as `feat/magnet-falloff`. Do not commit to `main` directly.
+2. If the work is on `main`, create a branch first, named `<type>/<short-description>`, such as `feat/rope-swing-limit`. Do not commit to `main` directly.
 3. Run `gdstyle fmt --check` and `gdstyle check --max-warnings 0`; use `gdstyle fmt --diff` to review formatting differences. Review formatter changes: it can move a `##` script description away from the top of the file. The pre-commit hook runs the same two checks, so a commit that lands has passed them; don't report them as passing in summaries or pull requests.
 4. Run checks appropriate to the change. Regression scripts live under `tests/`, mirroring the source tree. Run them with `scripts/test.sh` (all) or `scripts/test.sh <test.gd> ...` (only those), not with a bare `godot --script`: Godot exits 0 when a test or its dependencies fail to compile, and the runner catches that. Each `docs/design.md` entry names the test that enforces it.
 
@@ -34,7 +34,7 @@ Use [Conventional Commits](https://www.conventionalcommits.org):
 <optional body: why the change was made, not what the diff shows>
 ```
 
-See `CONTRIBUTING.md` for the full type table. Common types: `feat`, `fix`, `refactor`, `perf`, `style`, `test`, `docs`, `build`, `ci`, `chore`, `revert`. Scopes name the area touched, such as `feat(magnet): add falloff curve`. Mark breaking changes with `!` after the type or scope and a `BREAKING CHANGE:` footer.
+See `CONTRIBUTING.md` for the full type table. Common types: `feat`, `fix`, `refactor`, `perf`, `style`, `test`, `docs`, `build`, `ci`, `chore`, `revert`. Scopes name the area touched, such as `feat(rope): add a swing limit`. Mark breaking changes with `!` after the type or scope and a `BREAKING CHANGE:` footer.
 
 Split a commit if its summary needs "and". Keep scene, script, and resource changes that depend on each other in the same commit, so that every commit runs.
 

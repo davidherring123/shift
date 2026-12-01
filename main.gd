@@ -49,7 +49,6 @@ var _hitch_log := HitchLog.new()
 @onready var _backdrop_host: Node3D = $MenuBackdropHost
 @onready var _level_host: Node3D = $LevelHost
 @onready var _hud: CanvasLayer = $Hud
-@onready var _magnet_status: Label = $Hud/MagnetStatus
 @onready var _ball_debug: Control = $Hud/BallDebug
 @onready var _world_crt: ColorRect = $WorldPicture/WorldCRT
 @onready var _menu_crt_power_on: ColorRect = $MenuCRT/PowerOn
@@ -73,7 +72,6 @@ var _hitch_log := HitchLog.new()
 func _ready() -> void:
 	# Keep the shell responsive to Escape while the level host is paused.
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_magnet_status.add_to_group(&"magnet_status")
 	_main_menu.quit_application = false
 	_main_menu.reveal_skipped.connect(_skip_menu_startup)
 	_menu_crt_power_on.power_started.connect(_resume_menu_backdrop)

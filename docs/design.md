@@ -4,11 +4,11 @@ How each system works now, and why. Edit an entry when its decision changes; git
 
 ## Ball
 
-- **Forces go through the solver.** `Ball/MotionState` (`BallStateMachine`) owns every movement force and magnetic constraint; the ball only supplies input-derived requests. States: NORMAL, MAGNETIC, RESETTING. *Why:* velocity or transform writes fight joints and contacts and break carried momentum. Future powers implement their movement policy and cleanup as a state here instead of applying competing forces. *Enforced by:* `tests/environment/magnet/test_magnetic_contact.gd` (reset force suppression at 60/120 Hz).
+- **Forces go through the solver.** `Ball/MotionState` (`BallStateMachine`) owns every movement force; the ball only supplies input-derived requests. States: NORMAL, RESETTING. *Why:* velocity or transform writes fight joints and contacts and break carried momentum. Future powers implement their movement policy and cleanup as a state here instead of applying competing forces.
 - **Drive follows the supporting surface.** Drive and rolling torque act along the floor, and the ground probe measures clearance perpendicular to it. Airborne, the ball keeps its momentum. *Why:* steep ramps still count as ground, and the player steers carried weight instead of an air-controlled cursor.
 - **Steering gains authority on slopes.** Lateral force rises from a flat-ground boost toward `slope_steering_multiplier` as the slope steepens. *Why:* picking a line on a fast descent needs more side force than on the flat.
 - **It coasts.** The ball adds linear and angular damping to the project defaults but leaves surface friction alone. *Why:* long coasting rewards speed you've already built; friction changes would alter every contact.
-- **Visuals match the collider.** The textured boulder (unpowered) and reflective sphere (powered) share the collider radius. The stone shader adds detail without touching mesh or collider.
+- **Visuals match the collider.** The textured boulder shares the collider radius. The stone shader adds detail without touching mesh or collider.
 - **The void ends the attempt.** Below its level's `LevelRoot.void_height` (default -20) the ball hides, bursts into tumbling chunks, freezes where it broke, and emits `broke`. The shell holds the run clock and shows "PRESS R TO RESTART"; R reloads the level. *Why:* a fall should read as a failed line to retry from the start, not a free rewind. Set `void_height` above any water, so the ball never sinks out of sight before breaking. After victory the ball keeps falling under the orbit camera, without a prompt. *Enforced by:* `tests/boulder/test_void_fall.gd`, `tests/levels/test_level_2.gd`.
 - **The camera eases to rest over a fall.** Its height follows the ball exactly until near the void, then a softplus curve slows it to rest a few metres above the void height. *Why:* following the ball down and then stopping dead felt like a jolt. *Enforced by:* `tests/boulder/test_void_fall.gd`.
 - **Ball reset happens inside `_integrate_forces`.** `_restart()` restores the spawn transform and clears velocity, power, impact history, and shake while keeping the camera angles. Gameplay no longer triggers it (R reloads the level), but tests use it to reset a fixture. `place_at_spawn()` makes the level's `SpawnPoint` the spawn in the shell.
@@ -46,15 +46,6 @@ How each system works now, and why. Edit an entry when its decision changes; git
 - **Ragdoll hinge axes follow `bend x bone`.** Flipping the axis hyperextends knees in simulation. No settle or freeze yet.
 - **Kills are separate from impact detection.** The live hitbox produces no ball contacts, but the corpse does, so hitting it can shake the camera. The victim's `Boulder Hit Response` plays its sound once, at the live overlap.
 
-## Magnetism
-
-- **Power is a timed form; pulling is a held input.** A pickup starts the reflective form for its duration, and the countdown runs whether or not the player pulls. Holding attract enables attraction and adhesion; release clears contacts without ending the form. Respawn, the void, and victory clear power; restart restores consumed pickups. `consume = false` makes a pickup re-grant power. *Enforced by:* `tests/environment/magnet/test_magnet_power_up.gd`.
-- **Each contact has its own state machine:** ATTRACTING -> ADHERING (on real collision) -> BREAKAWAY (overload or gap) -> ATTRACTING (after a cooldown).
-- **Adhesion is a soft, one-sided radial constraint.** It resists separation only, clamped to current magnetic strength, and leaves rotation and travel around the sphere free. Unloaded contact applies no force; compression is the collision solver's job. *Why:* fixed joints or velocity matching would stop rolling and teleport bodies. The cost is centimetres of compliance under load. Only centered spherical colliders adhere; others fall back to attraction. *Enforced by:* `tests/environment/magnet/test_magnetic_contact.gd`.
-- **Magnets share one body script.** Static and hanging magnets use `MagnetBody`; dynamic magnets receive equal-and-opposite forces.
-- **Magnetic walls attract only, without adhesion.** While touching any wall (powered or not), the ball's gravity is reduced by the largest overlapping wall's `contact_gravity_reduction`, not their sum. *Enforced by:* `tests/environment/magnet/test_magnetic_wall.gd`.
-- **Magnet ranges can overlap.** Magnets closer than twice their range pull the ball together; use that deliberately (the archway chain) or shrink the range.
-
 ## Ropes
 
 - **Ropes are generated at runtime and never serialized.** `PhysicsRope` builds capsule bodies and pin joints from `RopeSettings`; `RopeAttachment` children describe payloads. Keep rope and parent scale at 1. Ropes don't collide with themselves or their payloads. Respawn doesn't reset ropes. *Enforced by:* `tests/environment/rope/test_rope.gd` (its own fixture). Authoring steps: [environment/rope/README.md](../environment/rope/README.md).
@@ -87,4 +78,4 @@ How each system works now, and why. Edit an entry when its decision changes; git
 
 ## Proposed, not built
 
-- **Replay:** record transforms, camera angles, and magnet state, then play back with physics off. Input-only replay was rejected because physics may diverge.
+- **Replay:** record transforms and camera angles, then play back with physics off. Input-only replay was rejected because physics may diverge.

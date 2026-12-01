@@ -22,10 +22,7 @@ func _run() -> void:
 	_check(not reported.is_empty() and is_equal_approx(reported[-1], 1.0), "warm-up ends at 1")
 	for i in range(1, reported.size()):
 		_check(reported[i] > reported[i - 1], "warm-up progress should increase")
-	_check(
-		ball.get_node("Mesh").visible == ball.magnet_enabled,
-		"warm-up should restore the magnet visuals",
-	)
+	_check(ball.get_node("BoulderModel").visible, "warm-up should leave the boulder visible")
 	await process_frame
 	_check(_effect_count(ball) == 0, "warm-up should free its effects")
 	# Callers without a callback still work.

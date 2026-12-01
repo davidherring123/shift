@@ -6,7 +6,7 @@ Shift is a 3D physics game built in Godot: you are the rolling boulder trap, and
 
 Open `project.godot` in Godot 4.7. F5 runs `main.tscn`, the gameplay shell with the main menu; F6 runs the open level on its own. Desktop uses Forward+ and the browser build uses Compatibility; physics is Jolt. Restore editor addons with `godotenv addons install` (managed by `addons.jsonc`).
 
-**Controls:** WASD to roll, mouse to look, hold left-click to pull toward magnets after collecting a magnet pickup, R to restart the level, Tab for the debug HUD, Escape to pause. Falling off the course breaks the ball; press R to restart. In a standalone F6 level, R reloads the scene and Escape releases the mouse (click to capture it again).
+**Controls:** WASD to roll, mouse to look, R to restart the level, Tab for the debug HUD, Escape to pause. Falling off the course breaks the ball; press R to restart. In a standalone F6 level, R reloads the scene and Escape releases the mouse (click to capture it again).
 
 ## Test
 
@@ -24,7 +24,7 @@ Open `project.godot` in Godot 4.7. F5 runs `main.tscn`, the gameplay shell with 
 | `levels/` | Level scenes, definitions, and the catalog ([authoring](levels/README.md)) |
 | `boulder/` | The ball: controller, motion state machine, settings, impacts |
 | `characters/` | Victims and the lantern bearer |
-| `environment/` | Reusable terrain, magnets, ropes, braziers, caverns, and props |
+| `environment/` | Reusable terrain, ropes, braziers, caverns, and props |
 | `cutscenes/` | The menu's opening cutscene |
 | `ui/`, `post_processing/` | Menus, HUD, theme, and full-screen passes |
 | `assets/` | Imported third-party and baked art ([credits](CREDITS.md)) |

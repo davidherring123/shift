@@ -26,22 +26,10 @@ func run() -> void:
 	current_scene = level
 	var rope := make_rope(level, "HangingRope", Vector3(0, 12, 0), false)
 	var bridge := make_rope(level, "BridgeRope", Vector3(6, 8, -6), true)
-	var magnet := rope.get_node("EndMagnet/Magnet") as RigidBody3D
+	var swinging := rope.get_node("EndWeight/Weight") as RigidBody3D
 	var weight := bridge.get_node("RigidWeight/Weight") as RigidBody3D
 	var initial_relative := bridge.bodies[8].global_basis.inverse() * weight.global_basis
 	check(rope.bodies.size() == 16, "Expected sixteen physics segments")
-	check(get_nodes_in_group("magnets").size() == 2, "Both hanging magnets must register")
-	var static_magnet := load("res://environment/magnet/magnet.tscn").instantiate() as StaticBody3D
-	level.add_child(static_magnet)
-	static_magnet.global_position = magnet.global_position
-	var sample := magnet.global_position + Vector3.RIGHT * 3.0
-	var static_force: Vector3 = static_magnet.get_attraction_force(sample)
-	var dynamic_force: Vector3 = magnet.get_attraction_force(sample)
-	check(
-		static_force.is_equal_approx(dynamic_force),
-		"Static and dynamic magnets must share force behavior",
-	)
-	static_magnet.free()
 	var free_rope := load("res://environment/rope/rope.tscn").instantiate() as PhysicsRope
 	free_rope.settings = RopeSettings.new()
 	free_rope.settings.length = 2.0
@@ -54,13 +42,13 @@ func run() -> void:
 	decoration.add_child(Node3D.new())
 	free_rope.add_child(decoration)
 	level.add_child(free_rope)
-	magnet.apply_central_impulse(Vector3(3, 0, 2))
+	swinging.apply_central_impulse(Vector3(3, 0, 2))
 	var maximum_gap := 0.0
 	var maximum_socket_gap := 0.0
 	for frame in 600:
 		await physics_frame
 		if frame == 240:
-			magnet.apply_central_impulse(Vector3(-4, 0, 1))
+			swinging.apply_central_impulse(Vector3(-4, 0, 1))
 		if frame == 60:
 			check(free_rope.point(0).y < 10.0, "Unpinned rope should fall under gravity")
 			free_rope._process(0.0)
@@ -77,7 +65,7 @@ func run() -> void:
 					maximum_gap = maxf(maximum_gap, gap)
 			maximum_socket_gap = maxf(
 				maximum_socket_gap,
-				magnet.to_global(Vector3.UP).distance_to(rope.point(16)),
+				swinging.to_global(Vector3.UP * 0.4).distance_to(rope.point(16)),
 			)
 	check(maximum_gap < 0.2, "Joint separation exceeded 20cm: %f" % maximum_gap)
 	check(maximum_socket_gap < 0.2, "Payload socket separated: %f" % maximum_socket_gap)
@@ -94,41 +82,6 @@ func run() -> void:
 		"Rigid payload rotated relative to its segment",
 	)
 	level.free()
-	var magnetic_test := Node3D.new()
-	root.add_child(magnetic_test)
-	current_scene = magnetic_test
-	var ball := load("res://boulder/ball.tscn").instantiate() as RigidBody3D
-	var moving_magnet := load(
-		"res://environment/magnet/hanging_magnet.tscn",
-	).instantiate() as RigidBody3D
-	ball.position = Vector3(-3, 20, 0)
-	moving_magnet.position = Vector3(0, 20, 0)
-	magnetic_test.add_child(ball)
-	magnetic_test.add_child(moving_magnet)
-	ball.set_physics_process(false)
-	for body in [ball, moving_magnet]:
-		body.gravity_scale = 0.0
-		body.linear_damp = 0.0
-		body.linear_damp_mode = RigidBody3D.DAMP_MODE_REPLACE
-	await physics_frame
-	ball.motion_state.step(
-		1.0 / Engine.physics_ticks_per_second,
-		true,
-		false,
-		Vector3.ZERO,
-		Vector3.ZERO,
-	)
-	for frame in 3:
-		await physics_frame
-	check(
-		ball.linear_velocity.x > 0.0 and moving_magnet.linear_velocity.x < 0.0,
-		"Magnetic attraction must move both bodies toward one another",
-	)
-	var total_momentum := (
-		ball.linear_velocity * ball.mass + moving_magnet.linear_velocity * moving_magnet.mass
-	)
-	check(total_momentum.length() < 0.01, "Magnetic reaction should conserve linear momentum")
-	magnetic_test.free()
 	await process_frame
 	# Emit the headless regression result for the command-line runner.
 	# gdstyle:ignore=format/max-line-length,quality/no-debug-print
@@ -155,20 +108,20 @@ func make_rope(level: Node3D, node_name: String, at: Vector3, bridge: bool) -> P
 	else:
 		add_payload(
 			rope,
-			"MiddleMagnet",
+			"MiddleWeight",
 			0.375,
-			"res://environment/magnet/hanging_magnet.tscn",
-			"Magnet",
-			1.0,
+			"res://environment/rope/weight.tscn",
+			"Weight",
+			0.4,
 			false,
 		)
 		add_payload(
 			rope,
-			"EndMagnet",
+			"EndWeight",
 			1.0,
-			"res://environment/magnet/hanging_magnet.tscn",
-			"Magnet",
-			1.0,
+			"res://environment/rope/weight.tscn",
+			"Weight",
+			0.4,
 			false,
 		)
 	level.add_child(rope)

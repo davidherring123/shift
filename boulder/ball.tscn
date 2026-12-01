@@ -15,12 +15,6 @@ bounce = 0.15
 script = ExtResource("2_ww0x1")
 move_force = 12.5
 
-[sub_resource type="SphereMesh" id="SphereMesh_jm6ey"]
-radius = 1.5
-height = 3.0
-radial_segments = 48
-rings = 24
-
 [sub_resource type="SphereShape3D" id="SphereShape3D_be1te"]
 radius = 1.5
 
@@ -32,11 +26,6 @@ linear_damp = 0.06
 angular_damp = 0.08
 script = ExtResource("1_w0m6g")
 settings = SubResource("Resource_axubb")
-
-[node name="Mesh" type="MeshInstance3D" parent="." unique_id=792055788]
-visible = false
-layers = 3
-mesh = SubResource("SphereMesh_jm6ey")
 
 [node name="BoulderModel" parent="." unique_id=1236395590 instance=ExtResource("4_bldr")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
