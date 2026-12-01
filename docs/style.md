@@ -11,7 +11,7 @@ Rules for how Shift looks and sounds. Values live in the referenced materials an
 - **Fire shadows come from render layer 2 only.** Add a platform or prop to layer 2 when it should cast firelight shadows. The fire sprite casts none. Lighting is not baked.
 - **No volumetric fog.** The web build's Compatibility renderer doesn't support it; depth fog carries the atmosphere. Lights' volumetric-fog energy has no effect.
 - **Check in Compatibility.** Desktop runs Forward+, but the browser build is the release target.
-- **Every screen is seen through the same VCR filter.** The title uses `crt_menu_material.tres`; gameplay uses `crt_game_material.tres`, the same shader with the rolling band, distortion, and static turned down so they never hide a turn or a victim. Both draw on layer 30, above the HUD and menus, so the text looks recorded too. No level has its own filter.
+- **Filter the world, then draw the text.** The shell blends one faint mask onto the 3D picture without resampling it. The title gets fine scanlines and a slow brightness band; gameplay gets only a weaker, stationary scanline. Reserve the final two transparent render priorities for in-world text (outline, then glyphs), so labels remain depth-tested but unfiltered. All HUD, menu and OSD canvases follow the world. Only the temporary power-on shutter covers the text during startup. *Enforced by:* `tests/test_menu_backdrop.gd`.
 
 ## UI
 
@@ -20,7 +20,6 @@ Rules for how Shift looks and sounds. Values live in the referenced materials an
 - **The legend lists only working controls** in `ACTION:KEY` form. Update it whenever menu input changes.
 - **All UI is OSD text.** The pause menu uses the same rows as the main menu: `OsdRowButton` with its label in a child `Row`, an underline cursor that follows hover, and an `ACTION:KEY` legend. HUD and overlay text uses `OsdRowLabel` (40 px) or `OsdLegendLabel` (20 px), white with a dark shadow. The loading screen is black. Don't add boxed panels, outlined text, or accent colours; the theme's progress bar and dividers are white.
 - **The HUD frames the screen like the VCR overlay:** PLAY top-left with the magnet status under it, victim count top-right, speed bottom-left, and the level time bottom-right where the tape counter sits.
-- **Keep the filter's warp low.** Curvature moves what the player sees away from where buttons really are. Text stays pure white with a dark shadow so it survives the pass.
 - **The intro runs in order:** cassette insertion over a black screen, CRT power-on, then the lantern cutscene and menu reveal. Any input skips to the menu, and that press only reveals it. The cutscene plays once per session: returning repeats the insertion and power-on over the finished aftermath. The VCR overlay (PLAY, SLP, tape counter) frames the menu, and menu margins clear it.
 - **The victory title slides down with no panel.**
 - **Debug HUD:** top-right, toggled with Tab, ignores clicks, and keeps its own plain theme.

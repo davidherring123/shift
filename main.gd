@@ -11,6 +11,8 @@ extends Node3D
 
 const PLAYER_SCENE := preload("res://boulder/ball.tscn")
 const MAIN_MENU_BACKDROP_SCENE := preload("res://cutscenes/opening/lantern_ignition.tscn")
+const MENU_CRT := preload("res://post_processing/crt_menu_material.tres")
+const GAME_CRT := preload("res://post_processing/crt_game_material.tres")
 ## The first time the menu appears, it waits until the TV is on, the lantern has
 ## caught, the boulder has fallen, and the lantern has settled, then fades in over
 ## the aftermath. Later visits open on the aftermath and only wait for the TV.
@@ -49,13 +51,11 @@ var _hitch_log := HitchLog.new()
 @onready var _hud: CanvasLayer = $Hud
 @onready var _magnet_status: Label = $Hud/MagnetStatus
 @onready var _ball_debug: Control = $Hud/BallDebug
-@onready var _post_processing: CanvasLayer = $PostProcessing
-## Menu-only CRT pass drawn above the menu UI; shown and hidden with the backdrop.
-@onready var _menu_crt: CanvasLayer = $MenuCRT
+@onready var _world_crt: MeshInstance3D = $WorldCRT
 @onready var _menu_crt_power_on: ColorRect = $MenuCRT/PowerOn
 @onready var _title_ambience: AudioStreamPlayer = $TitleAmbience
 @onready var _title_static: AudioStreamPlayer = $TitleStatic
-## VCR on-screen display (PLAY, SLP, tape counter), under the CRT pass.
+## Drawn above the world CRT but under the temporary power-on shutter.
 @onready var _menu_osd: CanvasLayer = $MenuOSD
 @onready var _main_menu: MainMenu = $Menus/MainMenu
 @onready var _pause_menu: PauseMenu = $Menus/PauseMenu
@@ -73,6 +73,8 @@ var _hitch_log := HitchLog.new()
 func _ready() -> void:
 	# Keep the shell responsive to Escape while the level host is paused.
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	# Clip-space quad: its local bounds don't describe its position on screen.
+	RenderingServer.instance_set_ignore_culling(_world_crt.get_instance(), true)
 	_magnet_status.add_to_group(&"magnet_status")
 	_main_menu.quit_application = false
 	_main_menu.reveal_skipped.connect(_skip_menu_startup)
@@ -167,7 +169,6 @@ func _return_to_main_menu() -> void:
 func _show_main_menu() -> void:
 	_playing = false
 	_hud.visible = false
-	_post_processing.visible = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var play_intro := not _menu_intro_played
 	if _ensure_menu_backdrop(play_intro):
@@ -256,7 +257,8 @@ func _mount_level(level: LevelRoot) -> bool:
 	# The HUD and post-processing draw below the loading screen, so show them now
 	# to warm up their shaders too.
 	_hud.visible = true
-	_post_processing.visible = true
+	_world_crt.material_override = GAME_CRT
+	_world_crt.show()
 	return true
 
 
@@ -455,7 +457,8 @@ func _ensure_player(level: LevelRoot) -> Node3D:
 ## Returns true when it created the backdrop, so its intro has just started.
 ## Without `play_intro` the backdrop opens on its aftermath; the TV still powers on.
 func _ensure_menu_backdrop(play_intro: bool = true) -> bool:
-	_menu_crt.visible = true
+	_world_crt.material_override = MENU_CRT
+	_world_crt.show()
 	if is_instance_valid(_menu_backdrop):
 		return false
 	_menu_backdrop = MAIN_MENU_BACKDROP_SCENE.instantiate() as Node3D
@@ -499,7 +502,7 @@ func _set_title_mix(gain: float) -> void:
 
 
 func _clear_menu_backdrop() -> void:
-	_menu_crt.visible = false
+	_world_crt.hide()
 	_menu_crt_power_on.stop()
 	if _title_fade:
 		_title_fade.kill()
@@ -539,7 +542,7 @@ func _unload_level() -> void:
 	_current_player = null
 	_playing = false
 	_hud.visible = false
-	_post_processing.visible = false
+	_world_crt.hide()
 
 
 ## Times each level-load phase and prints one summary line on web and in debug
