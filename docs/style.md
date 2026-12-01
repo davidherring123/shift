@@ -35,4 +35,4 @@ Rules for how Shift looks and sounds. Values live in the referenced materials an
 - **Gameplay sounds share a dark cave reverb**; UI and music stay dry (see design.md - Audio).
 - **Rolling and impact sounds share one base pitch multiplier** so the boulder sounds like one heavy object. Source files are unchanged.
 - **A smooth roll stays quiet apart from movement audio.** Only qualifying impacts make hit sounds.
-- **The tone of a victim hit is undecided** (PRD - Decisions to make). Don't standardize character audio until it is.
+- **A victim groans once when it dies,** on top of the boulder's thud. The three grunts are the pack's loudest and most front-loaded takes, so the voice lands with the hit; random pick, pitch, and level keep repeat kills from sounding identical. The wider tone of a hit is still open (PRD - Decisions to make). *Enforced by:* `tests/characters/victim/test_victim.gd`.

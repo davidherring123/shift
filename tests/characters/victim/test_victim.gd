@@ -157,6 +157,7 @@ func check_fast_ball_kills() -> void:
 		return
 	check(victim.ragdoll.is_simulating_physics(), "Ragdoll should simulate after death")
 	check_hit_sound(ball, victim.boulder_hit_response.sound)
+	check_groan(victim)
 	await check_carry_through(ball, victim.hit_speed)
 	await check_ragdoll_lands(victim)
 	check(deaths.size() == 1 and deaths[0] == ball, "died should fire once with the ball")
@@ -170,6 +171,20 @@ func check_hit_sound(ball: RigidBody3D, sound: AudioStream) -> void:
 		if player and player.stream == sound and player.playing:
 			count += 1
 	check(count == 1, "A lethal overlap should play one character hit sound")
+
+
+func check_groan(victim: Victim) -> void:
+	var groans := victim.find_children("Groan", "AudioStreamPlayer3D", false, false)
+	check(groans.size() == 1, "A kill should play one groan")
+	var randomizer := victim.settings.groan as AudioStreamRandomizer
+	check(
+		randomizer != null and randomizer.streams_count == 3,
+		"The groan should pick from three clips",
+	)
+	if groans.size() == 1:
+		var player := groans[0] as AudioStreamPlayer3D
+		check(player.stream == randomizer and player.playing, "The groan should be playing")
+		check(player.bus == &"World SFX", "The groan should share the cave reverb")
 
 
 func check_carry_through(ball: RigidBody3D, entry_speed: float) -> void:

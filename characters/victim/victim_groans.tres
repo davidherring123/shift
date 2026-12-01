@@ -1,0 +1,13 @@
+[gd_resource type="AudioStreamRandomizer" format=3]
+
+[ext_resource type="AudioStream" uid="uid://b58jhxv87cukp" path="res://assets/sounds/characters/groan/03. Damage Grunt (Male).wav" id="1_g03"]
+[ext_resource type="AudioStream" uid="uid://cvbsvvshjvm1g" path="res://assets/sounds/characters/groan/05. Damage Grunt (Male).wav" id="2_g05"]
+[ext_resource type="AudioStream" uid="uid://cri0vgdjxeik2" path="res://assets/sounds/characters/groan/13. Damage Grunt (Male).wav" id="3_g13"]
+
+[resource]
+random_pitch_semitones = 1.0
+random_volume_offset_db = 1.5
+streams_count = 3
+stream_0/stream = ExtResource("1_g03")
+stream_1/stream = ExtResource("2_g05")
+stream_2/stream = ExtResource("3_g13")

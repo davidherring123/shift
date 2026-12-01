@@ -6,6 +6,9 @@ signal died(killer: Node3D)
 
 const RED_ACCENT := preload("res://characters/victim/red_accent.tres")
 const HALO := preload("res://characters/victim/victim_halo.gd")
+const WORLD_SFX_BUS := &"World SFX"
+## Mouth height in metres, where the death groan comes from.
+const GROAN_HEIGHT := 1.6
 
 @export var settings: VictimSettings = VictimSettings.new()
 @export var use_red_accent: bool = false
@@ -63,6 +66,7 @@ func die(killer: Node3D = null) -> void:
 		killer.call(&"play_character_impact", point, boulder_hit_response)
 	if is_instance_valid(killer) and killer.has_method(&"gain_blood"):
 		killer.call(&"gain_blood")
+	_play_groan()
 	set_physics_process(false)
 	hitbox.set_deferred(&"monitoring", false)
 	if settings.use_ragdoll:
@@ -70,6 +74,21 @@ func die(killer: Node3D = null) -> void:
 	elif animation_player.has_animation(settings.death_animation):
 		animation_player.play(settings.death_animation)
 	died.emit(killer)
+
+
+func _play_groan() -> void:
+	if settings.groan == null:
+		return
+	var player := AudioStreamPlayer3D.new()
+	player.name = "Groan"
+	player.stream = settings.groan
+	player.bus = WORLD_SFX_BUS
+	player.volume_db = settings.groan_volume_db
+	player.unit_size = 4.0
+	player.position = Vector3.UP * GROAN_HEIGHT
+	add_child(player)
+	player.finished.connect(player.queue_free)
+	player.play()
 
 
 func _start_ragdoll(killer: Node3D) -> void:

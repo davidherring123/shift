@@ -5,6 +5,10 @@ extends Resource
 @export var lethal_group: StringName = &"ball"
 ## Minimum speed, in m/s, the lethal body needs while touching the hitbox.
 @export_range(0.0, 30.0, 0.1) var min_hit_speed: float = 2.0
+@export_group("Voice")
+## Played once from the victim when it dies. An AudioStreamRandomizer varies repeat kills.
+@export var groan: AudioStream
+@export_range(-40.0, 12.0, 0.5, "suffix:dB") var groan_volume_db: float = 0.0
 @export_group("Animation")
 ## Looping animation while alive. Falls back to the first frame of the death animation if missing.
 @export var idle_animation: StringName = &"Idle"
