@@ -66,7 +66,16 @@ func frames(count: int) -> void:
 
 func check_alive_pose() -> void:
 	var level := make_level()
-	var victim := make_victim(level)
+	var victim := VICTIM_SCENE.instantiate() as Victim
+	victim.use_shoulder_accent = true
+	level.add_child(victim)
+	var mesh := victim.skeleton.get_node("Character_Male_38") as MeshInstance3D
+	var source := mesh.mesh.surface_get_material(0) as StandardMaterial3D
+	var accent := mesh.get_active_material(0) as ShaderMaterial
+	check(
+		accent != null and accent.get_shader_parameter("base_texture") == source.albedo_texture,
+		"Accented victim should sample the imported character atlas"
+	)
 	await frames(30)
 	var player := victim.animation_player
 	check(not victim.dead, "Victim should start alive")

@@ -12,6 +12,7 @@ Rules for how Shift looks and sounds. Values live in the referenced materials an
 - **Fire shadows come from render layer 2 only.** Add a platform or prop to layer 2 when it should cast firelight shadows. The fire sprite casts none. Lighting is not baked.
 - **No volumetric fog.** The web build's Compatibility renderer doesn't support it; depth fog carries the atmosphere. Lights' volumetric-fog energy has no effect.
 - **Check in Compatibility.** Desktop runs Forward+, but the browser build is the release target.
+- **Red marks a victim’s jacket.** Dye the fabric from its atlas so the folds still catch firelight and the face and hands keep their skin tones. Across Infinity’s loop, a little jacket emission carries the red through the gameplay CRT. *Enforced by:* [victim check](../tests/characters/victim/test_victim.gd) verifies the accent samples the rig’s original atlas; judge readability near and far in Compatibility.
 - **Filter the world, then draw the text.** The persistent CRT samples the finished 3D picture in canvas color space, after transparent surfaces and before text. Keep the title and gameplay presets authored separately. MAGNET is a canvas billboard: a transparent, label-sized camera view ending at its plane masks the letters wherever scene geometry is in front. Only the temporary power-on shutter covers shell text during startup. *Enforced by:* `tests/test_menu_backdrop.gd`, `tests/environment/magnet/test_pickup_label.gd`.
 
 ## UI

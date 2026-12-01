@@ -4,7 +4,7 @@ extends Node3D
 ## Emitted once, when a lethal body hits the victim fast enough.
 signal died(killer: Node3D)
 
-const SHOULDER_ACCENT := preload("res://characters/victim/shoulder_accent.gdshader")
+const SHOULDER_ACCENT := preload("res://characters/victim/shoulder_accent.tres")
 
 @export var settings: VictimSettings = VictimSettings.new()
 @export var use_shoulder_accent: bool = false
@@ -45,12 +45,8 @@ func _apply_shoulder_accent() -> void:
 			continue
 		for surface in mesh_instance.mesh.get_surface_count():
 			var base := mesh_instance.get_active_material(surface) as StandardMaterial3D
-			if base == null or base.albedo_texture == null:
-				continue
-			var accent := ShaderMaterial.new()
-			accent.shader = SHOULDER_ACCENT
-			accent.set_shader_parameter("base_texture", base.albedo_texture)
-			mesh_instance.set_surface_override_material(surface, accent)
+			if base and base.albedo_texture == SHOULDER_ACCENT.get_shader_parameter("base_texture"):
+				mesh_instance.set_surface_override_material(surface, SHOULDER_ACCENT)
 
 
 ## Plays the death animation and stops reacting to further hits.

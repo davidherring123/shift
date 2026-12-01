@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://characters/victim/shoulder_accent.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/characters/animated/Character_Male_38_Character_Male_38.png" id="2"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/base_texture = ExtResource("2")
+shader_parameter/glow_color = Color(0.52, 0.055, 0.085, 1)
