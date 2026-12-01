@@ -13,6 +13,9 @@ extends Node3D
 @export_node_path("Marker3D") var spawn_point_path: NodePath
 ## Recommended parent for authored level objects and future palette drops.
 @export_node_path("Node3D") var objects_path: NodePath
+## World height at which a falling ball breaks. Set it above any water or floor
+## the ball could otherwise fall through or land on below the course.
+@export var void_height: float = -20.0
 
 var _player_override: Node3D
 

@@ -61,6 +61,8 @@ var _hitch_log := HitchLog.new()
 @onready var _pause_menu: PauseMenu = $Menus/PauseMenu
 @onready var _loading_screen: LoadingScreen = $Menus/LoadingScreen
 @onready var _victim_count: Label = $Hud/VictimCount
+## Shown when the ball breaks during play; R restarts the level.
+@onready var _fall_prompt: Label = $Hud/FallPrompt
 @onready var _run_stats: RunStats = $Hud/RunStats
 @onready var _victory_panel: Control = $Hud/Victory
 @onready var _victory_title: Label = $Hud/Victory/Content/Title
@@ -209,6 +211,8 @@ func _load_level(definition: LevelDefinition) -> void:
 	_hitch_log.note("level start")
 	if _current_player.has_signal(&"landed"):
 		_current_player.connect(&"landed", _on_player_landed)
+	if _current_player.has_signal(&"broke"):
+		_current_player.connect(&"broke", _on_player_broke)
 	_playing = true
 	_bind_hud()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -311,6 +315,15 @@ func _remove_live_victim(node: Node) -> void:
 
 func _on_player_landed(_point: Vector3, _normal: Vector3, impulse: float) -> void:
 	_hitch_log.note("impact (impulse %.1f)" % impulse)
+
+
+## A fall ends the attempt: hold the clock and wait for R.
+func _on_player_broke() -> void:
+	_hitch_log.note("ball broke")
+	if not _playing or _victory or _victory_slide != null:
+		return
+	_run_stats.running = false
+	_fall_prompt.show()
 
 
 func _on_victim_died(_killer: Node3D, victim: Victim, id: int) -> void:
@@ -501,6 +514,7 @@ func _unload_level() -> void:
 	_smash_speed_total = 0.0
 	_victory = false
 	_victory_panel.hide()
+	_fall_prompt.hide()
 	_victim_count.hide()
 	_run_stats.stop()
 	_ball_debug.call("bind_ball", null)

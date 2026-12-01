@@ -100,33 +100,47 @@ func _check_gameplay() -> void:
 	check(victim != null and not victim.dead, "The Level 2 victim should start alive")
 	var counter := shell.get_node("Hud/VictimCount") as Label
 	check(counter.text == "0/1 victims killed", "The objective HUD should track one victim")
-	await _check_miss_respawn(ball, spawn.global_position)
+	await _check_miss_ends_attempt(shell, ball)
+	# R starts a fresh attempt with a new level, ball, and victim.
+	_press_restart(shell)
+	await _wait_for_level_replacement(shell, level)
+	level = shell._current_level as LevelRoot
+	ball = shell._current_player as RigidBody3D
+	victim = level.get_node("Victim") as Victim
 	await _check_winning_run(shell, ball, victim, counter)
 	await _check_restart(shell, level, counter)
 
 
-func _check_miss_respawn(ball: RigidBody3D, spawn: Vector3) -> void:
+func _check_miss_ends_attempt(shell: Node, ball: RigidBody3D) -> void:
+	var prompt := shell.get_node("Hud/FallPrompt") as Control
+	var stats := shell.get_node("Hud/RunStats") as RunStats
 	Input.action_press("move_left")
 	var elapsed := 0.0
-	var saw_void := false
-	var respawned := false
-	while elapsed < MISS_TIMEOUT:
+	var break_y := INF
+	while elapsed < MISS_TIMEOUT and ball.void_break_time < 0.0:
 		# gdstyle:ignore=quality/await-in-loop
 		await physics_frame
 		elapsed += 1.0 / 60.0
-		if ball.void_break_time >= 0.0:
-			saw_void = true
-		if (
-			saw_void
-			and elapsed > 1.0
-			and ball.void_break_time < 0.0
-			and ball.global_position.distance_to(spawn) < 0.5
-		):
-			respawned = true
-			break
 	Input.action_release("move_left")
-	check(saw_void, "Missing the summit should eventually break the boulder in the void")
-	check(respawned, "A missed run should respawn at the Level 2 spawn")
+	check(ball.void_break_time >= 0.0, "Missing the summit should break the boulder")
+	break_y = ball.global_position.y
+	check(break_y > -10.94331, "The boulder should break before it reaches the water")
+	# Wait well past the old respawn delay.
+	for i in 120:
+		# gdstyle:ignore=quality/await-in-loop
+		await physics_frame
+	check(ball.void_break_time >= 0.0, "A broken boulder should not respawn on its own")
+	check(absf(ball.global_position.y - break_y) < 0.5, "A broken boulder should stop falling")
+	check(prompt.visible, "A fall should prompt the player to restart")
+	check(not stats.running, "A fall should stop the run clock")
+
+
+func _press_restart(shell: Node) -> void:
+	var restart := InputEventKey.new()
+	restart.physical_keycode = KEY_R
+	restart.keycode = KEY_R
+	restart.pressed = true
+	shell._input(restart)
 
 
 func _check_winning_run(
@@ -190,12 +204,9 @@ func _wait_for_victory(shell: Node) -> void:
 
 
 func _check_restart(shell: Node, previous_level: LevelRoot, counter: Label) -> void:
-	var restart := InputEventKey.new()
-	restart.physical_keycode = KEY_R
-	restart.keycode = KEY_R
-	restart.pressed = true
-	shell._input(restart)
+	_press_restart(shell)
 	await _wait_for_level_replacement(shell, previous_level)
+	check(not shell.get_node("Hud/FallPrompt").visible, "Restarting should hide the fall prompt")
 	check(shell._current_level != null and shell._current_level != previous_level,
 		"R should reload the whole Level 2 scene")
 	check(not shell._victory, "Restarting should clear the victory state")
