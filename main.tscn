@@ -11,12 +11,13 @@
 [ext_resource type="PackedScene" uid="uid://doqdrma8ny704" path="res://ui/run_stats.tscn" id="5_4c57u"]
 [ext_resource type="PackedScene" uid="uid://6hujiykilkub" path="res://ui/main_menu/main_menu.tscn" id="5_5vw27"]
 [ext_resource type="PackedScene" uid="uid://dj42a65c2lch8" path="res://ui/pause_menu.tscn" id="6_kek77"]
-[ext_resource type="Material" uid="uid://bc7ygrmq1hwg1" path="res://post_processing/crt_game_material.tres" id="6_ycdy4"]
 [ext_resource type="PackedScene" uid="uid://c7qjj2m2tt2jr" path="res://ui/loading_screen.tscn" id="7_272bh"]
-[ext_resource type="Material" uid="uid://doecrf22pb6ov" path="res://post_processing/crt_menu_material.tres" id="10_4c57u"]
 [ext_resource type="Material" uid="uid://cnrqs0d4ncmp5" path="res://post_processing/crt_power_on_material.tres" id="11_dg77c"]
 [ext_resource type="Script" uid="uid://bar3dtvi5uxlu" path="res://post_processing/crt_power_on.gd" id="12_ycdy4"]
 [ext_resource type="PackedScene" uid="uid://qhhe5n56ttlk" path="res://ui/main_menu/vcr_osd.tscn" id="13_ycdy4"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_crt"]
+size = Vector2(2, 2)
 
 [node name="main" type="Node3D" unique_id=847149146]
 process_mode = 3
@@ -124,18 +125,11 @@ theme = ExtResource("4_5vw27")
 theme_type_variation = &"OsdRowLabel"
 text = "PLAY"
 
-[node name="PostProcessing" type="CanvasLayer" parent="." unique_id=419432033]
-layer = 30
+[node name="WorldCRT" type="MeshInstance3D" parent="."]
 visible = false
-
-[node name="CRT" type="ColorRect" parent="PostProcessing" unique_id=1198303218]
-material = ExtResource("6_ycdy4")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("QuadMesh_crt")
 
 [node name="Menus" type="CanvasLayer" parent="." unique_id=1675168979]
 process_mode = 3
@@ -149,14 +143,6 @@ layer = 20
 
 [node name="MenuCRT" type="CanvasLayer" parent="." unique_id=1403831205]
 layer = 30
-visible = false
-
-[node name="CRT" type="ColorRect" parent="MenuCRT" unique_id=1912591688]
-material = ExtResource("10_4c57u")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-mouse_filter = 2
 
 [node name="PowerOn" type="ColorRect" parent="MenuCRT" unique_id=1627028095]
 process_mode = 3

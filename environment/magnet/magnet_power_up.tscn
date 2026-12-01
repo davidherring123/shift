@@ -33,6 +33,8 @@ mesh = SubResource("BoxMesh_b45qo")
 [node name="PickupLabel" type="Label3D" parent="." unique_id=1434226916]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0)
 billboard = 1
+outline_render_priority = 126
+render_priority = 127
 modulate = Color(0.55, 0.93, 1, 1)
 text = "MAGNET"
 font_size = 60
