@@ -11,7 +11,7 @@ Rules for how Shift looks and sounds. Values live in the referenced materials an
 - **Fire shadows come from render layer 2 only.** Add a platform or prop to layer 2 when it should cast firelight shadows. The fire sprite casts none. Lighting is not baked.
 - **No volumetric fog.** The web build's Compatibility renderer doesn't support it; depth fog carries the atmosphere. Lights' volumetric-fog energy has no effect.
 - **Check in Compatibility.** Desktop runs Forward+, but the browser build is the release target.
-- **Filter the world, then draw the text.** The shell blends one faint mask onto the 3D picture without resampling it. The title gets fine scanlines and a slow brightness band; gameplay gets only a weaker, stationary scanline. Reserve the final two transparent render priorities for in-world text (outline, then glyphs), so labels remain depth-tested but unfiltered. All HUD, menu and OSD canvases follow the world. Only the temporary power-on shutter covers the text during startup. *Enforced by:* `tests/test_menu_backdrop.gd`.
+- **Filter the world, then draw the text.** The persistent CRT samples the finished 3D picture in canvas color space, after transparent surfaces and before text. Keep the title and gameplay presets authored separately. MAGNET is a canvas billboard: a transparent, label-sized camera view ending at its plane masks the letters wherever scene geometry is in front. Only the temporary power-on shutter covers shell text during startup. *Enforced by:* `tests/test_menu_backdrop.gd`, `tests/environment/magnet/test_pickup_label.gd`.
 
 ## UI
 

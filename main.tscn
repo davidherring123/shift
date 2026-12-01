@@ -16,9 +16,6 @@
 [ext_resource type="Script" uid="uid://bar3dtvi5uxlu" path="res://post_processing/crt_power_on.gd" id="12_ycdy4"]
 [ext_resource type="PackedScene" uid="uid://qhhe5n56ttlk" path="res://ui/main_menu/vcr_osd.tscn" id="13_ycdy4"]
 
-[sub_resource type="QuadMesh" id="QuadMesh_crt"]
-size = Vector2(2, 2)
-
 [node name="main" type="Node3D" unique_id=847149146]
 process_mode = 3
 script = ExtResource("1_7mycd")
@@ -125,11 +122,17 @@ theme = ExtResource("4_5vw27")
 theme_type_variation = &"OsdRowLabel"
 text = "PLAY"
 
-[node name="WorldCRT" type="MeshInstance3D" parent="."]
+[node name="WorldPicture" type="CanvasLayer" parent="."]
+layer = -1
+
+[node name="WorldCRT" type="ColorRect" parent="WorldPicture"]
 visible = false
-cast_shadow = 0
-gi_mode = 0
-mesh = SubResource("QuadMesh_crt")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="Menus" type="CanvasLayer" parent="." unique_id=1675168979]
 process_mode = 3

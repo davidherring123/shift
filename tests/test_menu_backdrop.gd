@@ -7,7 +7,6 @@ extends SceneTree
 const MAIN := preload("res://main.tscn")
 const STONE_IMPACT_VFX := preload("res://boulder/stone_impact_vfx.gd")
 const LAST_LEVEL := preload("res://levels/level_speedway/level_speedway.tres")
-const PICKUP := preload("res://environment/magnet/magnet_power_up.tscn")
 
 var failures: Array[String] = []
 
@@ -38,7 +37,7 @@ func _run() -> void:
 	await _settle()
 	check(not paused, "Returning from pause should unpause the tree")
 	_check_aftermath(shell._menu_backdrop, "after pausing")
-	check(shell._world_crt.material_override == shell.MENU_CRT, "Return restores the title preset")
+	check(shell._world_crt.material == shell.MENU_CRT, "Return restores the title preset")
 	await _check_menu_reveal(shell)
 	await _check_title_mix(shell, ambience)
 	check(not tick.playing, "The switch should finish without looping on the menu")
@@ -69,20 +68,13 @@ func _run() -> void:
 
 
 func _check_text_composition(shell: Node) -> void:
-	var mask: MeshInstance3D = shell._world_crt
-	check(mask.visible and mask.material_override == shell.MENU_CRT, "Filter the title world")
-	var pickup := PICKUP.instantiate()
-	var label := pickup.get_node("PickupLabel") as Label3D
-	for preset: ShaderMaterial in [shell.MENU_CRT, shell.GAME_CRT]:
-		check(
-			preset.render_priority < mini(label.render_priority, label.outline_render_priority)
-			and not label.no_depth_test,
-			"Both parts of the world label should follow the mask and respect scene depth"
-		)
-	pickup.free()
+	var picture: ColorRect = shell._world_crt
+	check(picture.visible and picture.material == shell.MENU_CRT, "Filter the title world")
+	var crt := picture.get_canvas_layer_node().layer
+	check(crt < 0, "The complete 3D picture must be sampled before default-canvas pickup text")
 	var shutter := shell._menu_crt_power_on.get_canvas_layer_node() as CanvasLayer
 	for ui: CanvasLayer in [shell._hud, shell.get_node("Menus"), shell._menu_osd]:
-		check(ui.layer < shutter.layer, "The power-on shutter must cover all shell text")
+		check(crt < ui.layer and ui.layer < shutter.layer, "Text belongs between CRT and shutter")
 
 
 func _check_muted_insertion(shell: Node, tick: AudioStreamPlayer) -> void:
@@ -162,8 +154,8 @@ func _check_early_exit(shell: Node, ambience: AudioStreamPlayer) -> void:
 	await create_timer(cassette.stream.get_length() + shell._crt_power_on_length()).timeout
 	check(shell._playing and not ambience.playing, "Early exit must cancel the title cue")
 	check(
-		shell._world_crt.visible and shell._world_crt.material_override == shell.GAME_CRT,
-		"Gameplay should use the restrained preset on the same world mask"
+		shell._world_crt.visible and shell._world_crt.material == shell.GAME_CRT,
+		"Gameplay should use the gameplay preset on the same world picture"
 	)
 	shell._pause()
 	check(paused and not ambience.playing and not tick.playing, "Pause must not start title audio")
