@@ -6,8 +6,8 @@
 [resource]
 script = ExtResource("1_hva2k")
 id = "level_1"
-title = "Level 1"
-description = "The first level of da game type shit, yea type shit, this lit type shit, fuck yea type shit."
+title = "First Descent"
+description = "One long slope down from the summit. Pick your line before the victim at the bottom."
 scene_path = "res://levels/level_1/level_1.tscn"
 next_level = ExtResource("1_xey7y")
 metadata/_custom_type_script = "uid://n5jcgiluegnv"
