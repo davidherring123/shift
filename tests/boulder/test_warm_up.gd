@@ -34,7 +34,7 @@ func _run() -> void:
 func _effect_count(ball: Node) -> int:
 	var count := 0
 	for child in ball.get_children():
-		if child.get_script() in [ball.STONE_IMPACT_VFX, ball.VOID_BREAK, ball.BLOOD_BURST]:
+		if child.get_script() in [ball.STONE_IMPACT_VFX, ball.VOID_BREAK]:
 			count += 1
 	return count
 

@@ -15,7 +15,6 @@ const WORLD_SFX_BUS := &"World SFX"
 const BOULDER_BASE_PITCH := 0.84 # About three semitones below the source clips.
 const STONE_IMPACT_VFX := preload("res://boulder/stone_impact_vfx.gd")
 const VOID_BREAK := preload("res://boulder/void_break.gd")
-const BLOOD_BURST := preload("res://boulder/blood_burst.gd")
 ## Break height when the ball isn't inside a LevelRoot.
 const DEFAULT_VOID_HEIGHT := -20.0
 const VOID_BREAK_DURATION := 0.9
@@ -196,17 +195,8 @@ func _try_dash(aim: Vector3, ground_normal: Vector3) -> Vector3:
 	dash_cooldown_left = settings.dash_cooldown
 	dash_flash = 1.0
 	blood_changed.emit(blood, settings.blood_max_charges)
-	_spawn_blood_burst.call_deferred(direction)
 	dashed.emit(direction)
 	return (target - travel) * mass
-
-
-func _spawn_blood_burst(direction: Vector3) -> void:
-	var burst := BLOOD_BURST.new()
-	burst.top_level = true
-	add_child(burst)
-	var sphere := $CollisionShape3D.shape as SphereShape3D
-	burst.burst(global_position, direction, sphere.radius)
 
 
 func begin_victory_orbit() -> void:
@@ -229,7 +219,7 @@ func _begin_void_break() -> void:
 		broke.emit()
 
 
-## Draws one stone impact, one void break, and one blood burst beside the boulder, behind the
+## Draws one stone impact and one void break beside the boulder, behind the
 ## loading screen, to warm up WebGL shaders, then frees the effects.
 ## [param on_progress], if valid, is called with the finished fraction (0–1]
 ## after each warm-up frame.
@@ -247,9 +237,8 @@ func warm_up_visuals(on_progress := Callable()) -> void:
 			effect.queue_free()
 
 
-## Starts a stone impact, a void break, and a blood burst in front of the camera.
-## Their shared materials then compile now instead of on the first hard landing,
-## fall, or dash.
+## Starts a stone impact and a void break in front of the camera. Their shared
+## materials then compile now instead of on the first hard landing or fall.
 func _spawn_warm_up_effects() -> Array[Node3D]:
 	var forward := -camera.global_basis.z
 	var point := camera.global_position + forward * 2.5
@@ -262,11 +251,7 @@ func _spawn_warm_up_effects() -> Array[Node3D]:
 	burst.top_level = true
 	add_child(burst)
 	burst.burst(point, Vector3.ZERO, 0.4, VOID_BREAK_DURATION)
-	var blood_burst := BLOOD_BURST.new()
-	blood_burst.top_level = true
-	add_child(blood_burst)
-	blood_burst.burst(point, forward, 0.4)
-	return [impact, burst, blood_burst]
+	return [impact, burst]
 
 
 ## Places the ball at an authored spawn and makes reset return there. The shell
