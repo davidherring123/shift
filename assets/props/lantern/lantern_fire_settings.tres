@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="BrazierSettings" format=3 uid="uid://c3j614r3xg4w"]
 
-[ext_resource type="Script" uid="uid://bdott2j1epjgj" path="res://environment/brazier/brazier_settings.gd" id="1_sp8d7"]
+[ext_resource type="Script" uid="uid://t8n1lcj0rse2" path="res://environment/brazier/brazier_settings.gd" id="1_sp8d7"]
 
 [resource]
 script = ExtResource("1_sp8d7")
