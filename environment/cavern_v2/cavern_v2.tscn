@@ -10,8 +10,10 @@
 [ext_resource type="ArrayMesh" uid="uid://br37fvb6whk6i" path="res://environment/cavern_v2/meshes/limestone_block.obj" id="8_t4t0a"]
 [ext_resource type="ArrayMesh" uid="uid://cnuelc5dafpln" path="res://environment/cavern_v2/meshes/pendant.obj" id="9_ojv31"]
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_u3eja"]
+[sub_resource type="PlaneMesh" id="PlaneMesh_ojv31"]
 size = Vector2(360, 490)
+subdivide_width = 95
+subdivide_depth = 95
 
 [sub_resource type="BoxMesh" id="BoxMesh_1eao3"]
 size = Vector3(160, 18, 320)
@@ -25,7 +27,8 @@ environment = ExtResource("1_lf444")
 transform = Transform3D(1.1, 0, 0, 0, 1, 0, 0, 0, 0.8, 0, -10.94331, 0)
 material_override = ExtResource("2_ojv31")
 cast_shadow = 0
-mesh = SubResource("PlaneMesh_u3eja")
+extra_cull_margin = 0.6
+mesh = SubResource("PlaneMesh_ojv31")
 
 [node name="Vault" type="Node3D" parent="." unique_id=664173063]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 10.94331, 0)
