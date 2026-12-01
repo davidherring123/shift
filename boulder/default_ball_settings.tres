@@ -1,6 +1,0 @@
-[gd_resource type="Resource" script_class="BallSettings" format=3]
-
-[ext_resource type="Script" path="res://boulder/ball_settings.gd" id="1_pdjnr"]
-
-[resource]
-script = ExtResource("1_pdjnr")

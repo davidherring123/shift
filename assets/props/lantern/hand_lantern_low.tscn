@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://csdfmd7i2rwni"]
+
+[ext_resource type="Script" uid="uid://c410hwfqjq8tj" path="res://assets/props/lantern/hand_lantern.gd" id="1_ufmfb"]
+[ext_resource type="Material" uid="uid://430kymeh4efr" path="res://assets/props/lantern/materials/lantern_enamel.tres" id="2_l1jqk"]
+[ext_resource type="Material" uid="uid://xfo153tasjc7" path="res://assets/props/lantern/materials/lantern_glass.tres" id="4_lubo0"]
+
+[node name="HandLanternLow" type="Node3D" unique_id=1413975398]
+script = ExtResource("1_ufmfb")
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=632637083]
+material_override = ExtResource("2_l1jqk")
+
+[node name="Globe" type="MeshInstance3D" parent="." unique_id=866302877]
+material_override = ExtResource("4_lubo0")
+cast_shadow = 0
+
+[node name="Flame" type="MeshInstance3D" parent="." unique_id=70532038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.238, 0)
+cast_shadow = 0
+
+[node name="Lamplight" type="OmniLight3D" parent="." unique_id=447253342]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
+light_color = Color(1, 0.66, 0.32, 1)
+light_energy = 1.4
+omni_range = 3.5
+omni_attenuation = 1.4

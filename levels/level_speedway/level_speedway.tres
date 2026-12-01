@@ -1,6 +1,5 @@
 [gd_resource type="Resource" script_class="LevelDefinition" format=3 uid="uid://b6p4c244710dk"]
 
-[ext_resource type="Resource" uid="uid://bjtqthb4fokyj" path="res://levels/level_test_cavern/level_test_cavern.tres" id="1_is3ie"]
 [ext_resource type="Script" uid="uid://n5jcgiluegnv" path="res://levels/level_definition.gd" id="2_2bc73"]
 
 [resource]
@@ -9,4 +8,3 @@ id = "level_speedway"
 title = "Speedway"
 description = "aka banking aka debit or credit?"
 scene_path = "res://levels/level_speedway/level_speedway.tscn"
-next_level = ExtResource("1_is3ie")

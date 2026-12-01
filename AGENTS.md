@@ -1,44 +1,69 @@
 # Working on Shift
 
-Start with the [PRD](PRD.md) for the player promise: **you control the trap by steering its momentum**. When authoring a section, work from entry speed to exit line: where can the player build speed, when can they see the turn, and what does their angle of contact set up next? Compare a clean bank, a glancing wall hit, and a square hit in playtests. Smooth banking should carry speed without false crash feedback; a wall or victim impact should make the result of the player's steering clear.
+Shift's promise: **you control the trap by steering its momentum** ([PRD](PRD.md)). When authoring a section, work from entry speed to exit line: where the player builds speed, when they see the turn, and what their angle of contact sets up next.
 
-## Where decisions belong
+## Read before you change
 
-- Change the PRD when the objective, audience, or agreed milestone changes. Keep proposed features in its proposal sections until chosen; a demo or backlog entry is not a requirement for every level.
-- Use [physics.md](physics.md) for mechanics, rationale, and tuning; [levels/README.md](levels/README.md) for scene and catalog contracts; [ui/README.md](ui/README.md) for presentation; and [environment/rope/README.md](environment/rope/README.md) for rope authoring. Update the relevant note alongside a changed decision rather than copying tuning values here.
+| Touching | Read first |
+| --- | --- |
+| Ball movement, camera, reset, impacts, effects | [docs/design.md](docs/design.md) - Ball, Camera, Impacts |
+| Slopes, turns, platforms, level layout | [docs/design.md](docs/design.md) - Terrain; [levels/README.md](levels/README.md) |
+| Victims, magnets, ropes | [docs/design.md](docs/design.md) - matching section; [environment/rope/README.md](environment/rope/README.md) |
+| Shell, menus, loading, the web build | [docs/design.md](docs/design.md) - Shell, Loading |
+| Lighting, shaders, UI look, audio mix | [docs/style.md](docs/style.md) |
+| Goals, milestone, what to build next | [PRD.md](PRD.md) |
 
-## Gameplay contracts
+## Invariants
 
-- Protect momentum. Apply forces through the solver; keep camera orientation independent of boulder spin. Use terrain collision that matches the visible route: on a continuous tiled slope a seam must not act like a bump.
-- Preserve the difference between **powered** and **pulling**. The timed pickup grants the reflective form; holding attract applies force. Magnetic adhesion permits rolling and can break under load.
-- Preserve the difference between a victim hit and a surface impact. The live hitbox detects a qualifying pass without acting as a wall; the ragdoll can obstruct the ball afterward. The shell counts the defeat once. A victim-free test level must not auto-win.
-- Distinguish a **ball respawn** from a **level restart**. Respawn clears ball motion, power, and shake, preserves camera angles, and leaves the world alone. R in the gameplay shell and Restart Level reload the world, including victims and pickups. Standalone F6 input does not define the shell contract.
-- Keep menus, HUD binding, pause, loading, victory, and transitions in `main.tscn` / `main.gd`. A level owns terrain, objects, lighting, and spawn. Keep its authored ball and settings when present; use its `SpawnPoint` for placement in the shell. Follow `LevelDefinition.next_level` on victory rather than assuming catalog order.
-- Treat the browser export as a real play target. Reuse effect materials and warm up first-use visuals behind the loading screen. Check new lighting and shaders in Compatibility; Level 1's pixelated world and full-resolution victim/HUD are a level-specific choice.
+- **Momentum:** apply forces through the solver, never velocity or transform writes during play. The camera never inherits ball spin. Collision matches the visible route; a seam on a continuous slope must not act like a bump.
+- **Powered vs pulling:** the pickup grants a timed reflective form; only holding attract applies force. Adhesion permits rolling and breaks under load.
+- **Victim hit vs surface impact:** a live victim is a hitbox, not a wall; its ragdoll may obstruct afterwards. The shell counts each defeat once. A victim-free level never auto-wins.
+- **Respawn vs restart:** respawn clears ball motion, power, and shake, keeps camera angles, and leaves the world alone. R and Restart Level reload the world. Standalone F6 behavior does not define the shell contract.
+- **Ownership:** `main.tscn`/`main.gd` owns menus, HUD, pause, loading, victory, and transitions. A level owns terrain, objects, lighting, spawn, and optionally an authored ball. Follow `LevelDefinition.next_level`, not catalog order.
+- **Web is a real target:** share effect materials, warm up first-use visuals behind the loading screen, and check new lighting and shaders in Compatibility.
 
-## Implementation and checks
+## Where things go
 
-- Read `physics.md` before changing ball movement, reset, camera, impacts, or effects; keep it updated when those choices change.
-- Keep reusable objects in their own scenes and tuning in settings resources.
-- Put tests under the top-level `tests/` directory, mirroring the source path of what they cover (for example `environment/rope/` → `tests/environment/rope/test_rope.gd`). Don't put test files next to game code.
-- Use Godot tools for supported scene/resource edits; edit GDScript directly.
-- For impact changes, check smooth rolling/ramp entry as well as hard landings and wall hits. Keep debug rejection reasons useful and preserve reset camera angles.
-- Run the relevant headless scripts with `scripts/test.sh tests/<domain>/test_<name>.gd` (or `scripts/test.sh` for the suite). For shell changes, exercise load → pause/resume → restart → unload; check that the HUD follows the current ball. Report visual feel separately from headless results.
+- Reusable objects get their own scene plus a settings resource. Tuning values live only in `.tres`; use Make Unique for per-instance changes.
+- Use Godot MCP tools for scenes, resources, project settings, and the Input Map; edit GDScript and shaders directly.
+- Tests live under `tests/`, mirroring the source path (`environment/rope/` -> `tests/environment/rope/test_rope.gd`).
+- UI structure and static layout are authored in `.tscn` using `ui/shift_theme.tres` and reusable components such as `ui/main_menu/menu_panel.tscn`. GDScript handles behavior, binding, and dynamic collections built from item scenes. Only small transient or debug controls may be built in code. Ask before converting a large UI whose scene/code split is unclear.
+- Imported art: keep only what the game references. Recenter or bake meshes so pivots and scale are predictable (rocks use `assets/props/rocks/recenter_rocks.gd` as their import script). Add editor-only addons and local config to the Web preset's exclude filter.
+- Review screenshots and scratch previews go in `generated/` (gitignored), not beside the code.
 
-## Agent playtesting
+## Docs
 
-- Use headless runs for gameplay checks (`runtime_start` with `headless: true`). For visual checks, use `editor_capture` when the editor viewport is sufficient.
-- Ask the user before launching a windowed game or scene preview, including for a runtime screenshot. Loading the boulder can capture the shared Windows cursor even in a separate game process, and the cursor may stay confined to the preview area until the user switches focus. Stop the test process when finished.
+Every fact has one home. Link to it; never restate it.
 
-## UI authoring
+| Doc | Holds |
+| --- | --- |
+| `PRD.md` | Player promise, milestone, open decisions, backlog |
+| `docs/design.md` | How each system works now and why, with what enforces it |
+| `docs/style.md` | Look, UI, and sound rules |
+| `levels/README.md`, `environment/rope/README.md` | Step-by-step authoring procedures |
+| `README.md` | Running, testing, building, controls |
+| `CONTRIBUTING.md` | Commit and gdStyle rules |
+| `CREDITS.md` | Third-party sources and licenses |
 
-- Author persistent UI structure and layout in `.tscn` files so it is editable and previewable: screens, panels, menus, HUDs, buttons, labels, anchors, spacing, and static text. Reuse component scenes such as `ui/main_menu/menu_panel.tscn` and apply the shared `ui/shift_theme.tres`.
-- Use GDScript for behavior and data binding: signals, focus, visibility and state, text updates, and dynamic collections. A dynamic collection may instantiate an authored reusable item scene (for example level rows from `ui/level_list_item.tscn`); do not build permanent UI trees or override design properties in code. Responsive runtime size adjustments are fine.
-- Small, isolated transient or debug controls may be created in code when a full scene would add noise. "Small" means a temporary label or debug indicator, not a permanent menu, panel, button row, or HUD.
-- If a large generated UI has a genuinely unclear scene-versus-code split, clarify the tradeoff with the user before converting it and preserve existing behavior.
+- Update the affected entry in the same commit as the change. Edit it in place, because git keeps the history. Delete docs for removed features.
+- Write decisions, reasons, and measured results, not setting values or inventories the code already shows.
+- When a decision can be checked, write a test and cite it in the entry's **Enforced by**.
+- Keep proposals in the PRD until chosen. Don't commit task reports.
+- Add to this file only what an agent would get wrong without it.
 
-## Commits and style
+## Checks
 
-- Write [Conventional Commits](https://www.conventionalcommits.org) messages: `<type>(<scope>): <imperative summary>`, one logical change per commit. See `CONTRIBUTING.md` for the type table.
-- Format and lint GDScript with gdStyle before committing. Settings live in `gdstyle.toml`; a pre-commit hook enforces them on staged files. See `CONTRIBUTING.md` for setup and the exact checks.
-- Follow `.agents/skills/git-workflow/SKILL.md` when committing, branching, pushing, opening a pull request, or reverting.
+- Run `scripts/test.sh` (all) or `scripts/test.sh tests/<path>/test_<name>.gd`.
+- Impact changes: check smooth rolling and ramp entry as well as hard landings and wall hits. Keep debug rejection reasons useful.
+- Shell changes: exercise load -> pause/resume -> restart -> unload, and confirm the HUD follows the current ball.
+- After changing drive force, damping, or track pieces, rerun objective levels headlessly and confirm each victim is still reachable.
+- Report visual feel separately from headless results.
+
+## Playtesting
+
+- Gameplay checks run headless (`runtime_start` with `headless: true`); use `editor_capture` for visuals when the editor viewport is enough.
+- Ask before launching a windowed game or scene preview. The boulder can capture the shared Windows cursor. Stop test processes when finished.
+
+## Commits
+
+Conventional Commits, one logical change each; gdStyle must pass (see `CONTRIBUTING.md`). Follow `.agents/skills/git-workflow/SKILL.md` for branches, PRs, and reverts.

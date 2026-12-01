@@ -3,7 +3,7 @@
 // https://github.com/Lord0Sanz/CRT-VISUAL-SHADER-GODOT-4.0-
 // Used as the full-screen main-menu pass, drawn above the menu UI. Tuning lives in
 // crt_menu_material.tres; code is unchanged from the original apart from comments.
-// Full credit and licence: post_processing/README.md.
+// Full credit and licence: CREDITS.md.
 shader_type canvas_item;
 
 // Add required screen texture uniform

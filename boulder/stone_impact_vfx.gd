@@ -46,11 +46,9 @@ func _physics_process(delta: float) -> void:
 func start(
 	point: Vector3, normal: Vector3, strength: float, mark_scale: float, source: RID,
 ) -> void:
-	var tangent := Vector3.FORWARD.cross(normal).normalized()
-	var frame := Basis(tangent, normal, tangent.cross(normal))
-	global_transform = Transform3D(frame.rotated(normal, randf_range(-PI, PI)), point)
+	place_mark(point, normal, mark_scale)
+	set_physics_process(true)
 	_excluded = [source]
-	_add_mark(lerpf(0.8, 2.2, mark_scale))
 	var mesh := SphereMesh.new()
 	mesh.radial_segments = 5
 	mesh.rings = 2
@@ -67,6 +65,15 @@ func start(
 		_chips.append(chip)
 		_velocities.append(spread * randf_range(0.65, 2.2) + normal * randf_range(1.2, 2.7))
 		_sizes.append(size)
+
+
+## Leaves only the fracture mark, as if the impact happened long ago: no chips.
+func place_mark(point: Vector3, normal: Vector3, mark_scale: float) -> void:
+	set_physics_process(false)
+	var tangent := Vector3.FORWARD.cross(normal).normalized()
+	var frame := Basis(tangent, normal, tangent.cross(normal))
+	global_transform = Transform3D(frame.rotated(normal, randf_range(-PI, PI)), point)
+	_add_mark(lerpf(0.8, 2.2, mark_scale))
 
 
 func _add_mark(width: float) -> void:

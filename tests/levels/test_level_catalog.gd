@@ -29,6 +29,12 @@ func run() -> void:
 		var level := scene.instantiate()
 		check(level is LevelRoot, "Level %s root should be a LevelRoot" % id)
 		level.free()
+		# Victory must not lead out of the menu into a hidden demo level.
+		var next := definition.next_level
+		check(
+			next == null or CATALOG.has_definition(next.id),
+			"Level %s should continue into a cataloged level or the menu" % id
+		)
 	# Emit the headless regression result for the command-line runner.
 	# gdstyle:ignore=quality/no-debug-print
 	print("Level catalog checks: levels=%d, failures=%d" % [CATALOG.get_size(), failures.size()])
