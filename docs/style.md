@@ -5,6 +5,7 @@ Rules for how Shift looks and sounds. Values live in the referenced materials an
 ## World and lighting
 
 - **Firelight is the light source.** Caves are dark; braziers and lanterns make warm amber pools rather than flooding the space. Keep surface detail readable inside a pool, and let falloff, not darkness everywhere, give the shape.
+- **The playable cavern is maroon and dim.** Cavern V2 uses its own tinted rock (`maroon_limestone.tres`), oxblood water and fog, and low warm-red rim lights, so the braziers are the brightest thing in view, as on the title screen. The title cutscene keeps the untinted `limestone.tres`. Keep new cavern lights below the braziers in brightness and away from cool or near-white tints.
 - **Fire is one shared animation.** Braziers and the hand lantern reuse the fire sprite sheet and one frame-brightness curve that drives the light pulse, with a random phase per instance. New fire sources should reuse them (`BrazierSettings`) rather than add a new flicker.
 - **Fire shadows come from render layer 2 only.** Add a platform or prop to layer 2 when it should cast firelight shadows. The fire sprite casts none. Lighting is not baked.
 - **No volumetric fog.** The web build's Compatibility renderer doesn't support it; depth fog carries the atmosphere. Lights' volumetric-fog energy has no effect.
