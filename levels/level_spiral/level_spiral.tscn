@@ -1,9 +1,7 @@
 [gd_scene format=3 uid="uid://3ildgqxsp6py"]
 
 [ext_resource type="Script" uid="uid://d05wl1jxmo44w" path="res://levels/level_root.gd" id="1_6fb2r"]
-[ext_resource type="PackedScene" uid="uid://dtna3g2c7w8j6" path="res://environment/cavern/cavern_world_environment.tscn" id="2_2naup"]
-[ext_resource type="Environment" uid="uid://d2675gmwqblh1" path="res://levels/level_spiral/spiral_environment.tres" id="3_mqfu7"]
-[ext_resource type="PackedScene" uid="uid://dppmntcss2v15" path="res://environment/cavern/cavern.tscn" id="4_ckdwp"]
+[ext_resource type="PackedScene" uid="uid://c18cr535fj82c" path="res://environment/cavern_v2/cavern_v2.tscn" id="2_2naup"]
 [ext_resource type="PackedScene" uid="uid://quha41c6wjp8" path="res://environment/platform/octagon_platform.tscn" id="5_f1fgl"]
 [ext_resource type="PackedScene" uid="uid://n0686yo7ypmm" path="res://environment/platform/limestone_slope.tscn" id="6_bbuw8"]
 [ext_resource type="Resource" uid="uid://crxsmbbmajro1" path="res://levels/level_spiral/spiral_deck_settings.tres" id="6_ckdwp"]
@@ -59,7 +57,7 @@ length = 4.0
 [sub_resource type="Resource" id="Resource_nbugl"]
 resource_local_to_scene = true
 script = ExtResource("9_kxxg5")
-light_energy = 8.5
+light_energy = 5.0
 light_range = 32.0
 frames_per_second = 20.0
 frame_step = 2
@@ -68,7 +66,7 @@ pulse_strength = 0.3
 [sub_resource type="Resource" id="Resource_1a0d4"]
 resource_local_to_scene = true
 script = ExtResource("9_kxxg5")
-light_energy = 8.5
+light_energy = 5.0
 light_range = 32.0
 frames_per_second = 20.0
 frame_step = 2
@@ -77,7 +75,7 @@ pulse_strength = 0.3
 [sub_resource type="Resource" id="Resource_xb1ah"]
 resource_local_to_scene = true
 script = ExtResource("9_kxxg5")
-light_energy = 8.5
+light_energy = 5.0
 light_range = 32.0
 frames_per_second = 20.0
 frame_step = 2
@@ -86,7 +84,7 @@ pulse_strength = 0.3
 [sub_resource type="Resource" id="Resource_58yfs"]
 resource_local_to_scene = true
 script = ExtResource("9_kxxg5")
-light_energy = 8.5
+light_energy = 5.0
 light_range = 32.0
 frames_per_second = 20.0
 frame_step = 2
@@ -95,7 +93,7 @@ pulse_strength = 0.3
 [sub_resource type="Resource" id="Resource_r1e06"]
 resource_local_to_scene = true
 script = ExtResource("9_kxxg5")
-light_energy = 8.5
+light_energy = 5.0
 light_range = 32.0
 frames_per_second = 20.0
 frame_step = 2
@@ -106,13 +104,11 @@ script = ExtResource("1_6fb2r")
 player_path = NodePath("Ball")
 spawn_point_path = NodePath("SpawnPoint")
 objects_path = NodePath("StaticLevel")
+void_height = -8.5
 
 [node name="Environment" type="Node3D" parent="." unique_id=21102786]
 
-[node name="WorldEnvironment" parent="Environment" unique_id=1734932184 instance=ExtResource("2_2naup")]
-environment = ExtResource("3_mqfu7")
-
-[node name="Cavern" parent="Environment" unique_id=1586637102 instance=ExtResource("4_ckdwp")]
+[node name="CavernV2" parent="Environment" unique_id=1734932184 instance=ExtResource("2_2naup")]
 
 [node name="StaticLevel" type="Node3D" parent="." unique_id=1197290563]
 

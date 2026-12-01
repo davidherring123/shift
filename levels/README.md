@@ -7,7 +7,7 @@ Levels are ordinary scenes with the `LevelRoot` script, built by instancing reus
 1. Duplicate `levels/level_template.tscn` to `levels/<name>/<name>.tscn`. Keep the `LevelRoot` script on the root.
 2. Put terrain, victims, and pickups under `Objects`. Chain slopes and turns by snapping each piece's origin to the previous piece's `LowEdge` or `Exit` marker.
 3. Put `SpawnPoint` where the player starts. The template's authored `Ball` sits there so F6 works. Keep it if the level needs its own ball tuning; delete it to let the shell spawn the default ball.
-4. Set the root's `void_height` a little above the lowest thing the ball could fall onto or into, such as water, so a fall always breaks the ball in view.
+4. Replace the template's sky environment with an instance of `environment/cavern_v2/cavern_v2.tscn` under `Environment`, placed and sized as described in [docs/style.md](../docs/style.md). Set the root's `void_height` to -8.5, just above the cavern water, so a fall always breaks the ball in view.
 5. Keep level-only resources (environment, unique settings) in the level's folder.
 5. Don't add HUD, menus, post-processing, or startup wiring to a level; the shell owns them.
 6. Add a geometry test under `tests/levels/<name>/` once pieces must meet flush or victims must stand on a surface (see the Spiral, Speedway, and Infinity tests).
