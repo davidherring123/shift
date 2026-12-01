@@ -93,7 +93,6 @@ shape = SubResource("BoxShape3D_taad8")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=798656817]
 libraries/ = ExtResource("6_anims")
-autoplay = &"ignite"
 
 [node name="Boulder" parent="." unique_id=1010253849 instance=ExtResource("9_44dlf")]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.1, 6, -0.35)

@@ -30,18 +30,20 @@ const STONE_IMPACT_VFX := preload("res://boulder/stone_impact_vfx.gd")
 func _ready() -> void:
 	if play_intro:
 		_warm_up()
+		_animation.play(&"ignite")
 	else:
 		_show_aftermath()
 
 
 ## Jumps to the end of `ignite`: the boulder down, the bearer crushed beneath it,
 ## the lantern at full, the floor cracked, and the camera on the wide shot. No
-## dust, shake, or sound. The seek applies property tracks only (`update_only`),
-## so the timeline's method keys don't fire; the crush is applied here directly.
+## dust, shake, or sound. The timeline is assigned and seeked, never played:
+## playing fires its time-0 method key (the bearer's Idle) as a deferred call
+## that would land after the crush. `update_only` skips the rest of its method
+## keys, so the crush is applied here directly.
 func _show_aftermath() -> void:
-	_animation.play(&"ignite")
-	_animation.seek(_animation.current_animation_length, true, true)
-	_animation.pause()
+	_animation.assigned_animation = &"ignite"
+	_animation.seek(_animation.get_animation(&"ignite").length, true, true)
 	_bearer.call("crush", _crushed_pose)
 	var effect := STONE_IMPACT_VFX.new()
 	effect.top_level = true
