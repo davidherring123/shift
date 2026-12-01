@@ -8,6 +8,9 @@ shader_type canvas_item;
 // Add required screen texture uniform
 uniform sampler2D SCREEN_TEXTURE : hint_screen_texture, filter_linear_mipmap;
 
+// Shared world grade, before either CRT preset. Zero restores the source picture.
+const float WORLD_LIFT = 0.16;
+
 // Display settings
 uniform bool overlay = false;
 uniform vec2 resolution = vec2(640.0, 480.0);
@@ -123,6 +126,10 @@ void fragment() {
 		text.b = texture(SCREEN_TEXTURE, text_uv).b;
 	}
 	text.a = 1.0;
+
+	// Scale all channels together; taper off as the brightest channel approaches white.
+	float headroom = 1.0 - clamp(max(max(text.r, text.g), text.b), 0.0, 1.0);
+	text.rgb *= 1.0 + WORLD_LIFT * headroom * headroom;
 
 	// Apply CRT grille
 	if (grille_opacity > 0.0) {

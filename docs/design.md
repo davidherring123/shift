@@ -42,7 +42,8 @@ How each system works now, and why. Edit an entry when its decision changes; git
 ## Victims
 
 - **Alive, a victim is only a hitbox.** It has no solid collider, so the ball never feels a wall. Each physics frame it polls overlaps; a body in `VictimSettings.lethal_group` above `min_hit_speed` kills it once (`died(killer)`), and slower contact passes through. *Enforced by:* `tests/characters/victim/test_victim.gd`.
-- **Dead, it becomes an obstacle.** With `use_ragdoll`, death builds capsule `PhysicalBone3D`s from the rest pose on demand, launched from the killer's velocity. The corpse collides with the ball: slow hits stop dead, fast hits plow through. `ragdoll_mass` sets that tradeoff. Hinge axes follow `bend x bone`, which was verified in simulation; flipping it hyperextends knees. No settle or freeze yet.
+- **The boulder carries through a kill.** With `use_ragdoll`, death builds solid capsule `PhysicalBone3D`s from the rest pose. The default victim inherits most of the killer's velocity at launch: the ball still loses speed on contact, but spends less momentum pushing the corpse up to speed. On Level 2's straight run this kept 89% of forward speed a quarter second after the hit, up from 64%. The corpse remains a physical obstacle afterwards. *Enforced by:* `tests/characters/victim/test_victim.gd` (centered rolling hit).
+- **Ragdoll hinge axes follow `bend x bone`.** Flipping the axis hyperextends knees in simulation. No settle or freeze yet.
 - **Kills are separate from impact detection.** The live hitbox produces no ball contacts, but the corpse does, so hitting it can shake the camera. The victim's `Boulder Hit Response` plays its sound once, at the live overlap.
 
 ## Magnetism

@@ -8,9 +8,10 @@
 [ext_resource type="Script" uid="uid://0nmi3xq52cr0" path="res://environment/ramp/ramp_settings.gd" id="7_spgm7"]
 [ext_resource type="PackedScene" uid="uid://6m5g34362py0" path="res://environment/brazier/brazier.tscn" id="8_xuvhc"]
 [ext_resource type="Resource" uid="uid://bs5vuchnta0rt" path="res://levels/level_spiral/spiral_perch_deck_settings.tres" id="9_f1fgl"]
-[ext_resource type="Script" uid="uid://t8n1lcj0rse2" path="res://environment/brazier/brazier_settings.gd" id="9_kxxg5"]
 [ext_resource type="PackedScene" uid="uid://c5ufd3cn6mcq6" path="res://boulder/ball.tscn" id="10_oiatf"]
 [ext_resource type="PackedScene" uid="uid://b6aj6eaagpt02" path="res://characters/victim/victim.tscn" id="11_c2l0g"]
+[ext_resource type="Resource" path="res://levels/level_spiral/spiral_deck_brazier_settings.tres" id="9_mqfu7"]
+[ext_resource type="Resource" path="res://levels/level_spiral/spiral_perch_brazier_settings.tres" id="10_ckdwp"]
 
 [sub_resource type="Resource" id="Resource_bbuw8"]
 resource_local_to_scene = true
@@ -53,51 +54,6 @@ script = ExtResource("7_spgm7")
 incline_degrees = 24.0
 width = 6.0
 length = 4.0
-
-[sub_resource type="Resource" id="Resource_nbugl"]
-resource_local_to_scene = true
-script = ExtResource("9_kxxg5")
-light_energy = 5.0
-light_range = 32.0
-frames_per_second = 20.0
-frame_step = 2
-pulse_strength = 0.3
-
-[sub_resource type="Resource" id="Resource_1a0d4"]
-resource_local_to_scene = true
-script = ExtResource("9_kxxg5")
-light_energy = 5.0
-light_range = 32.0
-frames_per_second = 20.0
-frame_step = 2
-pulse_strength = 0.3
-
-[sub_resource type="Resource" id="Resource_xb1ah"]
-resource_local_to_scene = true
-script = ExtResource("9_kxxg5")
-light_energy = 5.0
-light_range = 32.0
-frames_per_second = 20.0
-frame_step = 2
-pulse_strength = 0.3
-
-[sub_resource type="Resource" id="Resource_58yfs"]
-resource_local_to_scene = true
-script = ExtResource("9_kxxg5")
-light_energy = 5.0
-light_range = 32.0
-frames_per_second = 20.0
-frame_step = 2
-pulse_strength = 0.3
-
-[sub_resource type="Resource" id="Resource_r1e06"]
-resource_local_to_scene = true
-script = ExtResource("9_kxxg5")
-light_energy = 5.0
-light_range = 32.0
-frames_per_second = 20.0
-frame_step = 2
-pulse_strength = 0.3
 
 [node name="LevelSpiral" type="Node3D" unique_id=991895023]
 script = ExtResource("1_6fb2r")
@@ -161,24 +117,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.85103, 30.79914, -15.57538
 settings = ExtResource("9_f1fgl")
 
 [node name="StartBrazier" parent="StaticLevel" unique_id=40059626 instance=ExtResource("8_xuvhc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65558, 50, 6.41115)
-settings = SubResource("Resource_nbugl")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.41115, 50, -2.65558)
+settings = ExtResource("9_mqfu7")
 
 [node name="FirstBrazier" parent="StaticLevel" unique_id=1556187346 instance=ExtResource("8_xuvhc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.41115, 46.24871, -31.14087)
-settings = SubResource("Resource_1a0d4")
+settings = ExtResource("9_mqfu7")
 
 [node name="SecondBrazier" parent="StaticLevel" unique_id=2134024324 instance=ExtResource("8_xuvhc")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.48655, 41.15313, -55.03857)
-settings = SubResource("Resource_xb1ah")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.55329, 41.15313, -51.283)
+settings = ExtResource("9_mqfu7")
 
 [node name="PerchLeftBrazier" parent="StaticLevel" unique_id=1696442646 instance=ExtResource("8_xuvhc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.19417, 31.29914, -9.91852)
-settings = SubResource("Resource_58yfs")
+settings = ExtResource("10_ckdwp")
 
 [node name="PerchRightBrazier" parent="StaticLevel" unique_id=1002016722 instance=ExtResource("8_xuvhc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 58.85103, 31.29914, -15.57538)
-settings = SubResource("Resource_r1e06")
+settings = ExtResource("10_ckdwp")
 
 [node name="SpawnPoint" type="Marker3D" parent="." unique_id=1956669730]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 51.5, 0)
@@ -190,12 +146,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 51.5, 0)
 
 [node name="FirstVictim" parent="Victims" unique_id=2133358418 instance=ExtResource("11_c2l0g")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 46.24871, -28.48528)
-use_shoulder_accent = true
+use_red_accent = true
 
 [node name="SecondVictim" parent="Victims" unique_id=1086757008 instance=ExtResource("11_c2l0g")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.14214, 41.15313, -48.62742)
-use_shoulder_accent = true
+use_red_accent = true
 
 [node name="PerchVictim" parent="Victims" unique_id=366778398 instance=ExtResource("11_c2l0g")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 56.0226, 31.29914, -12.74695)
-use_shoulder_accent = true
+use_red_accent = true

@@ -5,5 +5,5 @@
 [resource]
 script = ExtResource("1_tjeit")
 ragdoll_mass = 1.0
-ragdoll_knockback = 0.1
+ragdoll_knockback = 0.75
 ragdoll_lift = 5.5

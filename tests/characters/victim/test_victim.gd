@@ -66,7 +66,17 @@ func frames(count: int) -> void:
 
 func check_alive_pose() -> void:
 	var level := make_level()
-	var victim := make_victim(level)
+	var victim := VICTIM_SCENE.instantiate() as Victim
+	victim.use_red_accent = true
+	level.add_child(victim)
+	var mesh := victim.skeleton.get_node("Character_Male_38") as MeshInstance3D
+	var source := mesh.mesh.surface_get_material(0) as StandardMaterial3D
+	var accent := mesh.get_active_material(0) as ShaderMaterial
+	check(
+		accent != null and accent.get_shader_parameter("base_texture") == source.albedo_texture,
+		"Accented victim should sample the imported character atlas"
+	)
+	check_halo_rig(victim)
 	await frames(30)
 	var player := victim.animation_player
 	check(not victim.dead, "Victim should start alive")
@@ -81,14 +91,41 @@ func check_alive_pose() -> void:
 	level.free()
 
 
+func check_halo_rig(victim: Victim) -> void:
+	var halo := victim.skeleton.get_node_or_null("RedHalo") as MeshInstance3D
+	check(halo != null and halo.mesh != null, "Accent should add a skinned halo")
+	if halo == null or halo.mesh == null:
+		return
+	var bones: PackedInt32Array = halo.mesh.surface_get_arrays(0)[Mesh.ARRAY_BONES]
+	var weights: PackedFloat32Array = halo.mesh.surface_get_arrays(0)[Mesh.ARRAY_WEIGHTS]
+	var lit_joints: Array[StringName] = []
+	for i in bones.size():
+		if weights[i] > 0.0:
+			var joint := halo.skin.get_bind_bone(bones[i])
+			lit_joints.append(victim.skeleton.get_bone_name(joint))
+	for joint: String in ["Head", "Spine2", "LeftHand", "RightHand", "LeftFoot", "RightFoot"]:
+		check(lit_joints.has("mixamorig_" + joint), "Halo should follow the animated " + joint)
+
+
 func check_slow_ball_survives() -> void:
 	var level := make_level()
 	var victim := make_victim(level)
+	check(not victim.skeleton.has_node("RedHalo"), "Unaccented victims should have no halo")
 	var ball := BALL_SCENE.instantiate() as RigidBody3D
 	launch(level, ball, 1.0)
 	await frames(240)
 	check(not victim.dead, "A slow ball (1 m/s) should not kill the victim")
 	level.free()
+
+
+func launch_rolling(level: Node3D, ball: RigidBody3D, speed: float) -> void:
+	# Start in rolling contact so floor penetration or initial slip can't mimic a hit.
+	var collider := ball.get_node("CollisionShape3D") as CollisionShape3D
+	var radius := (collider.shape as SphereShape3D).radius
+	ball.position = Vector3(0, radius, 5)
+	ball.linear_velocity = Vector3.FORWARD * speed
+	ball.angular_velocity = Vector3.LEFT * (speed / radius)
+	level.add_child(ball)
 
 
 func check_fast_ball_kills() -> void:
@@ -102,10 +139,12 @@ func check_fast_ball_kills() -> void:
 			deaths.append(killer)
 			death_speeds.append(ball.linear_velocity.length())
 	)
-	launch(level, ball, 8.0)
-	await frames(90)
+	launch_rolling(level, ball, 8.0)
+	for tick in 90:
+		await physics_frame
+		if victim.dead:
+			break
 	check(victim.dead, "A fast ball (8 m/s) should kill the victim")
-	check(deaths.size() == 1 and deaths[0] == ball, "died should fire once with the ball")
 	check(
 		victim.hit_speed > 0.0
 		and death_speeds.size() == 1
@@ -117,6 +156,35 @@ func check_fast_ball_kills() -> void:
 		level.free()
 		return
 	check(victim.ragdoll.is_simulating_physics(), "Ragdoll should simulate after death")
+	check_hit_sound(ball, victim.boulder_hit_response.sound)
+	await check_carry_through(ball, victim.hit_speed)
+	await check_ragdoll_lands(victim)
+	check(deaths.size() == 1 and deaths[0] == ball, "died should fire once with the ball")
+	level.free()
+
+
+func check_hit_sound(ball: RigidBody3D, sound: AudioStream) -> void:
+	var count := 0
+	for child in ball.get_children():
+		var player := child as AudioStreamPlayer3D
+		if player and player.stream == sound and player.playing:
+			count += 1
+	check(count == 1, "A lethal overlap should play one character hit sound")
+
+
+func check_carry_through(ball: RigidBody3D, entry_speed: float) -> void:
+	await frames(roundi(0.25 * Engine.physics_ticks_per_second))
+	var forward_speed := ball.linear_velocity.dot(Vector3.FORWARD)
+	var retention := forward_speed / entry_speed
+	check(
+		retention >= 0.80 and retention <= 0.94,
+		"Centered hit should carry through with a perceptible loss; retained %.1f%%" % (
+			retention * 100.0
+		),
+	)
+
+
+func check_ragdoll_lands(victim: Victim) -> void:
 	var hips := victim.ragdoll.get_node("Hips") as PhysicalBone3D
 	await frames(240)
 	# The ball travels along -Z, so the body should be knocked that way and end up on the floor.
@@ -131,7 +199,6 @@ func check_fast_ball_kills() -> void:
 			bone.global_position.distance_to(hips.global_position) < 1.2,
 			"Ragdoll bone %s should stay attached" % bone.name,
 		)
-	level.free()
 
 
 func check_animation_fallback() -> void:

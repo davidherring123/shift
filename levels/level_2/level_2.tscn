@@ -140,4 +140,4 @@ settings = SubResource("Resource_axubb")
 
 [node name="Victim" parent="." unique_id=2133358418 instance=ExtResource("17_bkbve")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 45, -46)
-use_shoulder_accent = true
+use_red_accent = true

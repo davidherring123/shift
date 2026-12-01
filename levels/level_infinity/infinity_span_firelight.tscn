@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[node name="SpanFirelight" type="SpotLight3D" unique_id=1206803408]
+light_color = Color(1, 0.64, 0.36, 1)
+light_energy = 3.4
+light_specular = 0.06
+spot_range = 39.0
+spot_attenuation = 0.38
+spot_angle = 69.0
+spot_angle_attenuation = 2.0

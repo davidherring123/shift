@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://characters/victim/red_halo.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/glow_color = Color(1, 0.025, 0.055, 0.22)
+shader_parameter/radius = 0.36
+shader_parameter/distant_radius = 0.65
