@@ -30,7 +30,7 @@ uppercase = true
 custom_minimum_size = Vector2(0, 1)
 layout_mode = 2
 mouse_filter = 2
-color = Color(0.392, 0.89, 0.757, 0.35)
+color = Color(1, 1, 1, 0.35)
 
 [node name="Body" type="VBoxContainer" parent="Margin/Content" unique_id=262398431]
 layout_mode = 2

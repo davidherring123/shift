@@ -13,8 +13,8 @@ var running := false
 var top_speed := 0.0
 var _ball: RigidBody3D
 
-@onready var _speed: Label = $Rows/Speed
-@onready var _time: Label = $Rows/Time
+@onready var _speed: Label = $Speed
+@onready var _time: Label = $Time
 
 
 func _process(delta: float) -> void:

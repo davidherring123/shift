@@ -1,6 +1,0 @@
-[gd_resource type="ShaderMaterial" format=3 uid="uid://mpvjsqp63lmf"]
-
-[ext_resource type="Shader" uid="uid://c4fhr8ntjilob" path="res://ui/knockout_text.gdshader" id="1_kwap5"]
-
-[resource]
-shader = ExtResource("1_kwap5")

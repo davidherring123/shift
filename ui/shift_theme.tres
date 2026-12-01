@@ -73,8 +73,8 @@ corner_radius_top_right = 6
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pbfl1"]
-bg_color = Color(0.39215687, 0.8901961, 0.75686276, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2dr6i"]
+bg_color = Color(1, 1, 1, 1)
 corner_radius_top_left = 6
 corner_radius_top_right = 6
 corner_radius_bottom_right = 6
@@ -157,7 +157,7 @@ PanelPadding/constants/margin_right = 30
 PanelPadding/constants/margin_top = 28
 PrimaryButton/base_type = &"Button"
 ProgressBar/styles/background = SubResource("StyleBoxFlat_pbbg1")
-ProgressBar/styles/fill = SubResource("StyleBoxFlat_pbfl1")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_2dr6i")
 QuietButton/base_type = &"Button"
 ScreenMargin/base_type = &"MarginContainer"
 ScreenMargin/constants/margin_bottom = 32

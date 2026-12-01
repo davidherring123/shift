@@ -6,23 +6,13 @@
 [ext_resource type="PackedScene" uid="uid://c5r2dv834nkib" path="res://ui/victory_score.tscn" id="4_kek77"]
 [ext_resource type="PackedScene" uid="uid://doqdrma8ny704" path="res://ui/run_stats.tscn" id="5_4c57u"]
 [ext_resource type="PackedScene" uid="uid://6hujiykilkub" path="res://ui/main_menu/main_menu.tscn" id="5_5vw27"]
-[ext_resource type="Shader" uid="uid://b5ms62rb6wusb" path="res://post_processing/crt.gdshader" id="5_kek77"]
 [ext_resource type="PackedScene" uid="uid://dj42a65c2lch8" path="res://ui/pause_menu.tscn" id="6_kek77"]
+[ext_resource type="Material" uid="uid://bc7ygrmq1hwg1" path="res://post_processing/crt_game_material.tres" id="6_ycdy4"]
 [ext_resource type="PackedScene" uid="uid://c7qjj2m2tt2jr" path="res://ui/loading_screen.tscn" id="7_272bh"]
 [ext_resource type="Material" uid="uid://doecrf22pb6ov" path="res://post_processing/crt_menu_material.tres" id="10_4c57u"]
 [ext_resource type="Material" uid="uid://cnrqs0d4ncmp5" path="res://post_processing/crt_power_on_material.tres" id="11_dg77c"]
 [ext_resource type="Script" uid="uid://bar3dtvi5uxlu" path="res://post_processing/crt_power_on.gd" id="12_ycdy4"]
 [ext_resource type="PackedScene" uid="uid://qhhe5n56ttlk" path="res://ui/main_menu/vcr_osd.tscn" id="13_ycdy4"]
-
-[sub_resource type="ShaderMaterial" id="CRTMaterial"]
-shader = ExtResource("5_kek77")
-shader_parameter/resolution_height = 240.0
-shader_parameter/curvature = 0.035
-shader_parameter/scanline_strength = 0.22
-shader_parameter/mask_strength = 0.12
-shader_parameter/color_separation = 0.5
-shader_parameter/vignette_strength = 0.3
-shader_parameter/brightness = 1.15
 
 [node name="main" type="Node3D" unique_id=847149146]
 process_mode = 3
@@ -41,26 +31,28 @@ visible = false
 [node name="BallDebug" parent="Hud" unique_id=2075786614 instance=ExtResource("2_h2yge")]
 
 [node name="MagnetStatus" type="Label" parent="Hud" unique_id=1635748391]
-offset_left = 16.0
-offset_top = 16.0
-offset_right = 420.0
-offset_bottom = 47.0
+offset_left = 64.0
+offset_top = 96.0
+offset_right = 564.0
+offset_bottom = 160.0
 theme = ExtResource("4_5vw27")
+theme_type_variation = &"OsdLegendLabel"
 text = "MAGNET: OFF"
 uppercase = true
 
 [node name="VictimCount" type="Label" parent="Hud" unique_id=2044581469]
 visible = false
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -160.0
-offset_top = 24.0
-offset_right = 160.0
-offset_bottom = 55.0
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -564.0
+offset_top = 40.0
+offset_right = -64.0
+offset_bottom = 88.0
 theme = ExtResource("4_5vw27")
+theme_type_variation = &"OsdRowLabel"
 text = "0/0 victims killed"
-horizontal_alignment = 1
+horizontal_alignment = 2
 uppercase = true
 
 [node name="Victory" type="CenterContainer" parent="Hud" unique_id=638664960]
@@ -77,8 +69,9 @@ mouse_filter = 2
 
 [node name="Title" type="Label" parent="Hud/Victory/Content" unique_id=1458978269]
 layout_mode = 2
-theme_override_constants/outline_size = 8
-theme_override_font_sizes/font_size = 72
+theme_type_variation = &"OsdRowLabel"
+theme_override_constants/outline_size = 0
+theme_override_font_sizes/font_size = 80
 text = "LEVEL COMPLETE"
 horizontal_alignment = 1
 uppercase = true
@@ -88,7 +81,8 @@ layout_mode = 2
 
 [node name="Hint" type="Label" parent="Hud/Victory/Content" unique_id=1507897192]
 layout_mode = 2
-theme_override_constants/outline_size = 5
+theme_type_variation = &"OsdLegendLabel"
+theme_override_constants/outline_size = 0
 theme_override_font_sizes/font_size = 20
 text = "Click anywhere to continue  ·  R to restart"
 horizontal_alignment = 1
@@ -109,12 +103,21 @@ text = "PRESS R TO RESTART"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="Play" type="Label" parent="Hud" unique_id=1241205947]
+offset_left = 64.0
+offset_top = 40.0
+offset_right = 304.0
+offset_bottom = 88.0
+theme = ExtResource("4_5vw27")
+theme_type_variation = &"OsdRowLabel"
+text = "PLAY"
+
 [node name="PostProcessing" type="CanvasLayer" parent="." unique_id=419432033]
-layer = 0
+layer = 30
 visible = false
 
 [node name="CRT" type="ColorRect" parent="PostProcessing" unique_id=1198303218]
-material = SubResource("CRTMaterial")
+material = ExtResource("6_ycdy4")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -131,24 +134,6 @@ layer = 20
 [node name="PauseMenu" parent="Menus" unique_id=979073813 instance=ExtResource("6_kek77")]
 
 [node name="LoadingScreen" parent="Menus" unique_id=934069091 instance=ExtResource("7_272bh")]
-
-[node name="PixelDisplay" type="SubViewportContainer" parent="." unique_id=295310004]
-visible = false
-texture_filter = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-stretch = true
-
-[node name="LevelViewport" type="SubViewport" parent="PixelDisplay" unique_id=435609695]
-process_mode = 1
-own_world_3d = true
-handle_input_locally = false
-audio_listener_enable_3d = true
-size = Vector2i(1152, 648)
-render_target_update_mode = 0
 
 [node name="MenuCRT" type="CanvasLayer" parent="." unique_id=1403831205]
 layer = 30

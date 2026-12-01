@@ -17,7 +17,6 @@ const MAIN_MENU_BACKDROP_SCENE := preload("res://cutscenes/opening/lantern_ignit
 ## Any input skips the wait.
 const MENU_REVEAL_DELAY := 9.6
 const MENU_FADE_IN := 1.2
-const PIXEL_LEVEL_PATH := "res://levels/level_1/level_1.tscn"
 # Loading-bar share of each load phase; shader warm-up fills the rest.
 const LOAD_PHASE_END := 0.6
 const INSTANTIATE_PHASE_END := 0.7
@@ -46,8 +45,6 @@ var _hitch_log := HitchLog.new()
 
 @onready var _backdrop_host: Node3D = $MenuBackdropHost
 @onready var _level_host: Node3D = $LevelHost
-@onready var _pixel_display: SubViewportContainer = $PixelDisplay
-@onready var _pixel_viewport: SubViewport = $PixelDisplay/LevelViewport
 @onready var _hud: CanvasLayer = $Hud
 @onready var _magnet_status: Label = $Hud/MagnetStatus
 @onready var _ball_debug: Control = $Hud/BallDebug
@@ -239,15 +236,10 @@ func _instantiate_level(packed: PackedScene, path: String) -> LevelRoot:
 func _mount_level(level: LevelRoot) -> bool:
 	_loading_screen.begin_phase(INSTANTIATE_PHASE_END, MOUNT_PHASE_END, "Building level...")
 	await _loading_screen.present()
-	var pixel_render := level.scene_file_path == PIXEL_LEVEL_PATH
-	_pixel_display.visible = pixel_render
-	var host: Node = _pixel_viewport if pixel_render else _level_host
 	# Hold physics and level scripts still behind the loading screen; the shell,
 	# the loading screen, and the warm-up keep running.
 	get_tree().paused = true
-	host.add_child(level)
-	if pixel_render:
-		_add_world_pixel_pass(level)
+	_level_host.add_child(level)
 	_current_level = level
 	_current_player = _ensure_player(level)
 	if _current_player == null:
@@ -258,7 +250,7 @@ func _mount_level(level: LevelRoot) -> bool:
 	# The HUD and post-processing draw below the loading screen, so show them now
 	# to warm up their shaders too.
 	_hud.visible = true
-	_post_processing.visible = not pixel_render
+	_post_processing.visible = true
 	return true
 
 
@@ -401,22 +393,6 @@ func _continue_after_victory() -> void:
 		_load_level(next)
 
 
-## Pixelate the opaque world before the full-resolution character pass.
-func _add_world_pixel_pass(level: Node3D) -> void:
-	var pass_mesh := QuadMesh.new()
-	pass_mesh.size = Vector2(2.0, 2.0)
-	var material := ShaderMaterial.new()
-	material.shader = preload("res://ui/pixel_world.gdshader")
-	material.render_priority = -127
-	var pixel_pass := MeshInstance3D.new()
-	pixel_pass.name = "WorldPixelPass"
-	pixel_pass.mesh = pass_mesh
-	pixel_pass.material_override = material
-	pixel_pass.custom_aabb = AABB(Vector3.ONE * -10_000.0, Vector3.ONE * 20_000.0)
-	pixel_pass.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	level.add_child(pixel_pass)
-
-
 ## Returns the level scene, reusing the last one when restarting the same level.
 func _load_level_scene(path: String) -> PackedScene:
 	if path != _cached_scene_path or _cached_scene == null:
@@ -524,7 +500,6 @@ func _unload_level() -> void:
 		_current_level.queue_free()
 	_current_level = null
 	_current_player = null
-	_pixel_display.hide()
 	_playing = false
 	_hud.visible = false
 	_post_processing.visible = false
