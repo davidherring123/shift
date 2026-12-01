@@ -1,8 +1,8 @@
 class_name MainMenu
 extends Control
 ## Reusable main menu overlay. The root Control fills its parent, shows a shared
-## menu panel pinned to the lower-left, and swaps between a Play/Quit page and a
-## catalog-driven level list.
+## menu panel pinned to the lower-left, and swaps between the main page, a
+## catalog-driven level list, and a How to Play page.
 ##
 ## The panel chrome, title, pages, and buttons are authored in the scene so they
 ## can be edited and previewed without running the project. Only catalog rows are
@@ -19,6 +19,14 @@ signal level_selected(definition: LevelDefinition)
 signal quit_requested
 ## The reveal press belongs to the menu, including while the shell's TV is off.
 signal reveal_skipped
+
+## Pages shown inside the shared panel. Back (Esc/B or the Back row) always
+## returns to [constant MAIN].
+enum Page {
+	MAIN,
+	LEVELS,
+	HOW_TO_PLAY,
+}
 
 const LEVEL_ITEM_SCENE := preload("res://ui/level_list_item.tscn")
 const DEFAULT_CATALOG := preload("res://levels/level_catalog.tres")
@@ -47,36 +55,43 @@ const SKIP_FADE_SECONDS := 0.25
 ## Tallest level list height; the list scrolls beyond it.
 @export_range(48, 600, 1) var scroll_max_height: float = 288.0
 
-var _showing_main := true
+var _page := Page.MAIN
 var _design_panel_width := 0
 ## Delay-then-fade from open_menu_after(); waiting while it runs and the menu is hidden.
 var _reveal_tween: Tween
 
 @onready var _panel: MenuPanel = $Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel
-@onready var _main_page: VBoxContainer = (
-	_panel.get_content().get_node("MainPage") as VBoxContainer
-)
-@onready var _level_page: VBoxContainer = (
-	_panel.get_content().get_node("LevelPage") as VBoxContainer
-)
+## Page roots, indexed by [enum Page]. Every page but MAIN ends in a BackButton row.
+@onready var _pages: Array[VBoxContainer] = [
+	_panel.get_content().get_node("MainPage") as VBoxContainer,
+	_panel.get_content().get_node("LevelPage") as VBoxContainer,
+	_panel.get_content().get_node("HowToPlayPage") as VBoxContainer,
+]
 @onready var _level_list: VBoxContainer = (
-	_level_page.get_node("LevelScroll/LevelList") as VBoxContainer
+	_pages[Page.LEVELS].get_node("LevelScroll/LevelList") as VBoxContainer
 )
-@onready var _play_button: Button = _main_page.get_node("PlayButton") as Button
-@onready var _back_button: Button = _level_page.get_node("BackButton") as Button
+@onready var _play_button: Button = _pages[Page.MAIN].get_node("PlayButton") as Button
+@onready var _how_to_play_button: Button = (
+	_pages[Page.MAIN].get_node("HowToPlayButton") as Button
+)
 
 
 func _ready() -> void:
 	if catalog == null:
 		catalog = DEFAULT_CATALOG
 	_design_panel_width = _panel.panel_width
-	_main_page.visible = _showing_main
-	_level_page.visible = not _showing_main
+	_update_page_visibility()
+	var quit_button := _pages[Page.MAIN].get_node("QuitButton") as Button
 	_play_button.pressed.connect(_on_play_pressed)
-	(_main_page.get_node("QuitButton") as Button).pressed.connect(_on_quit_pressed)
-	_back_button.pressed.connect(_on_back_pressed)
+	_how_to_play_button.pressed.connect(_on_how_to_play_pressed)
+	quit_button.pressed.connect(_on_quit_pressed)
+	var rows: Array[Button] = [_play_button, _how_to_play_button, quit_button]
+	for page: Page in [Page.LEVELS, Page.HOW_TO_PLAY]:
+		var back := _back_row(page)
+		back.pressed.connect(_on_back_pressed)
+		rows.append(back)
 	# One selection: hovering a row moves focus (the underline) to it.
-	for row: Button in [_play_button, _main_page.get_node("QuitButton"), _back_button]:
+	for row in rows:
 		row.mouse_entered.connect(row.grab_focus)
 	refresh_levels()
 	visibility_changed.connect(_on_visibility_changed)
@@ -87,10 +102,10 @@ func _ready() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not visible or _showing_main:
+	if not visible or _page == Page.MAIN:
 		return
 	if event.is_action_pressed("ui_cancel"):
-		_show_page(true)
+		_on_back_pressed()
 		get_viewport().set_input_as_handled()
 
 
@@ -156,9 +171,9 @@ func _cancel_reveal() -> void:
 		_reveal_tween = null
 
 
-## Returns to the Play/Quit page without changing visibility.
+## Returns to the main page without changing visibility.
 func reset_to_main_page() -> void:
-	_show_page(true)
+	_show_page(Page.MAIN)
 
 
 ## Rebuilds the level rows from [member catalog]. Call after changing catalog
@@ -194,13 +209,27 @@ func refresh_levels() -> void:
 		_set_empty_state("No levels are available yet.")
 
 
-## Focuses Play on the main page, or the first level row on the level page.
+## Focuses Play on the main page, the first level row on the level page, or
+## Back on the How to Play page.
 func focus_default() -> void:
+	_focus_row(null)
+
+
+## The page currently shown in the panel.
+func current_page() -> Page:
+	return _page
+
+
+func _focus_row(preferred: Control) -> void:
 	if not is_visible_in_tree():
 		return
-	var target: Control = _play_button if _showing_main else _first_level_item()
-	if target == null:
-		target = _back_button
+	var target := preferred
+	if target == null and _page == Page.MAIN:
+		target = _play_button
+	elif target == null:
+		target = _first_level_item() if _page == Page.LEVELS else null
+		if target == null:
+			target = _back_row(_page)
 	if target and target.is_visible_in_tree():
 		target.grab_focus()
 
@@ -213,17 +242,26 @@ func _set_empty_state(text: String) -> void:
 	empty_state.visible = not text.is_empty()
 
 
-func _show_page(show_main: bool) -> void:
-	_showing_main = show_main
-	if _main_page == null:
+## Shows [param page] and focuses [param focus], or the page's default row.
+func _show_page(page: Page, focus: Control = null) -> void:
+	_page = page
+	if _pages.is_empty():
 		return
-	_main_page.visible = show_main
-	_level_page.visible = not show_main
-	if not show_main:
+	_update_page_visibility()
+	if page == Page.LEVELS:
 		for child in _level_list.get_children():
 			if child is LevelListItem:
 				child.refresh_score()
-	focus_default.call_deferred()
+	_focus_row.call_deferred(focus)
+
+
+func _update_page_visibility() -> void:
+	for page in _pages.size():
+		_pages[page].visible = page == _page
+
+
+func _back_row(page: Page) -> Button:
+	return _pages[page].get_node("BackButton") as Button
 
 
 func _first_level_item() -> LevelListItem:
@@ -273,11 +311,17 @@ func _snap_to_rows(height: float) -> float:
 
 
 func _on_play_pressed() -> void:
-	_show_page(false)
+	_show_page(Page.LEVELS)
 
 
+func _on_how_to_play_pressed() -> void:
+	_show_page(Page.HOW_TO_PLAY)
+
+
+## Returns to the main page with focus on the row that opened the page.
 func _on_back_pressed() -> void:
-	_show_page(true)
+	var opener: Control = _how_to_play_button if _page == Page.HOW_TO_PLAY else _play_button
+	_show_page(Page.MAIN, opener)
 
 
 func _on_level_chosen(definition: LevelDefinition) -> void:

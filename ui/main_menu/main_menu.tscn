@@ -94,6 +94,32 @@ vertical_alignment = 1
 text_overrun_behavior = 3
 uppercase = true
 
+[node name="HowToPlayButton" type="Button" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/MainPage" unique_id=1550278012]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+accessibility_name = "How to play"
+theme_type_variation = &"OsdRowButton"
+
+[node name="Row" type="HBoxContainer" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/MainPage/HowToPlayButton" unique_id=514598265]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Name" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/MainPage/HowToPlayButton/Row" unique_id=436185599]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"OsdRowLabel"
+text = "HOW TO PLAY"
+vertical_alignment = 1
+text_overrun_behavior = 3
+uppercase = true
+
 [node name="QuitButton" type="Button" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/MainPage" unique_id=812208018]
 custom_minimum_size = Vector2(0, 48)
 layout_mode = 2
@@ -204,6 +230,191 @@ text = "SELECT:▲▼
 OK    :ENTER/A"
 
 [node name="Right" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/LevelPage/Legend" unique_id=988675470]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"OsdLegendLabel"
+text = "BACK:ESC/B"
+
+[node name="HowToPlayPage" type="VBoxContainer" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body" parent_id_path=PackedInt32Array(292870939, 262398431) index="2" unique_id=1843017913]
+visible = false
+custom_minimum_size = Vector2(1000, 0)
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="Rules" type="GridContainer" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/HowToPlayPage" unique_id=1887910407]
+layout_mode = 2
+theme_override_constants/h_separation = 0
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="GoalKey" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/HowToPlayPage/Rules" unique_id=1057084004]
+layout_mode = 2
+theme_type_variation = &"OsdLegendLabel"
+text = "GOAL"
+uppercase = true
+
+[node name="Goal" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/HowToPlayPage/Rules" unique_id=206265634]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"OsdLegendLabel"
+text = ":YOU ARE THE BOULDER TRAP. CRUSH EVERY VICTIM TO CLEAR THE LEVEL."
+autowrap_mode = 3
+uppercase = true
+
+[node name="RollKey" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/HowToPlayPage/Rules" unique_id=1047845276]
+layout_mode = 2
+theme_type_variation = &"OsdLegendLabel"
+text = "ROLL"
+uppercase = true
+
+[node name="Roll" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/HowToPlayPage/Rules" unique_id=806127324]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"OsdLegendLabel"
+text = ":W A S D, RELATIVE TO THE CAMERA"
+autowrap_mode = 3
+uppercase = true
+
+[node name="LookKey" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/HowToPlayPage/Rules" unique_id=755810241]
+layout_mode = 2
+theme_type_variation = &"OsdLegendLabel"
+text = "LOOK"
+uppercase = true
+
+[node name="Look" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/HowToPlayPage/Rules" unique_id=1226474727]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"OsdLegendLabel"
+text = ":MOUSE"
+autowrap_mode = 3
+uppercase = true
+
+[node name="DashKey" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/HowToPlayPage/Rules" unique_id=1285738959]
+layout_mode = 2
+theme_type_variation = &"OsdLegendLabel"
+text = "DASH"
+uppercase = true
+
+[node name="Dash" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/HowToPlayPage/Rules" unique_id=1756508274]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"OsdLegendLabel"
+text = ":SHIFT. SPENDS ONE BLOOD CHARGE TO DASH WHERE YOU STEER, OR STRAIGHT AHEAD WITH NO KEYS HELD. WORKS IN THE AIR BUT NEVER LIFTS YOU."
+autowrap_mode = 3
+uppercase = true
+
+[node name="BloodKey" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/HowToPlayPage/Rules" unique_id=1982619188]
+layout_mode = 2
+theme_type_variation = &"OsdLegendLabel"
+text = "BLOOD"
+uppercase = true
+
+[node name="Blood" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/HowToPlayPage/Rules" unique_id=5357193]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"OsdLegendLabel"
+text = ":EACH KILL FILLS 1 OF 3 CHARGES ON THE BLOOD METER. EACH TRY STARTS EMPTY."
+autowrap_mode = 3
+uppercase = true
+
+[node name="RestartKey" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/HowToPlayPage/Rules" unique_id=659412398]
+layout_mode = 2
+theme_type_variation = &"OsdLegendLabel"
+text = "RESTART"
+uppercase = true
+
+[node name="Restart" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/HowToPlayPage/Rules" unique_id=1910393246]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"OsdLegendLabel"
+text = ":R. A FALL BREAKS THE BOULDER; PRESS R TO TRY AGAIN."
+autowrap_mode = 3
+uppercase = true
+
+[node name="PauseKey" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/HowToPlayPage/Rules" unique_id=562777621]
+layout_mode = 2
+theme_type_variation = &"OsdLegendLabel"
+text = "PAUSE"
+uppercase = true
+
+[node name="Pause" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/HowToPlayPage/Rules" unique_id=600306130]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"OsdLegendLabel"
+text = ":ESC"
+autowrap_mode = 3
+uppercase = true
+
+[node name="VictoryKey" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/HowToPlayPage/Rules" unique_id=509337979]
+layout_mode = 2
+theme_type_variation = &"OsdLegendLabel"
+text = "VICTORY"
+uppercase = true
+
+[node name="Victory" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/HowToPlayPage/Rules" unique_id=669214431]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"OsdLegendLabel"
+text = ":LEFT-CLICK TO CONTINUE, R TO REPLAY"
+autowrap_mode = 3
+uppercase = true
+
+[node name="TipKey" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/HowToPlayPage/Rules" unique_id=1451826037]
+layout_mode = 2
+theme_type_variation = &"OsdLegendLabel"
+text = "TIP"
+uppercase = true
+
+[node name="Tip" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/HowToPlayPage/Rules" unique_id=634887886]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"OsdLegendLabel"
+text = ":BUILD SPEED ON THE APPROACH AND CARRY IT THROUGH BANKS. A GLANCING WALL HIT KEEPS MORE SPEED THAN A SQUARE ONE."
+autowrap_mode = 3
+uppercase = true
+
+[node name="BackButton" type="Button" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/HowToPlayPage" unique_id=1538581736]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+accessibility_name = "Back"
+theme_type_variation = &"OsdRowButton"
+
+[node name="Row" type="HBoxContainer" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/HowToPlayPage/BackButton" unique_id=494881627]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Name" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/HowToPlayPage/BackButton/Row" unique_id=962315103]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"OsdRowLabel"
+text = "BACK"
+vertical_alignment = 1
+text_overrun_behavior = 3
+uppercase = true
+
+[node name="LegendGap" type="Control" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/HowToPlayPage" unique_id=268278487]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Legend" type="HBoxContainer" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/HowToPlayPage" unique_id=1520533476]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="Left" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/HowToPlayPage/Legend" unique_id=1852862135]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"OsdLegendLabel"
+text = "OK:ENTER/A"
+
+[node name="Right" type="Label" parent="Margin/LayoutLower/BottomRow/PanelSlot/MenuPanel/Margin/Content/Body/HowToPlayPage/Legend" unique_id=1684356325]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_type_variation = &"OsdLegendLabel"
